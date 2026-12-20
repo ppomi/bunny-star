@@ -1118,7 +1118,8 @@
     const el = $('#sch-forecast'); if (!el) return;
     const f = planForecast(), risk = forecastRisk(f), m = ensureMission();
     const cls = (v, bad, warn) => (bad ? 'bad' : warn ? 'warn' : '');
-    const chip = (ico, a, b, c) => `<span class="fc ${c}"><img src="${iconURL(ico, 3)}" alt="">${a}<i>→</i><b>${b}</b></span>`;
+    const big = (v) => (Math.abs(v) >= 100000 ? fmtFans(v) : v); // 아주 큰 당근은 만 단위로 줄여 칸을 지킨다
+    const chip = (ico, a, b, c) => `<span class="fc ${c}"><img src="${iconURL(ico, 3)}" alt=""><span class="fa">${big(a)}</span><i>→</i><b>${big(b)}</b></span>`;
     let goal = '';
     if (m) {
       const ok = m.type === 'stat' ? (f.gain[m.key] || 0) >= m.target : m.type === 'hp' ? f.hp >= m.target : m.type === 'stress' ? f.st <= m.target : m.type === 'money' ? f.mo - state.money >= m.target : null;

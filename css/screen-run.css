@@ -155,3 +155,6 @@ body.in-game.mini-split #ovl-mini .run-step { font-size: 3cqh; }
 /* 다음 버튼: 결과 창(탭 카드) 안 오른쪽 아래 */
 .rt-next-row { display: flex; justify-content: flex-end; margin-top: 1.6cqh; }
 .rt-next-row #run-next { position: static; z-index: auto; }
+@media (max-height: 400px) { body.in-game #sch-acts .sch-pane > .card .fxs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; } body.in-game #sch-acts .sch-pane > .card .fxs > * { min-width: 0; overflow: hidden; } }
+@media (max-height: 400px) { body.in-game #sch-acts .sch-pane > .card .fxs img { flex: none; } }
+@media (max-height: 400px) and (max-width: 720px) { .forecast .fc .fa, .forecast .fc i { display: none; } .forecast .fc { flex: none; } } /* 작은 폰: 예상 칸은 끝값만 */
