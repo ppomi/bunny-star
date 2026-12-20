@@ -3255,7 +3255,7 @@
     e.preventDefault(); wantLandscape();
     const name = $('#name-input').value.trim().slice(0, 6) || '토토';
     if (TAKEN_NAMES.includes(name.replace(/\s+/g, ''))) { // 게임 속 다른 캐릭터 이름은 못 쓴다
-      toast(`'${name}'은(는) 이미 게임에 나오는 친구 이름이에요. 다른 이름을 지어 주세요.`, 2400); $('#name-input').select(); return;
+      toast(`'${name}'은(는) 게임에 나오는 친구 이름이에요. 다른 이름을 지어 주세요.`, 2400); $('#name-input').select(); return;
     }
     closeModal('#mdl-name');
     state = newState(name);
