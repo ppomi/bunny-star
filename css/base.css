@@ -27,3 +27,7 @@ select { border-width: var(--bw) !important; border-radius: var(--r-m) !importan
 body * { touch-action: none; } }
 @media (orientation: portrait) and (pointer: coarse) { textarea,
 input[type=text] { touch-action: auto; } }
+
+/* 스크롤바는 숨기고 스크롤(휠·드래그·터치)은 그대로 */
+* { scrollbar-width: none !important; -ms-overflow-style: none; }
+*::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
