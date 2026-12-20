@@ -17,7 +17,7 @@
 .run-pop > * { flex: none; }
 :is(.run-pop, .flt, .rt-pane) .fan-letter i { font-size: .9em; }
 .mban .mrew { flex: none; flex-direction: row; align-items: center; gap: .8cqh; padding: .6cqh 2cqh; border: var(--bw) solid #e8b85a; border-radius: var(--r-pill); background: #fff; font-size: 4.2cqh; font-weight: 700; color: #a0581c; }
-.ln.lead { font-size: 1.06em; font-weight: 700; }
+.ln.lead { font-size: 1em; font-weight: 700; }
 .ln.k-good { color: var(--hot); font-weight: 700; }
 .ln.k-bad,
 .ln.k-mistake { color: #c22c4a; font-weight: 700; }
