@@ -1313,7 +1313,6 @@
         <span class="ometa">${esc(x.genre)} · ${SIZES[x.size].name}</span>
         <span class="osyn" title="눌러서 줄거리 전체 보기">${esc(x.synopsis)}</span>
         ${offerInfo(x, o)}
-        <span class="ocheck">${on ? '✔ 출연하기로 함' : full ? '더는 출연할 수 없어요 (동시에 3작품까지)' : '출연하기'}</span>
       </button>`;
     }).join('');
     const warn = total >= 2
@@ -1327,7 +1326,7 @@
   function offerInfo(x, o) {
     return `<span class="oinfo"><span class="oi" title="반기당 출연료"><img src="${iconURL('carrot', 3)}" alt="출연료">${showPay(o)}<small>/반기</small></span>`
       + `<span class="oi" title="공연 기간"><img src="${iconURL('calendar', 3)}" alt="기간">${x.seasons * 6}<small>개월</small></span>`
-      + `<span class="oi" title="공연 1회 체력 소모"><img src="${iconURL('bolt', 3)}" alt="체력">-${showHpCost(state, x, 1)}</span></span>` + offerFit(x, o);
+      + `<span class="oi" title="공연 1회 체력 소모"><img src="${iconURL('bolt', 3)}" alt="체력">-${showHpCost(state, x, 1)}</span>` + offerFit(x, o) + '</span>'; // 평가도 같은 줄에 붙여 좁은 카드에서 한 줄 아끼기
   }
   // 작품 비교 도우미: 지금 재능으로 호평이 날지 + 겹치기 체력 부담
   function offerFit(x, o) {
@@ -3008,6 +3007,14 @@
   ['fullscreenchange', 'webkitfullscreenchange'].forEach((ev) => document.addEventListener(ev, () => { Full.sync(); setTimeout(() => window.dispatchEvent(new Event('resize')), 120); }));
   for (const id of ['#full-btn', '#menu-full', '#rot-full']) { const b = $(id); if (b) b.addEventListener('click', () => Full.toggle()); }
   Full.sync();
+  { // 아이폰·아이패드 사파리로 처음 들어오면 한 번만: 홈 화면에 추가하면 전체 화면
+    const ios = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let seen = true; try { seen = !!localStorage.getItem('bunnystar-ios-hint'); } catch (e) {}
+    if (ios && !Full.standalone() && window.top === window && !seen) {
+      try { localStorage.setItem('bunnystar-ios-hint', '1'); } catch (e) {}
+      setTimeout(() => toast('아이폰·아이패드는 사파리 [공유] → [홈 화면에 추가]로 열면 전체 화면으로 즐길 수 있어요!', 5200), 900);
+    }
+  }
 
   // 버튼을 누르면 작게 '뿅'
   document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('button')) { try { MiniGames.SFX.init(); MiniGames.SFX.click(); } catch (er) {} } }, true);

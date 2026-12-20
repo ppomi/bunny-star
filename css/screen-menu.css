@@ -30,7 +30,7 @@
 .mini-say .say-tag { display: inline-block; margin: 0 .45em .1em 0; padding: .08em .55em .12em; border-radius: var(--r-pill); background: var(--hot); color: #fff; font-style: normal; font-size: .78em; vertical-align: .08em; white-space: nowrap; }
 .album-item { display: flex; flex-direction: column; gap: 2px; padding: 6px; border: var(--bw) solid var(--line); border-radius: var(--r-m); background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; box-shadow: var(--lip); }
 .poster-card .poster-title { position: absolute; left: 4%; right: 4%; bottom: 3%; height: 19%; display: flex; align-items: center; justify-content: center; text-align: center; color: #fff6c8; font-weight: 700; font-size: 13cqw; line-height: 1.05; word-break: keep-all; overflow: hidden; text-shadow: 0 .06em 0 #000, .06em 0 0 #000, -.06em 0 0 #000, 0 -.06em 0 #000; }
-.ofit { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.ofit { display: contents; }
 .ofit .ofs,
 .ofit .ofb { padding: 0 7px; border-radius: var(--r-pill); font-size: calc(12px * var(--fs)); font-weight: 700; border: 2px solid; white-space: nowrap; }
 .ofit .ofb { color: #a0581c; border-color: #f0c890; background: #fff6ea; }
