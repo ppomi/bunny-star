@@ -1,7 +1,9 @@
 // 배포용 빌드: 모든 JS를 index.html 한 파일에 넣고 주석·공백을 걷어 낸다.
 // 원본 파일은 그대로 두고 dist/index.html 만 새로 만든다.  실행: node tools/build.js
 const fs = require('fs'), path = require('path');
-const ts = require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'typescript'));
+const ts = (() => { // 프로젝트에 설치된 typescript가 있으면 그걸, 없으면 전역 설치본을 쓴다
+  try { return require('typescript'); } catch (e) { return require(path.join(require('child_process').execSync('npm root -g').toString().trim(), 'typescript')); }
+})();
 const SRC = path.join(__dirname, '..'), OUT = path.join(SRC, 'dist');
 
 function minifyJS(code, name) {

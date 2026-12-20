@@ -13,7 +13,7 @@
 ## 빌드
 
 ```bash
-npm install -g typescript
+npm install --no-save typescript   # 또는 npm install -g typescript
 node tools/build.js
 ```
 
