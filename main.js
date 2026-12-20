@@ -1308,12 +1308,11 @@
     $('#off-list').innerHTML = state.offers.map((o) => {
       const x = SHOW_BY_ID[o.id], on = picked.has(o.id);
       const full = !on && total >= MAX_SHOWS;
-      const wts = Object.entries(x.w).sort((a, b) => b[1] - a[1]).map(([k, w]) => `${statIco(k)}${'●'.repeat(Math.round(w * 5))}`).join(' · ');
       return `<button class="offer ${on ? 'on' : ''}" data-off="${o.id}" ${full ? 'disabled' : ''}>
         <span class="otop"><b>〈${esc(x.title)}〉</b>${state.played && state.played[o.id] ? `<span class="orep">${state.played[o.id].n + 1}번째</span>` : ShowDex.load()[o.id] ? '' : '<span class="onew">첫 출연</span>'}<span class="orole">${ROLES[o.role].name}</span></span>
         <span class="ometa">${esc(x.genre)} · ${SIZES[x.size].name}</span>
         <span class="osyn" title="눌러서 줄거리 전체 보기">${esc(x.synopsis)}</span>
-        ${offerInfo(x, o, wts)}
+        ${offerInfo(x, o)}
         <span class="ocheck">${on ? '✔ 출연하기로 함' : full ? '더는 출연할 수 없어요 (동시에 3작품까지)' : '출연하기'}</span>
       </button>`;
     }).join('');
@@ -1324,12 +1323,11 @@
     $('#off-warn').classList.toggle('hot', total >= 2);
   }
   { const r = $('#mdl-offer .row'); if (r) r.prepend($('#off-warn')); } // 안내 문구는 버튼 줄 왼쪽에
-  // 작품 정보 줄: 글자 대신 아이콘 (출연료 · 기간 · 체력 · 중요한 재능)
-  function offerInfo(x, o, wts) {
+  // 작품 정보 줄: 글자 대신 아이콘 (출연료 · 기간 · 체력)
+  function offerInfo(x, o) {
     return `<span class="oinfo"><span class="oi" title="반기당 출연료"><img src="${iconURL('carrot', 3)}" alt="출연료">${showPay(o)}<small>/반기</small></span>`
       + `<span class="oi" title="공연 기간"><img src="${iconURL('calendar', 3)}" alt="기간">${x.seasons * 6}<small>개월</small></span>`
-      + `<span class="oi" title="공연 1회 체력 소모"><img src="${iconURL('bolt', 3)}" alt="체력">-${showHpCost(state, x, 1)}</span>`
-      + `<span class="oi owts" title="중요한 재능">${wts}</span></span>` + offerFit(x, o);
+      + `<span class="oi" title="공연 1회 체력 소모"><img src="${iconURL('bolt', 3)}" alt="체력">-${showHpCost(state, x, 1)}</span></span>` + offerFit(x, o);
   }
   // 작품 비교 도우미: 지금 재능으로 호평이 날지 + 겹치기 체력 부담
   function offerFit(x, o) {
@@ -1344,12 +1342,11 @@
   // 줄거리 전체 보기 (플로팅 카드)
   function openOfferDetail(id) {
     const o = state.offers.find((v) => v.id === id), x = SHOW_BY_ID[id], on = picked.has(id);
-    const wts = Object.entries(x.w).sort((a, b) => b[1] - a[1]).map(([k, w]) => `${statIco(k)}${'●'.repeat(Math.round(w * 5))}`).join(' · ');
     const full = !on && state.contracts.length + picked.size >= MAX_SHOWS;
     const d = $('#off-detail');
     d.innerHTML = `<div class="od-card"><div class="od-head"><b>〈${esc(x.title)}〉</b><span class="orole">${ROLES[o.role].name}</span><button type="button" class="od-x" aria-label="닫기">×</button></div>
       <span class="ometa">${esc(x.genre)} · ${SIZES[x.size].name}</span>
-      <p class="od-syn">${esc(x.synopsis)}</p>${offerInfo(x, o, wts)}
+      <p class="od-syn">${esc(x.synopsis)}</p>${offerInfo(x, o)}
       <button type="button" class="btn ${on ? '' : 'primary'} od-pick" ${full ? 'disabled' : ''}>${on ? '출연 취소' : full ? '더 겹칠 수 없어요' : '이 작품에 출연하기'}</button></div>`;
     d.hidden = false;
     d.onclick = (e) => {

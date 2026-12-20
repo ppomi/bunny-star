@@ -56,7 +56,6 @@
 @media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-offer .row { align-items: center; flex-wrap: nowrap !important; } }
 @media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-offer .row .off-warn { flex: 1 1 auto; margin: 0 !important; font-size: var(--t-s); line-height: 1.35; min-width: 0; } }
 .oi { display: inline-flex; align-items: center; gap: 3px; height: 24px; padding: 0 var(--s2); border-radius: var(--r-pill); background: #fff3f8; border: 1px solid #f0d6e4; font-size: var(--t-s); color: var(--ink); white-space: nowrap; }
-.oi.owts { background: none; border: 0; padding: 0; color: #a2708b; }
 .offer .osyn,
 .offer .otop b { cursor: zoom-in; }
 .offer .osyn { color: var(--ink); }
