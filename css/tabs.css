@@ -1,0 +1,9 @@
+/* tabs.css — 폴더 탭: .btab · .book-tabs
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.btab { font: inherit; font-size: calc(19px * var(--fs)); padding: 6px 16px; border: 3px solid var(--line); border-radius: 12px 12px 4px 4px; background: #f6e8f0; color: #a2708b; cursor: pointer; }
+.btab.on { background: #fff; color: var(--ink); box-shadow: 0 3px 0 var(--line); }
+.btab { box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center; gap: var(--s1); height: var(--h-s); min-height: 0 !important; padding: 0 var(--s3) !important; font-size: var(--t-s) !important; line-height: 1 !important; border-width: var(--bw) !important; border-radius: var(--r-pill) !important; white-space: nowrap; vertical-align: middle; }
+.btab { border-radius: var(--r-m) var(--r-m) var(--r-s) var(--r-s) !important; height: var(--h-m); font-size: var(--t-m) !important; }
+.btab { border-radius: 6px 6px 0 0 !important; border-bottom: 0 !important; height: 36px !important; }
+.btab.on { position: relative; top: var(--bw); height: 40px !important; box-shadow: none !important; }

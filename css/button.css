@@ -1,0 +1,22 @@
+/* button.css — 버튼: .btn (+ .primary 등) · 버튼 줄(.row) · 스샷 버튼
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; padding: 8px 18px; border: 3px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: calc(18px * var(--fs)); cursor: pointer; box-shadow: 0 4px 0 var(--line); transition: transform .06s, box-shadow .06s; }
+.btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--line); }
+.btn.primary { background: var(--pink); color: #3a1430; }
+.btn.gold { background: var(--gold); }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+a.btn { text-decoration: none; }
+.row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; margin-top: 14px; }
+.btn.primary:hover:not(:disabled) { background: #f07aa8; }
+.btn:focus-visible { outline: 3px solid var(--lilac); }
+.btn { font-weight: 700; }
+.note-row .btn { min-height: 40px; padding: 4px 14px; }
+.shot-btn { position: fixed; right: max(12px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); z-index: 45; display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px 4px 8px; border: 3px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: calc(17px * var(--fs)); box-shadow: 0 3px 0 var(--line); cursor: pointer; }
+.shot-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+@media (max-width: 760px) and (orientation: landscape), (max-width: 760px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 760px) { .shot-btn { bottom: calc(86px + env(safe-area-inset-bottom)); padding: 3px 10px 3px 6px; } }
+body.in-game:not(.ovl-on) .shot-btn { display: none; }
+.shot-btn { display: none !important; }
+.btn.primary { box-shadow: var(--lip), inset 0 -3px 0 #c94f84 !important; }
+.row { gap: var(--s2); margin-top: var(--s3); }

@@ -1,0 +1,31 @@
+/* screen-shop.css — 방 꾸미기 · 의상실
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+#mdl-shop > .panel { width: min(720px, 100%); }
+.shop-money[hidden] { display: none; }
+.shop-money { display: inline-flex; align-items: center; gap: 4px; margin-left: 8px; font-size: calc(20px * var(--fs)); color: #b8862b; }
+.shop-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.shop-item { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; text-align: left; background: #fff; border: 3px solid var(--line); border-radius: 12px; box-shadow: 0 3px 0 var(--line); cursor: pointer; }
+.shop-item span { font-size: calc(15px * var(--fs)); color: #9a7c92; }
+.shop-item.on { background: #fff4f8; border-color: #e9679b; box-shadow: 0 3px 0 #e9679b; }
+.shop-item.on span { color: #e9679b; }
+.shop-item:disabled { opacity: .45; cursor: default; }
+#mdl-shop .row { justify-content: flex-end; margin-top: 12px; }
+.shop-item.preview { background: #fffbe6; border-style: dashed; border-color: #e8b85a; box-shadow: 0 3px 0 #e8b85a; }
+.shop-item.preview span { color: #b8862b; }
+.shop-foot { position: sticky; bottom: -18px; margin: 14px -18px -18px; padding: 10px 18px 14px; background: var(--cream); border-top: 2px solid var(--cream2); }
+#shop-cart { margin: 0 0 8px; font-size: calc(15px * var(--fs)); color: #9a7c92; }
+.shop-foot .row { margin-top: 0 !important; flex-wrap: wrap; gap: 8px; }
+#mdl-shop .frame { position: sticky; top: -18px; z-index: 3; }
+body.in-game #mdl-shop .frame { top: 0; }
+.shop-money { display: flex; align-items: center !important; gap: var(--s2); }
+.panel.colwrap .shop-foot { position: static !important; margin: var(--s2) 0 0 !important; padding: var(--s2) 0 0 !important; }
+body.in-game #mdl-shop > .panel.colwrap { grid-template-rows: auto auto minmax(0, 1fr) !important; }
+body.in-game #mdl-shop > .panel.colwrap > .wcol { grid-row: 2 / span 2 !important; }
+body.in-game #mdl-shop > .panel.colwrap > .shop-foot { grid-column: 1 !important; grid-row: 3 !important; align-self: start; min-width: 0; border-top: 0; margin: var(--s2) 0 0 !important; padding: 0 !important; }
+#mdl-shop .shop-foot #shop-cart { margin: 0 0 var(--s2); }
+#mdl-shop .shop-foot .row { flex-wrap: nowrap !important; justify-content: flex-start; }
+#mdl-shop .shop-foot .row .btn { flex: 0 1 auto; min-width: 0; white-space: nowrap; }
+#mdl-shop .shop-foot #shop-buy { flex: 1 1 auto; }
+.winbar .wt > h2 .shop-money { display: inline-flex; align-items: center; gap: 2px; color: #c98a1c; }
+.winbar .wt > h2 .shop-money img { height: 1em; width: auto; margin: 0; }

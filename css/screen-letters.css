@@ -1,0 +1,17 @@
+/* screen-letters.css — 팬레터 · 선물
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.gift-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.gift:nth-child(2) { animation-delay: .12s; }
+.gift:nth-child(3) { animation-delay: .24s; }
+.gift:nth-child(4) { animation-delay: .36s; }
+.fan-letter { display: flex; gap: 10px; align-items: flex-start; margin-top: 8px; padding: 10px 12px; background: #fffdf6; background-image: repeating-linear-gradient(transparent 0 25px, #f3dfe8 25px 26px); border: 2px dashed #e9a1bf; border-radius: 10px; font-size: calc(17px * var(--fs)); line-height: 26px; transform: rotate(-.6deg); animation: giftin .5s .15s both; }
+.fan-letter i { display: block; text-align: right; font-style: normal; color: #b0708f; }
+@media (prefers-reduced-motion: reduce) { .fan-letter { animation: none; } }
+#mdl-letters > .panel { width: min(560px, 100%); }
+.letters-list { display: grid; gap: 10px; max-height: calc(62 * var(--vh)); overflow: auto; padding: 4px 4px 8px; }
+.letters-list .fan-letter { margin: 0; animation: none; }
+.letters-list .fan-letter:nth-child(even) { transform: rotate(.5deg); }
+.fan-letter .lw { display: block; font-size: calc(13px * var(--fs)); color: #b0708f; line-height: 1.4; }
+#mdl-letters .row { justify-content: flex-end; margin-top: 10px; }
+.fan-letter { border-width: var(--bw) !important; border-radius: var(--r-m) !important; }

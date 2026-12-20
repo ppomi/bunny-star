@@ -1,0 +1,12 @@
+/* rotate.css — 세로 화면 안내 · 전체 화면 버튼 안내
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.rotate-ask { display: none; position: fixed; inset: 0; z-index: 100; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 24px; text-align: center; background: #f6e3f2; color: var(--ink); font-size: calc(18px * var(--fs)); line-height: 1.5; }
+.rot-phone { width: 70px; height: 120px; border: 6px solid var(--line); border-radius: 14px; background: #fff5fa; position: relative; animation: rotphone 2.4s ease-in-out infinite; }
+.rot-phone::after { content: ''; position: absolute; left: 50%; bottom: 6px; width: 14px; height: 4px; margin-left: -7px; border-radius: 2px; background: var(--line); }
+@media (orientation: portrait) and (pointer: coarse) { body.in-game:not(.rot-skip) .rotate-ask { display: flex; } }
+@media (prefers-reduced-motion: reduce) { .rot-phone { animation: none; transform: rotate(-90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { .rotate-ask { display: flex !important; } }
+@media (orientation: portrait) and (pointer: coarse) { #rot-skip { display: none !important; } }
+body.is-full #rot-full { display: none; }
+#rot-full { min-width: 220px; }

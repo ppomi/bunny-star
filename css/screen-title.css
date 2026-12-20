@@ -1,0 +1,70 @@
+/* screen-title.css — 타이틀 화면 (로고·무대·메뉴, 전체 화면 버튼)
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+#scr-title { flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px; }
+.logo { text-align: center; }
+.logo h1 { margin: 0; font-size: calc(clamp(34px, 9.4cqw, 60px) * var(--fs)); line-height: 1.05; text-wrap: balance; color: var(--pink2); letter-spacing: 2px; text-shadow: 3px 3px 0 #8c2a55, 6px 6px 0 #2a0f22; font-weight: normal; }
+.logo h1 .pre { display: block; font-size: .45em; letter-spacing: 4px; color: var(--gold); text-shadow: 2px 2px 0 #8c2a55; margin-bottom: 4px; }
+.logo p { margin: 6px 0 0; color: var(--lilac); font-size: calc(17px * var(--fs)); }
+#scr-title .frame { width: min(720px, 100%); }
+.title-menu { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.title-menu .btn { min-width: 150px; }
+.card .cn small { font-size: calc(12px * var(--fs)); color: #c0738f; }
+.winbar .wb span,
+.winbar .wb button { width: 26px; height: 24px; display: grid; place-items: center; padding: 0; font: inherit; font-size: calc(15px * var(--fs)); line-height: 1; background: #fff3f8; color: var(--line); border: 2px solid var(--line); border-radius: 6px; box-shadow: inset 0 -2px 0 #f3c3d6; }
+.logo h1 { color: #ff8fbb; text-shadow: 3px 3px 0 #fff, 6px 6px 0 var(--line); }
+.logo p { color: var(--line); background: #fff5fa; display: inline-block; padding: 3px 14px; border: 2px solid var(--line); border-radius: 99px; }
+.logo h1.pixlogo { margin: 0; line-height: 0; text-shadow: none; }
+#cv-logo { display: block; margin: 0 auto; width: min(560px, 101.2cqw); height: auto; image-rendering: pixelated; image-rendering: crisp-edges; }
+@media (max-width: 760px) and (orientation: landscape), (max-width: 760px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 760px) { .winbar .wb span,
+.winbar .wb button { width: 22px; height: 22px; font-size: calc(13px * var(--fs)); } }
+body.shotting .shot-btn,
+body.menu-open .shot-btn { display: none; }
+body.in-game .modal { padding: 0; align-items: stretch; justify-content: stretch; }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title.screen.on { position: fixed; inset: 0; display: grid; box-sizing: border-box; overflow: hidden; grid-template-columns: minmax(0, 1fr) min(calc(34 * var(--vw)), 380px); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "logo menu" "stage menu" "tip menu"; gap: calc(2.2 * var(--vh)) calc(3.5 * var(--vw)); padding: max(calc(3 * var(--vh)), env(safe-area-inset-top)) max(calc(4 * var(--vw)), env(safe-area-inset-right)) max(calc(3 * var(--vh)), env(safe-area-inset-bottom)) max(calc(4 * var(--vw)), env(safe-area-inset-left)); align-items: center; justify-items: center; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .logo { grid-area: logo; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title #cv-logo { width: auto; height: calc(22 * var(--vh)); max-width: 100%; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .logo p { margin-top: calc(.8 * var(--vh)); font-size: calc(calc(1.6 * var(--vh)) + 7px); padding: calc(.3 * var(--vh)) 1.2em; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .frame { grid-area: stage; width: min(100%, calc((calc(100 * var(--vh)) - calc(22 * var(--vh)) - calc(20 * var(--vh)) - 46px) * 16 / 9)); align-self: center; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .title-menu { grid-area: menu; flex-direction: column; flex-wrap: nowrap; align-self: center; width: 100%; gap: calc(1.8 * var(--vh)); } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .title-menu .btn { width: 100%; min-width: 0; font-size: calc(calc(1.8 * var(--vh)) + 8px); padding: calc(1.3 * var(--vh)) 1em; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .title-menu .btn.primary { font-size: calc(calc(2.4 * var(--vh)) + 8px); padding: calc(1.9 * var(--vh)) 1em; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .tip { grid-area: tip; margin: 0; font-size: calc(calc(1.1 * var(--vh)) + 7px); text-align: center; max-width: 100%; } }
+@media (orientation: landscape) and (max-height: 600px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #scr-title .tip { display: none; } }
+@media (orientation: landscape) and (max-height: 600px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #scr-title.screen.on { grid-template-areas: "logo menu" "stage menu" "stage menu"; } }
+@media (orientation: landscape) and (max-height: 600px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #scr-title .frame { width: min(100%, calc((calc(100 * var(--vh)) - calc(22 * var(--vh)) - calc(16 * var(--vh)) - 48px) * 16 / 9)); } }
+.winbar .wb button { box-sizing: border-box; height: var(--wh); min-width: var(--wh); width: auto; padding: 0 .45em; font-size: .95em; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+@media (max-width: 640px) and (orientation: landscape), (max-width: 640px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 640px) { .winbar .wb button { width: auto; height: var(--wh); } }
+.swipe-arrow.next span { border-left: 10px solid var(--hot); border-right: 0; margin-left: 4px; }
+.swipe-arrow.prev span { border-right: 10px solid var(--hot); border-left: 0; margin-right: 4px; }
+.swipe-arrow.next span { border-left-width: 15px !important; margin-left: 0; }
+.swipe-arrow.prev span { border-right-width: 15px !important; margin-right: 0; }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title.screen.on { --tgap: calc(1.8 * var(--vh)); --fw: min(calc(60 * var(--vw)), calc((calc(100 * var(--vh)) - calc(22 * var(--vh)) - calc(20 * var(--vh)) - 46px) * 16 / 9)); grid-template-columns: var(--fw) min(calc(26 * var(--vw)), 360px); grid-template-rows: auto max-content auto; grid-template-areas: "logo ." "stage menu" "tip ."; column-gap: var(--tgap); justify-content: center; align-content: center; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .frame { width: var(--fw); align-self: start; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .title-menu { align-self: stretch; gap: var(--tgap); } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .title-menu .btn { flex: 1 1 0; min-height: 0; max-height: calc(9 * var(--vh) + 16px); line-height: 1.1; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse) { #scr-title .title-menu .btn.primary { flex-grow: 1.35; max-height: calc(12 * var(--vh) + 16px); } }
+@media (orientation: landscape) and (max-height: 600px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #scr-title.screen.on { grid-template-areas: "logo ." "stage menu"; grid-template-rows: auto max-content; --fw: min(calc(60 * var(--vw)), calc((calc(100 * var(--vh)) - calc(14 * var(--vh)) - calc(14 * var(--vh)) - 52px) * 16 / 9)); } }
+@media (orientation: landscape) and (max-height: 600px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #scr-title #cv-logo { height: calc(14 * var(--vh)); } }
+@media (orientation: landscape) and (max-height: 600px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #scr-title .title-menu .btn,
+#scr-title .title-menu .btn.primary { padding-top: 0; padding-bottom: 0; } }
+.full-btn { display: none; position: fixed; z-index: 46; top: max(8px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); align-items: center; gap: 6px; padding: 6px 12px; border: 3px solid var(--line); border-radius: 99px; background: #fff5fa; color: var(--ink); font: inherit; font-size: calc(14px * var(--fs)); font-weight: 700; box-shadow: 0 3px 0 var(--line); cursor: pointer; }
+.full-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+@media (pointer: coarse) { body.at-title:not(.is-full) .full-btn { display: inline-flex; } }
+body:has(.modal:not([hidden])) .full-btn { display: none !important; }
+
+/* 타이틀 버튼 꼬리표: 왼쪽 위 모서리의 작은 도트 영어 (PLAY · PRACTICE …) */
+#scr-title .title-menu .btn { position: relative; overflow: visible; }
+#scr-title .title-menu .ttag { position: absolute; left: .9em; top: 0; translate: 0 -55%; display: inline-flex; align-items: center; padding: 3px 6px; border-radius: 6px; background: var(--line); color: #fff; line-height: 0; box-shadow: 0 2px 0 rgba(138, 74, 108, .35); pointer-events: none; }
+#scr-title .title-menu .btn.primary .ttag { background: var(--hot); }
+#scr-title .title-menu .btn.gold .ttag { background: #c98a1c; }
+#scr-title .title-menu .ttag .pxt { height: 9px; }
+@media (min-height: 700px) and (min-width: 900px) { #scr-title .title-menu .ttag .pxt { height: 11px; } }
+
+/* 미니게임 연습 카드: 최고 기록 배지 (오른쪽) */
+#practice-list .card { position: relative; }
+#practice-list .cbest { position: absolute; right: 8px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 22px; line-height: 1; color: var(--line); }
+#practice-list .cbest .pxw { filter: drop-shadow(1px 0 0 var(--line)) drop-shadow(-1px 0 0 var(--line)) drop-shadow(0 1px 0 var(--line)) drop-shadow(0 -1px 0 var(--line)); }
+#practice-list .cbest small { font-size: 11px; color: var(--line); }
+#practice-list .cbest.none { font-size: 11px; color: #b9a8c6; }
+#practice-list .cbest.grade-S { color: #ffd166 !important; }

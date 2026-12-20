@@ -1,0 +1,29 @@
+/* base.css — 기본: 리셋·body·글꼴·화면 전환
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+* { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+html,
+body { margin: 0; height: 100%; }
+body { background: radial-gradient(ellipse at 50% -10%, #3a2150 0%, var(--bg) 60%) fixed, var(--bg); color: var(--cream); font-family: 'Jua', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; font-size: calc(16px * var(--fs)); line-height: 1.4; overflow-x: clip; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+button { font: inherit; color: inherit; }
+canvas.pix { display: block; width: 100%; height: auto; aspect-ratio: 224 / 126; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; }
+[hidden] { display: none !important; }
+.screen { display: none; min-height: 100%; }
+.screen.on { display: flex; }
+body { color: var(--ink); background-color: #d9ccf3; background-image:
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'140'%20height%3D'140'%20shape-rendering%3D'crispEdges'%3E%0A%3Cg%20fill%3D'%23fff6c9'%3E%3Crect%20x%3D'20'%20y%3D'18'%20width%3D'1'%20height%3D'7'%2F%3E%3Crect%20x%3D'17'%20y%3D'21'%20width%3D'7'%20height%3D'1'%2F%3E%3Crect%20x%3D'19'%20y%3D'20'%20width%3D'3'%20height%3D'3'%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D'%23ffffff'%3E%3Crect%20x%3D'90'%20y%3D'40'%20width%3D'2'%20height%3D'2'%2F%3E%3Crect%20x%3D'50'%20y%3D'96'%20width%3D'2'%20height%3D'2'%2F%3E%3Crect%20x%3D'118'%20y%3D'110'%20width%3D'2'%20height%3D'2'%2F%3E%3Crect%20x%3D'64'%20y%3D'30'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'10'%20y%3D'70'%20width%3D'1'%20height%3D'1'%2F%3E%3Crect%20x%3D'130'%20y%3D'70'%20width%3D'1'%20height%3D'1'%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D'%23ffd1e6'%3E%3Crect%20x%3D'104'%20y%3D'80'%20width%3D'1'%20height%3D'5'%2F%3E%3Crect%20x%3D'102'%20y%3D'82'%20width%3D'5'%20height%3D'1'%2F%3E%3C%2Fg%3E%0A%3Cg%20fill%3D'%23fff6c9'%3E%3Crect%20x%3D'34'%20y%3D'120'%20width%3D'1'%20height%3D'5'%2F%3E%3Crect%20x%3D'32'%20y%3D'122'%20width%3D'5'%20height%3D'1'%2F%3E%3C%2Fg%3E%0A%3C%2Fsvg%3E"),
+    linear-gradient(180deg, #cdbdf0, #f3d6ec); background-size: 140px 140px, 100% 100%; background-attachment: fixed; }
+.screen { position: relative; z-index: 1; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+body { font-synthesis: none; }
+h1,
+h2 { font-weight: 700; }
+.screen { position: relative; z-index: 1; }
+body { word-break: keep-all; overflow-wrap: anywhere; }
+input,
+textarea,
+select { border-width: var(--bw) !important; border-radius: var(--r-m) !important; }
+@media (orientation: portrait) and (pointer: coarse) { body,
+body * { touch-action: none; } }
+@media (orientation: portrait) and (pointer: coarse) { textarea,
+input[type=text] { touch-action: auto; } }

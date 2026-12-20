@@ -1,0 +1,8 @@
+# 앱 설치 정보 파일 형식 알려 주기
+AddType application/manifest+json .webmanifest
+# 게임 수정본이 바로 반영되도록 sw.js·index.html은 늘 새로 받기
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|index\.html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

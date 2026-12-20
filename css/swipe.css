@@ -1,0 +1,14 @@
+/* swipe.css — 가로 스와이프 목록: 화살표·힌트
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.swipe-arrow { position: absolute; z-index: 6; width: 34px; height: 34px; margin-top: -17px; padding: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border: var(--bw) solid var(--line); border-radius: var(--r-pill); background: rgba(255, 250, 244, .95); box-shadow: var(--lip); cursor: pointer; animation: swnudge 1.6s ease-in-out infinite; }
+.swipe-arrow.next { transform: translateX(-100%); --dx: 4px; }
+.swipe-arrow.prev { --dx: -4px; }
+.swipe-arrow[hidden] { display: none; }
+.swipe-arrow span { width: 0; height: 0; border: 7px solid transparent; }
+.swipe-arrow:active { box-shadow: 0 1px 0 var(--line); }
+@media (prefers-reduced-motion: reduce) { .swipe-arrow { animation: none; } }
+.swipe-arrow { background: none !important; border: 0 !important; box-shadow: none !important; width: 28px; height: 40px; margin-top: -20px; }
+.swipe-arrow span { border-width: 11px !important; }
+.swipe-arrow span { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 0 rgba(138,74,108,.35)); }
+.drag-x { cursor: grabbing !important; scroll-snap-type: none !important; user-select: none; }

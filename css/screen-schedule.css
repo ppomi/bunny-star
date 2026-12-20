@@ -1,0 +1,130 @@
+/* screen-schedule.css — 스케줄 짜기
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.slot:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.slot.show { border-style: solid; border-color: #b8862b; background: #fff8e1; cursor: default; }
+.slot.show .x { color: #b8862b; }
+#mdl-sched .row { position: sticky; bottom: -18px; margin: 14px -18px -18px; padding: 12px 18px; background: var(--cream); border-top: 2px solid var(--cream2); }
+.slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.slot { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 92px; padding: 8px 4px; border: 3px dashed #c7a7b9; border-radius: 12px; background: #fdf1e6; cursor: pointer; color: var(--ink); }
+.slot.full { border-style: solid; border-color: var(--line); background: #fff; }
+.slot-name { font-size: calc(13px * var(--fs)); color: #9a7c92; }
+.slot img { width: 36px; image-rendering: pixelated; }
+.slot-act { font-size: calc(15px * var(--fs)); text-align: center; }
+.slot-empty { margin-top: 16px; color: #c7a7b9; }
+.slot .x { position: absolute; top: 4px; right: 6px; font-size: calc(11px * var(--fs)); color: #c0738f; }
+.budget { display: flex; align-items: center; gap: 6px; margin: 10px 0 2px; font-size: calc(15px * var(--fs)); }
+.budget img { width: 18px; image-rendering: pixelated; }
+#sch-acts h3 { margin: 12px 0 6px; font-size: calc(15px * var(--fs)); font-weight: normal; color: #9a7c92; }
+@media (max-width: 760px) and (orientation: landscape), (max-width: 760px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 760px) { #mdl-sched .row { bottom: -14px; margin: 12px -14px -14px; padding: 10px 14px; } }
+@media (max-width: 760px) and (orientation: landscape), (max-width: 760px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 760px) { #mdl-sched .row .btn { flex: 1; padding: 8px 10px; } }
+@media (max-width: 760px) and (orientation: landscape), (max-width: 760px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 760px) { .slot { min-height: 82px; } }
+.slot:focus-visible { outline: 3px solid var(--lilac); }
+#sch-acts h3,
+.slot-name { color: #a2708b; }
+.slot { background: #fff8fb; border-color: #e7b6cb; }
+.slot.full { background: #fff; border-color: var(--line); }
+.slot.show { background: #fff6dc; border-color: #d9a94a; }
+.slot-act { font-weight: 700; }
+.gift img { width: 24px; height: auto; image-rendering: pixelated; }
+.fan-letter img { width: 30px; flex: none; margin-top: 2px; image-rendering: pixelated; }
+.shop-money img { width: 20px; image-rendering: pixelated; }
+#shop-list h3 { margin: 14px 0 6px; font-size: calc(19px * var(--fs)); font-weight: normal; color: #9a7c92; }
+#perk-box h3 { margin: 12px 0 6px; font-size: calc(18px * var(--fs)); font-weight: normal; }
+.slot-list { display: grid; gap: 8px; }
+.slot-card .sn { grid-row: span 2; padding: 2px 8px; border-radius: 999px; background: #c9b8f4; font-size: calc(14px * var(--fs)); }
+.slot-card .sd { font-size: calc(14px * var(--fs)); color: #9a7c92; }
+.slot-card.warn { border-color: #e9679b; background: #fff0f6; }
+.slot-card:disabled { opacity: .45; cursor: default; }
+.slot-quit { margin-top: 4px; padding: 2px 10px; border: 2px solid #c93d5e; border-radius: 999px; background: #fff; color: #c93d5e; font: inherit; font-size: calc(13px * var(--fs)); cursor: pointer; }
+.slot-quit:disabled { opacity: .5; cursor: default; }
+.slot.show.quitting { border-color: #c93d5e; background: #fff0f3; }
+.slot.show.quitting .slot-quit { background: #c93d5e; color: #fff; }
+.quit-cost { font-size: calc(12px * var(--fs)); color: #c93d5e; text-align: center; line-height: 1.25; }
+body.in-game #mdl-sched .row { bottom: max(-14px, calc(-1 * env(safe-area-inset-bottom))); margin: 14px -18px -14px; }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched > .panel { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto; column-gap: 20px; overflow: hidden; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .winbar { grid-column: 1 / -1; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched h2 { grid-column: 1; margin-bottom: 8px; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slots { grid-column: 1; grid-row: 3; grid-template-columns: minmax(0, 1fr); align-content: start; overflow: auto; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot { min-height: 0; display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; justify-items: start; gap: 4px 10px; padding: 6px 12px; text-align: left; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot img { width: 28px; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot-act { text-align: left; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot-empty { margin: 0; grid-column: 2 / -1; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot-quit,
+body.in-game #mdl-sched .quit-cost { grid-column: 1 / -1; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .budget { grid-column: 1; grid-row: 4; flex-wrap: wrap; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts { grid-column: 2; grid-row: 2 / 5; overflow: auto; min-height: 0; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts h3:first-child { margin-top: 0; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .row { grid-column: 1 / -1; grid-row: 5; position: static; margin: 8px 0 0; padding: 8px 0 0; } }
+body.in-game #mdl-sched .slot-act { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.preset-box { display: grid; gap: 6px; margin: 8px 0; padding: 10px; border: 3px dashed #e2c2d3; border-radius: 12px; background: #fff8fb; }
+.preset-row { display: flex; align-items: center; gap: 8px; }
+.preset-row .pname { flex: 1; min-width: 0; font-size: calc(15px * var(--fs)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.preset-row .pname.empty { color: #b8a3b0; }
+body.in-game #mdl-sched .slot { grid-template-columns: auto auto minmax(0, 1fr) auto !important; }
+body.in-game #mdl-sched .slot .x { position: static; grid-column: 4; grid-row: 1; align-self: center; }
+.slot-quit { box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center; gap: var(--s1); height: var(--h-s); min-height: 0 !important; padding: 0 var(--s3) !important; font-size: var(--t-s) !important; line-height: 1 !important; border-width: var(--bw) !important; border-radius: var(--r-pill) !important; white-space: nowrap; vertical-align: middle; }
+.slot,
+.preset-box,
+.budget { border-width: var(--bw) !important; border-radius: var(--r-m) !important; }
+.slot.sel { border-style: solid !important; border-color: var(--hot) !important; background: #fff0f6 !important; box-shadow: 0 0 0 var(--bw) var(--hot) inset !important; }
+.slot.sel .slot-empty { color: var(--hot); }
+.sch-head { font-size: var(--t-m); color: #a2708b; margin: 0 0 var(--s2); }
+.sch-tabs { display: flex; gap: var(--s1); margin-bottom: var(--s2); flex-wrap: wrap; }
+.sch-tab { font: inherit; display: inline-flex; align-items: center; height: var(--h-s); padding: 0 var(--s3); font-size: var(--t-s); font-weight: 700; color: #a2708b; cursor: pointer; background: #f6e3ee; border: var(--bw) solid var(--line); border-radius: var(--r-pill); }
+.sch-tab.on { background: var(--hot); color: #fff; }
+.sch-pane[hidden] { display: none !important; }
+#sch-acts .card.picked { border-color: var(--hot) !important; background: #fff0f6; }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts { display: flex !important; flex-direction: column; overflow: hidden !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-head,
+body.in-game #sch-acts .sch-tabs { flex: none; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane { flex: 1 1 auto; min-height: 0; display: flex !important; gap: var(--s2); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; padding: 2px 2px var(--s2); overscroll-behavior-x: contain; scrollbar-width: thin; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane > .card { flex: 0 0 calc((100% - 2 * var(--s2)) / 3); scroll-snap-align: start; height: 100%; box-sizing: border-box; align-content: center; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane[hidden] { display: none !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .card { grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: var(--s2); row-gap: 2px; padding: var(--s2) var(--s3); min-height: 0; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .card > img { width: 32px; height: 32px; grid-row: 1 / span 2; grid-column: 1; align-self: center; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .card { text-align: left; align-items: center; justify-items: start; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .card .cn { grid-column: 2; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .card .cn { font-size: var(--t-m); line-height: 1.2; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .card .cd { display: none; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .card:disabled .cd { display: block; grid-column: 2; font-size: var(--t-xs); } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot.show { grid-template-columns: auto auto minmax(0, 1fr) auto !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot.show .x { display: none; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot.show .slot-quit { grid-column: 4 !important; grid-row: 1 !important; height: 22px; padding: 0 var(--s2) !important; font-size: var(--t-xs) !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .slot.show .quit-cost { grid-column: 1 / -1; } }
+.sch-tabs { gap: 3px !important; flex-wrap: nowrap !important; border-bottom: var(--bw) solid var(--line); padding: 0 var(--s2); margin-bottom: var(--s2) !important; align-items: flex-end; }
+.sch-tab { height: 30px !important; border-radius: 6px 6px 0 0 !important; border-bottom: 0 !important; margin-bottom: 0; padding: 0 var(--s3) !important; background: #f3dbe7 !important; color: #a2708b !important; box-shadow: inset 0 -3px 0 rgba(138,74,108,.12); }
+.sch-tab.on { height: 34px !important; background: var(--hot) !important; color: #fff !important; box-shadow: inset 0 2px 0 rgba(255,255,255,.35); position: relative; top: var(--bw); }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane > .card { grid-template-columns: 28px minmax(0, 1fr) !important; grid-template-rows: auto 1fr !important; align-content: start !important; row-gap: var(--s2) !important; padding: var(--s3) !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane > .card > img { grid-row: 1 !important; width: 28px !important; height: 28px !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane > .card .cn { grid-column: 2 !important; grid-row: 1; align-self: center; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane > .card:disabled .cd { grid-column: 1 / -1 !important; grid-row: 2; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane > .card { padding: var(--s2) var(--s2) var(--s2) var(--s3) !important; row-gap: 6px !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts .sch-pane > .card .fx { height: 19px; padding: 0 6px !important; } }
+#sch-budget .living { display: inline-flex; align-items: center; gap: 3px; }
+#sch-budget .living img { width: 16px; }
+body.in-game #mdl-sched .slot.show.quitting { height: auto !important; min-height: max-content !important; grid-template-rows: auto auto !important; }
+body.in-game #mdl-sched .slot.show .quit-cost i { font-style: normal; white-space: nowrap; display: inline-flex; align-items: center; }
+body.in-game #mdl-sched .slot.show .quit-cost { grid-column: 1 / -1 !important; grid-row: 2 !important; display: flex; align-items: center; gap: 2px 8px; flex-wrap: wrap; font-size: var(--t-xs); color: #c22c4a; }
+#sch-slots { grid-auto-rows: max-content !important; grid-template-rows: none !important; }
+#sch-acts .sch-pane { cursor: grab; }
+#sch-acts .sch-pane { touch-action: pan-y; }
+@media (max-height: 540px) { body.in-game #mdl-sched .slot { padding-top: 4px; padding-bottom: 4px; } }
+@media (max-height: 540px) { body.in-game #mdl-sched .slot img { width: 22px; } }
+#sch-budget { display: none !important; }
+.forecast { display: flex; flex-direction: column; gap: 3px; margin-top: auto; padding-top: 6px; font-size: calc(12.5px * var(--fs)); flex: none; }
+.forecast .frow { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; min-width: 0; }
+.forecast .ftitle { font-size: .9em; color: #a2708b; flex: none; }
+.forecast .fc i { font-style: normal; color: #b9a0b0; margin: 0 1px; }
+.forecast .fgoal { display: flex; align-items: center; gap: 3px; color: #8a6a7a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.forecast .fgoal.ok { color: #2f8f5f; }
+.forecast .fgoal.no { color: #c0602a; }
+.forecast .frisk { color: #c22c4a; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#sch-go.armed { background: #e8435a !important; }
+body.in-game #mdl-sched .forecast { grid-column: 1; grid-row: 4; align-self: end; }
+body.in-game #mdl-sched .preset-box { grid-column: 1; }
+
+/* 이번 반기 날씨 (비 · 무지개): 예상 줄 아래 작은 안내 */
+.forecast .fwx { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 0 6px; border-radius: var(--r-pill); font-size: .92em; white-space: nowrap; }
+.forecast .fwx.rain { background: #e4ecfa; color: #4a5e8a; }
+.forecast .fwx.rainbow { background: #fff3d6; color: #a8672a; }

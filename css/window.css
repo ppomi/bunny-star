@@ -1,0 +1,67 @@
+/* window.css — 창: .modal · .panel · 제목줄(.winbar) · 장면 틀(.frame) · 스크롤 칸
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.panel { background: var(--cream); color: var(--ink); border: 3px solid var(--line); border-radius: 14px; box-shadow: 0 5px 0 var(--line), inset 0 -4px 0 var(--cream2); }
+.frame { border: 4px solid var(--line); border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 3px #0c0612, 0 10px 30px rgba(0,0,0,.5); }
+.modal { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(12, 6, 18, .72); }
+.modal > .panel { width: min(760px, 100%); max-height: calc(100% - 8px); overflow: auto; padding: 18px; }
+.modal h2 { margin: 0 0 12px; font-size: calc(26px * var(--fs)); font-weight: normal; line-height: 1.1; }
+.run > .panel { width: min(680px, 100%); }
+@media (max-width: 760px) and (orientation: landscape), (max-width: 760px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 760px) { .modal { padding: 8px; align-items: flex-end; } }
+.winbar .wt { color: var(--hot); font-size: calc(18px * var(--fs)); letter-spacing: .5px; text-shadow: 1px 1px 0 #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.winbar .wb { margin-left: auto; display: flex; gap: 4px; flex: none; }
+.winbar .wb button { cursor: pointer; }
+.winbar .wb button:hover { background: var(--pink2); }
+.winbar .wb span.off { opacity: .35; }
+.frame { background: var(--win); border: 3px solid var(--line); border-radius: 14px; padding: 0; box-shadow: inset 0 0 0 4px var(--win), 0 6px 0 var(--line), 0 12px 26px rgba(138,74,108,.2); }
+.frame > .winbar { margin: 4px 4px 0; border-radius: 9px; }
+.frame > canvas.pix { border-top: 3px solid var(--line); margin-top: 4px; }
+.frame:not(:has(> .winbar)) { box-shadow: 0 0 0 3px var(--win), 0 4px 0 3px var(--line); }
+.winbar .wt { font-weight: 700; }
+@media (max-width: 760px) and (orientation: landscape), (max-width: 760px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 760px) { .winbar .wt { font-size: calc(16px * var(--fs)); } }
+body.in-game .modal > .panel { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; box-sizing: border-box; overflow: auto; padding: 14px max(18px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); }
+body.in-game .modal > .panel:has(> .frame) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 20px; align-content: start; }
+body.in-game .modal > .panel:has(> .frame) > * { grid-column: 2; min-width: 0; }
+body.in-game .modal > .panel:has(> .frame) > .winbar { grid-column: 1 / -1; }
+body.in-game .modal > .panel:has(> .frame) > .frame { grid-column: 1; grid-row: 2 / span 30; align-self: start; margin: 0; width: min(calc((100cqh - 96px) * 16 / 9), 60cqw); position: sticky; top: 0; }
+body.in-game .modal > .panel:has(> .frame):not(:has(> .winbar)) > .frame { grid-row: 1 / span 30; }
+body.in-game .modal > .panel:has(> .frame) .row { justify-content: flex-start; }
+body.in-game .modal > .panel:has(> .frame) > .row { position: sticky; bottom: -14px; z-index: 2; margin-top: 10px; padding: 8px 0 12px; background: var(--cream); }
+body.in-game .modal.small { align-items: center; justify-content: center; padding: 16px; }
+body.in-game .modal.small > .panel { width: min(520px, calc(calc(100 * var(--vw)) / var(--mz, 1) - 24px)); height: auto; max-height: calc(calc(100 * var(--vh)) / var(--mz, 1) - 24px); border-radius: 16px; }
+body.in-game .modal:not(.small) > .panel { width: 100% !important; max-width: none !important; height: 100% !important; max-height: none !important; }
+body.in-game .modal > .panel { zoom: var(--mz, 1); }
+body.in-game .modal:not(.small) > .panel { container-type: size; }
+body.in-game .modal { --fs: .9; }
+.dup-close { display: none !important; }
+.winbar .wb button.wb-x { background: var(--hot); color: #fff; border-color: var(--line); box-shadow: inset 0 -2px 0 #c94f80; font-weight: 700; }
+.winbar .wb button.wb-x:hover { background: #d94f86; }
+.row:not(:has(> :not(.dup-close))) { display: none; }
+.panel { border-width: var(--bw-em) !important; border-radius: var(--r-l) !important; }
+.frame { border-width: var(--bw-em) !important; border-radius: var(--r-m) !important; }
+.modal h2 { font-size: var(--t-xl); margin: 0 0 var(--s3); }
+.winbar .wb span,
+.winbar .wb button { border-width: var(--bw) !important; border-radius: var(--r-s) !important; }
+.panel > .winbar { position: sticky; top: 0; z-index: 8; }
+.panel > .winbar { box-shadow: inset 0 2px 0 #fff, inset 0 -3px 0 #eaa9c5 !important; }
+.modal > .panel { overscroll-behavior: contain; }
+.panel.wrapped { display: flex !important; flex-direction: column; overflow: hidden !important; }
+body.in-game .modal > .panel.colwrap { display: grid !important; grid-template-columns: auto minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; overflow: hidden !important; }
+body.in-game .modal > .panel.colwrap > .winbar { grid-column: 1 / -1 !important; grid-row: 1 !important; position: static; }
+body.in-game .modal > .panel.colwrap > .frame { grid-column: 1 !important; grid-row: 2 !important; position: static !important; align-self: start; }
+body.in-game .modal > .panel.colwrap > .wcol { grid-column: 2 !important; grid-row: 2 !important; }
+body.in-game .modal { --fs: calc(.9 * var(--fsk, 1)); }
+body.in-game .modal { align-items: center !important; justify-content: center !important; }
+body.in-game .modal:not(.small) > .panel { width: calc(min(calc(100 * var(--vw)), calc(210 * var(--vh)), 1600px) / var(--mz, 1)) !important; height: calc(min(calc(100 * var(--vh)), calc(56.25 * var(--vw)), 900px) / var(--mz, 1)) !important; max-width: none !important; max-height: none !important; flex: none; }
+body.in-game .modal.small > .panel { max-height: calc(min(calc(100 * var(--vh)), calc(56.25 * var(--vw)), 900px) / var(--mz, 1)) !important; overflow: auto; }
+body:not(.in-game) .modal > .panel { max-height: min(calc(100 * var(--vh) - 16px), calc(56.25 * var(--vw)), 900px) !important; box-sizing: border-box; }
+body:not(.in-game) .modal > .panel:not(.wrapped):not(.colwrap) { overflow-y: auto; }
+.winbar .wt > h2 small { font-size: .78em !important; color: var(--line); margin: 0 !important; }
+
+/* 제목줄 창 이름: 5x7 도트 영어 그림 (정수 배율로 또렷하게) */
+.winbar .wt img.wt-px { width: auto; height: 16px; height: max(8px, round(down, calc(var(--wh) * .7), 8px)); margin: 0; vertical-align: middle; image-rendering: pixelated; flex: none; }
+/* 제목줄 이름 옆 정보 (개수 · 당근) */
+.winbar .wt > small.wt-info { display: inline-flex; align-items: center; gap: 2px; margin-left: .3em; font-size: .8em; color: var(--line); text-shadow: none; }
+.winbar .wt > small.wt-info:empty { display: none; }
+.winbar .wt > small.shop-money { color: #c98a1c; }
+.winbar .wt > small.shop-money img { height: 1em; width: auto; margin: 0; }

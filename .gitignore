@@ -1,0 +1,7 @@
+# 빌드 결과물 (GitHub Actions가 새로 만들어요)
+dist/
+# 홍보 영상 작업본 — 최종 티저만 올려요
+promo/*
+!promo/bunnystar-teaser-final.mp4
+.DS_Store
+node_modules/

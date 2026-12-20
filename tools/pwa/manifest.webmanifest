@@ -1,0 +1,16 @@
+{
+  "name": "토끼는 뮤지컬스타",
+  "short_name": "뮤지컬스타",
+  "description": "데뷔 1년차 토끼의 20년 무대 인생 육성 게임",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#f6e3f2",
+  "theme_color": "#ffb3cf",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

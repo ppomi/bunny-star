@@ -1,0 +1,38 @@
+/* screen-stats.css — 능력치 창
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.status { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.status .who { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.status .who b { font-size: calc(24px * var(--fs)); font-weight: normal; }
+.status .rank { background: var(--ink); color: var(--gold); border-radius: 99px; padding: 1px 10px; font-size: calc(13px * var(--fs)); }
+.status h4 { margin: 4px 0 0; font-size: calc(13px * var(--fs)); font-weight: normal; color: #9a7c92; }
+.stat { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) 3.2em; align-items: center; gap: 8px; }
+.stat.wide { grid-template-columns: 4.2em minmax(0, 1fr) 4.6em; }
+.stat .sn { font-size: calc(15px * var(--fs)); }
+.stat b { font-weight: normal; text-align: right; font-variant-numeric: tabular-nums; font-size: calc(15px * var(--fs)); white-space: nowrap; }
+.bar { height: 14px; border: 2px solid var(--line); border-radius: 4px; background: #ead8c4; overflow: hidden; }
+.bar i { display: block; height: 100%; box-shadow: inset 0 -3px 0 rgba(0,0,0,.15), inset 0 2px 0 rgba(255,255,255,.35); transition: width .5s; }
+.status .record { font-size: calc(14px * var(--fs)); color: #9a7c92; margin-top: -6px; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+.status h4,
+.status .record { color: #a2708b; }
+.bar { background: #f6e2ec; border-color: var(--line); border-radius: 6px; }
+.status,
+.stat,
+body.in-game .modal .status,
+body.in-game .modal .stat { --fs: 1; }
+.status .who,
+#mdl-stats .who { align-items: center !important; }
+#mdl-stats .stat .sn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+#mdl-stats .stat { grid-template-columns: 6.2em minmax(0, 1fr) 3.2em; }
+#mdl-stats .stat.wide { grid-template-columns: 6.2em minmax(0, 1fr) 4.6em; }
+#mdl-stats .status { padding: 6px 4px; display: flex; flex-direction: column; gap: 10px; }
+.stats-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 28px; }
+.stats-cols h4 { margin: 10px 0 6px; }
+#mdl-stats .room-tip { margin-top: 10px; }
+@media (max-width: 560px) and (orientation: landscape), (max-width: 560px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 560px) { .stats-cols { grid-template-columns: minmax(0, 1fr); } }
+.bar { border-width: var(--bw) !important; border-radius: var(--r-pill) !important; }
+.status,
+.stat,
+body.in-game .modal .status,
+body.in-game .modal .stat { --fs: var(--fsk, 1); }

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>토끼는 뮤지컬스타</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+/* 주아 글꼴: 한글이 상자 가운데 오도록 글꼴 높이 비율(위 90% · 아래 10%)을 고쳐서 불러온다. 실패하면 그냥 불러온다. */
+(function () {
+  var URL = 'https://fonts.googleapis.com/css2?family=Jua&display=swap';
+  function plain() { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = URL; document.head.appendChild(l); }
+  try {
+    fetch(URL).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (css) {
+      var st = document.createElement('style');
+      st.textContent = css.replace(/@font-face\s*\{/g, '@font-face { ascent-override: 90%; descent-override: 10%; line-gap-override: 0%;');
+      document.head.appendChild(st);
+    }).catch(plain);
+  } catch (e) { plain(); }
+})();
+</script>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/window.css">
+<link rel="stylesheet" href="css/button.css">
+<link rel="stylesheet" href="css/chip.css">
+<link rel="stylesheet" href="css/card.css">
+<link rel="stylesheet" href="css/tabs.css">
+<link rel="stylesheet" href="css/swipe.css">
+<link rel="stylesheet" href="css/toast.css">
+<link rel="stylesheet" href="css/rotate.css">
+<link rel="stylesheet" href="css/screen-title.css">
+<link rel="stylesheet" href="css/screen-name.css">
+<link rel="stylesheet" href="css/screen-save.css">
+<link rel="stylesheet" href="css/screen-prologue.css">
+<link rel="stylesheet" href="css/screen-home.css">
+<link rel="stylesheet" href="css/screen-stats.css">
+<link rel="stylesheet" href="css/screen-mission.css">
+<link rel="stylesheet" href="css/screen-friend.css">
+<link rel="stylesheet" href="css/screen-shop.css">
+<link rel="stylesheet" href="css/screen-letters.css">
+<link rel="stylesheet" href="css/screen-schedule.css">
+<link rel="stylesheet" href="css/screen-offer.css">
+<link rel="stylesheet" href="css/screen-run.css">
+<link rel="stylesheet" href="css/screen-minigame.css">
+<link rel="stylesheet" href="css/screen-book.css">
+<link rel="stylesheet" href="css/screen-ending.css">
+<link rel="stylesheet" href="css/screen-menu.css">
+<link rel="stylesheet" href="css/screen-help.css">
+<link rel="stylesheet" href="css/misc.css">
+</head>
+<body>
+
+<!-- 타이틀 -->
+<section class="screen" id="scr-title">
+  <div class="logo">
+    <h1 class="pixlogo"><span class="sr">토끼는 뮤지컬스타</span><canvas id="cv-logo" aria-hidden="true"></canvas></h1>
+    <p>데뷔 1년차 토끼의 20년 무대 인생</p>
+  </div>
+  <div class="frame"><canvas class="pix" id="cv-title"></canvas></div>
+  <div class="title-menu">
+    <button class="btn primary" id="btn-new">새로 시작</button>
+    <button class="btn" id="btn-continue">이어하기</button>
+    <button class="btn gold" id="btn-practice">미니게임 연습</button>
+    <button class="btn" id="btn-book">엔딩 도감</button>
+    <button class="btn" id="btn-ach">업적 도감</button>
+    <button class="btn" id="btn-import">저장 코드로 불러오기</button>
+  </div>
+  <div class="tip">무대를 터치하면 걸어가요 · 토끼를 터치하면 점프! · 키보드 ← → 이동 / Space 점프 · 가끔 스플릿·공중제비·텀블링이 나와요</div>
+</section>
+
+<!-- 육성 화면: 가운데 큰 방 + 가장자리 아이콘 (PC·모바일 공통 가로 화면) -->
+<section class="screen" id="scr-home">
+<div class="stage169" id="home-stage"><div class="stage-in">
+  <header class="hud">
+    <div class="ribbon" id="hud-year"></div>
+    <div class="date" id="hud-date"></div>
+    <div class="pill"><img data-ico="bolt" alt="체력"><span id="hud-hp"></span></div>
+    <div class="pill"><img data-ico="moon" alt="스트레스"><span id="hud-stress"></span></div>
+    <div class="pill"><img id="hud-fan-ico" alt="팬"><span id="hud-fans"></span></div>
+    <div class="shows" id="st-shows"></div>
+    <button type="button" class="pill goal" id="hud-goal" title="이번 반기 목표" hidden></button>
+    <div class="pill money"><img id="hud-carrot" alt="당근"><span id="hud-money"></span></div>
+    <button class="ib menu" id="btn-menu" title="설정" aria-label="설정"><i></i><i></i><i></i></button>
+  </header>
+  <div class="home-main">
+    <nav class="edge left">
+      <button class="ib" id="dk-mission" title="이번 반기 목표"><img data-ico="board" alt=""><span>목표</span></button>
+      <button class="ib" id="dk-stats" title="능력치"><img data-ico="star" alt=""><span>능력치</span></button>
+      <button class="ib" id="btn-talk" title="비비와 대화"><img data-ico="cup" alt=""><span>비비</span></button>
+      <button class="ib" id="btn-shop" title="방 꾸미기"><img data-ico="balloon" alt=""><span>꾸미기</span></button>
+      <button class="ib" id="btn-closet" title="의상실"><img data-ico="dress" alt=""><span>의상실</span></button>
+      <button class="ib" id="dk-letters" title="팬레터"><img data-ico="letter" alt=""><span>팬레터</span></button>
+    </nav>
+    <div class="room frame">
+      <canvas class="pix" id="cv-room"></canvas>
+      <div class="bubble" id="bubble" hidden></div>
+      <div class="warn" id="st-warn" hidden></div>
+      <div class="joy" id="joy" aria-hidden="true"><i class="joy-knob"></i></div>
+      <button class="act-btn" id="act-btn" type="button" hidden><b aria-hidden="true">!</b><span id="act-label"></span></button>
+    </div>
+    <nav class="edge right">
+      <button class="ib" id="dk-ach" title="업적 도감"><img data-ico="trophy" alt=""><span>업적</span></button>
+      <button class="ib" id="dk-book" title="엔딩 도감"><img data-ico="book" alt=""><span>도감</span></button>
+      <button class="ib" id="dk-shot" title="스크린샷"><img data-ico="camera" alt=""><span>사진</span></button>
+      <button class="ib" id="dk-save" title="저장"><img data-ico="coin" alt=""><span>저장</span></button>
+      <button class="ib go" id="btn-schedule" title="이번 반기 스케줄"><img data-ico="calendar" alt=""><span>스케줄</span></button>
+    </nav>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- 이번 반기 목표 (작은 창) -->
+<div class="modal small" id="mdl-mission" hidden>
+  <div class="panel">
+    <h2 class="wb-only">이번 반기 목표</h2>
+    <div class="mission" id="mission"></div>
+    <p class="card-help" id="mission-note">반기가 끝날 때 목표를 이루면 비비가 당근을 보내 줘요.</p>
+    <div class="row"><button class="btn primary" id="mission-close">확인</button></div>
+  </div>
+</div>
+
+<!-- 도움말: 게임 방법 · 아이콘 · 자주 묻는 질문 -->
+<div class="modal" id="mdl-help" hidden>
+  <div class="panel">
+    <div class="book-tabs" id="help-tabs"><button class="btab on" data-ht="how">게임 방법</button><button class="btab" data-ht="ico">아이콘</button><button class="btab" data-ht="qna">Q&amp;A</button></div>
+    <div id="help-body"></div>
+    <div class="row"><button class="btn" id="help-close">닫기</button></div>
+  </div>
+</div>
+
+<!-- 능력치 (전체화면) -->
+<div class="modal" id="mdl-stats" hidden>
+  <div class="panel">
+    <aside class="status">
+      <div class="who"><b id="st-name"></b><span class="rank" id="st-rank"></span></div>
+      <div class="record" id="st-record"></div>
+      <div class="fans"><img id="st-fan-ico" alt=""><span>팬</span><b id="st-fans"></b></div>
+      <div class="stats-cols">
+        <div><h4>재능</h4><div id="st-talent" style="display:grid;gap:7px"></div></div>
+        <div><h4>경력</h4><div id="st-career" style="display:grid;gap:7px"></div><h4>컨디션</h4><div id="st-cond" style="display:grid;gap:7px"></div></div>
+      </div>
+      <p class="room-tip">방을 터치하면 걸어가고, 토끼를 터치하면 말을 걸며 점프해요. 점프하면 가끔 스플릿·공중제비·텀블링이 나와요! 팬레터를 받으면 벽에 생기는 코르크판을 눌러 다시 읽을 수 있어요.</p>
+    </aside>
+    <div class="row"><button class="btn primary" id="stats-close">닫기</button></div>
+  </div>
+</div>
+
+<!-- 모바일: 가로로 돌려 주세요 -->
+<div class="rotate-ask" id="rotate-ask">
+  <div class="rot-phone" aria-hidden="true"></div>
+  <p><b>화면을 가로로 돌려 주세요!</b><br>이 게임은 가로 화면에서만 할 수 있어요.<br><small>화면 자동 회전을 켜 주세요.</small></p>
+  <button class="btn primary" id="rot-full" type="button">전체 화면으로 하기</button>
+  <button class="btn" id="rot-skip">세로로 그냥 할래요</button>
+</div>
+
+<!-- 엔딩(임시 결산) -->
+<section class="screen" id="scr-ending">
+  <div class="end-card panel">
+    <div class="end-tag"><span class="run-step" id="end-no"></span><span class="end-new" id="end-new" hidden>NEW!</span></div>
+    <h2 id="end-heading"></h2>
+    <div class="frame end-stage"><canvas class="pix" id="cv-end"></canvas><div class="end-intro" id="end-intro" hidden></div></div>
+    <div class="end-side">
+    <div id="end-story"></div>
+    <div id="end-statblock">
+      <h4>최종 능력치</h4>
+      <div id="end-stats"></div>
+      <p class="end-record" id="end-record"></p>
+    </div>
+    <div id="end-chron" hidden>
+      <h4>20년의 기록</h4>
+      <ol id="end-chron-list" class="chron"></ol>
+    </div>
+    <div id="end-note-box">
+      <h4>20년을 마친 소감</h4>
+      <textarea id="end-note" maxlength="80" rows="3" placeholder="예) 라라, 다음 생에도 라이벌 하자! 비비야 고마워."></textarea>
+      <div class="note-row"><span id="end-note-count">0 / 80</span><span id="end-note-saved"></span><button class="btn" id="end-note-save">소감 남기기</button></div>
+    </div>
+    </div>
+    <div class="row">
+      <button class="btn gold" id="end-card">엔딩 카드 저장</button>
+      <button class="btn" id="end-book">엔딩 도감</button>
+      <button class="btn primary" id="end-title">타이틀로</button>
+    </div>
+  </div>
+</section>
+
+<!-- 엔딩 도감 -->
+<div class="modal" id="mdl-book" hidden>
+  <div class="panel">
+    <h2 class="wb-only">엔딩 도감 <small id="book-count"></small></h2>
+    <div class="cards book-list" id="book-list"></div>
+    <div class="row"><button class="btn" id="book-close">닫기</button></div>
+  </div>
+</div>
+
+<!-- 스케줄 모달 -->
+<div class="modal" id="mdl-sched" hidden>
+  <div class="panel" role="dialog" aria-labelledby="sch-title">
+    <h2 id="sch-title"></h2>
+    <div class="slots" id="sch-slots"></div>
+    <div class="budget" id="sch-budget"></div>
+    <div class="forecast" id="sch-forecast" aria-live="polite"></div>
+    <div class="preset-box" id="preset-box" hidden></div>
+    <div id="sch-acts"></div>
+    <div class="row">
+      <button class="btn" id="sch-rec">비비 추천</button>
+      <button class="btn" id="sch-auto">지난번처럼</button>
+      <button class="btn" id="sch-preset">내 조합 ▾</button>
+      <button class="btn" id="sch-close">닫기</button>
+      <button class="btn primary" id="sch-go" disabled>시작!</button>
+    </div>
+  </div>
+</div>
+
+<!-- 진행 오버레이 -->
+<div class="modal run" id="ovl-run" hidden>
+  <div class="panel">
+    <div class="run-head"><span class="run-step" id="run-step"></span><h2 id="run-title"></h2><button class="auto-btn" id="run-auto" type="button">자동 진행 끔</button></div>
+    <div class="frame run-frame"><canvas class="pix" id="cv-run"></canvas>
+      <div class="run-pop" id="run-pop">
+        <div id="run-banner" hidden></div>
+        <div id="run-line"></div>
+        <div id="run-result"></div>
+        <div class="row"><div id="run-choices"></div></div>
+      </div>
+      <div id="run-floats" aria-live="polite"></div>
+      <button class="btn primary" id="run-next" disabled>다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- 작품 제안 -->
+<div class="modal" id="mdl-offer" hidden>
+  <div class="panel" role="dialog" aria-labelledby="off-title">
+    <h2 id="off-title">작품 제안</h2>
+    <div class="off-sub">출연 중 <span id="off-running"></span></div>
+    <p class="off-help">이번 반기에 들어온 작품 제안이에요. 여러 작품에 동시에 출연할 수 있지만, 그만큼 힘들어져요.</p>
+    <div class="off-list" id="off-list"></div>
+    <div class="off-detail" id="off-detail" hidden></div>
+    <div class="off-warn" id="off-warn"></div>
+    <div class="row">
+      <button class="btn" id="off-close">나중에</button>
+      <button class="btn primary" id="off-go">결정하고 스케줄 짜기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 이름 짓기 -->
+<div class="modal" id="mdl-name" hidden>
+  <form class="panel" id="name-form">
+    <h2 class="wb-only">나의 토끼 만들기</h2>
+    <div class="mk-top">
+      <div class="mk-preview"><canvas id="mk-bunny" aria-hidden="true"></canvas></div>
+      <div class="mk-fields">
+        <label class="mk-label">이름<input id="name-input" maxlength="6" autocomplete="off" value="토토" aria-label="토끼 이름"></label>
+        <div class="mk-label">털색<div class="mk-sw" id="mk-fur"></div></div>
+        <div class="mk-label">귀<div class="mk-sw" id="mk-ear"></div></div>
+        <div class="mk-label">목걸이<div class="mk-sw" id="mk-tie"></div></div>
+      </div>
+    </div>
+    <div id="perk-box" hidden>
+      <h3>다시 시작 보너스 <small>엔딩을 볼 때마다 하나씩 열려요 · 하나만 고르기</small></h3>
+      <div class="perk-list" id="perk-list"></div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="name-cancel">취소</button>
+      <button type="submit" class="btn primary">시작하기</button>
+    </div>
+  </form>
+</div>
+
+<!-- 메뉴 -->
+<div class="modal" id="mdl-menu" hidden>
+  <div class="panel">
+    <h2 class="wb-only">설정</h2>
+    <div class="menu-list">
+      <div class="set-group">
+        <button class="set-row" id="menu-mini" type="button" role="switch" aria-checked="true"><span class="set-l">미니게임 물어보기</span><i class="sw" aria-hidden="true"></i></button>
+        <div class="set-row"><span class="set-l">진행 속도</span><span class="seg" id="menu-speed" role="radiogroup" aria-label="진행 속도"></span></div>
+        <div class="set-row touch-only"><span class="set-l">터치 조작</span><span class="seg" id="menu-ctrl" role="radiogroup" aria-label="터치 조작"></span></div>
+        <div class="set-row"><span class="set-l">글자 크기</span><span class="seg" id="menu-font" role="radiogroup" aria-label="글자 크기"></span></div>
+        <button class="set-row" id="menu-bgm" type="button" role="switch" aria-checked="true"><span class="set-l">배경 음악</span><i class="sw" aria-hidden="true"></i></button>
+        <label class="set-row"><span class="set-l">효과음 크기</span><input type="range" id="vol-sfx" min="0" max="100" step="5"></label>
+        <label class="set-row"><span class="set-l">음악 크기</span><input type="range" id="vol-bgm" min="0" max="100" step="5"></label>
+        <button class="set-row" id="menu-full" type="button" role="switch" aria-checked="false"><span class="set-l">전체 화면</span><i class="sw" aria-hidden="true"></i></button>
+      </div>
+      <div class="set-acts">
+        <button class="btn" id="menu-coach">아이콘 안내 다시 보기</button>
+        <button class="btn" id="menu-export">저장 코드 만들기</button>
+        <button class="btn" id="menu-title">저장하고 타이틀로</button>
+      </div>
+      <button class="btn primary" id="menu-close">계속하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 미니게임 연습 목록 -->
+<div class="modal" id="mdl-practice" hidden>
+  <div class="panel">
+    <h2 class="wb-only">미니게임 연습</h2>
+    <p class="practice-note">연습 모드는 능력치에 영향을 주지 않아요. 마음껏 연습해 보세요!</p>
+    <div class="cards" id="practice-list"></div>
+    <div class="row"><button class="btn" id="practice-close">닫기</button></div>
+  </div>
+</div>
+
+<!-- 미니게임 -->
+<div class="modal mini" id="ovl-mini" hidden>
+  <div class="panel">
+    <div class="run-head">
+      <span class="run-step" id="mini-tag">미니게임</span><h2 id="mini-title"></h2>
+      <span class="mini-hud" id="mini-hud"></span>
+      <button class="mini-sound mini-shot" id="mini-shot" type="button" aria-label="스크린샷"><img data-ico="camera" alt=""></button>
+      <button class="mini-sound" id="mini-sound" type="button">소리 켬</button>
+      <button class="mini-sound" id="mini-close" type="button">닫기</button>
+    </div>
+    <div class="frame mini-stage">
+      <canvas class="pix" id="cv-mini"></canvas>
+      <div class="mini-pop" id="mini-pop" hidden></div>
+      <div class="mini-say" id="mini-say" hidden></div>
+      <div class="mini-combo" id="mini-combo" hidden></div>
+      <div class="mini-bubble" id="mini-bubble" hidden></div>
+      <div class="mini-count" id="mini-count" hidden></div>
+      <div class="mini-guide" id="mini-guide" hidden></div>
+    </div>
+    <p class="mini-help" id="mini-help"></p>
+    <p class="mini-caption" id="mini-caption" hidden></p>
+    <div class="pad" id="mini-pad"></div>
+  </div>
+</div>
+
+<div class="modal" id="mdl-code" hidden>
+  <div class="panel">
+    <h2 id="code-title">저장 코드</h2>
+    <p class="card-help" id="code-help"></p>
+    <textarea id="code-text" rows="5" spellcheck="false" aria-label="저장 코드"></textarea>
+    <p id="code-msg" class="code-msg"></p>
+    <div class="row"><button class="btn" id="code-close">닫기</button><button class="btn primary" id="code-go">복사하기</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mdl-slot" hidden>
+  <div class="panel">
+    <h2 id="slot-title">저장 칸</h2>
+    <div class="slot-list" id="slot-list"></div>
+    <div class="row"><button class="btn" id="slot-cancel">취소</button></div>
+  </div>
+</div>
+
+<div class="modal pro" id="ovl-pro" hidden>
+  <div class="panel">
+    <div class="run-head"><span class="run-step" id="pro-chap">PROLOGUE</span><span class="pro-step" id="pro-step"></span></div>
+    <div class="frame" id="pro-frame"><canvas class="pix" id="cv-pro"></canvas></div>
+    <p id="pro-line" aria-live="polite"></p>
+    <div class="row"><span class="pro-hint">화면을 누르면 빨리 넘어가요</span><button class="btn" id="pro-skip">건너뛰기 ▶▶</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mdl-debut" hidden>
+  <div class="panel">
+    <h2 id="debut-title">데뷔작 고르기</h2>
+    <p class="card-help" id="debut-help">졸업 후 첫 무대! 어떤 작품으로 데뷔할까요? 데뷔작은 1년 동안 공연해요.</p>
+    <div class="debut-list" id="debut-list"></div>
+    <div class="row" id="debut-row"></div>
+  </div>
+</div>
+
+<div class="modal" id="mdl-letters" hidden>
+  <div class="panel">
+    <h2 class="wb-only">팬레터함 <small id="letters-count"></small></h2>
+    <div class="letters-list" id="letters-list"></div>
+    <div class="row"><button class="btn primary" id="letters-close">닫기</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mdl-album" hidden>
+  <div class="panel">
+    <h2 class="wb-only">작품 액자 <small id="album-count"></small></h2>
+    <p class="card-help">이번 회차에 출연한 작품 중 하나를 골라 포스터를 방 액자에 걸어요.</p>
+    <div class="album-list" id="album-list"></div>
+    <div class="row"><button class="btn" id="album-clear" hidden>액자 비우기</button><button class="btn primary" id="album-close">닫기</button></div>
+  </div>
+</div>
+
+<div class="modal" id="mdl-ach" hidden>
+  <div class="panel">
+    <div class="book-tabs"><button class="btab on" data-btab="ach">업적 도감 <small id="ach-count"></small></button><button class="btab" data-btab="dex">출연작 도감 <small id="dex-count"></small></button><button class="btab" data-btab="set">세트 도감 <small id="set-count"></small></button></div>
+    <div id="ach-wrap"><p class="card-help">업적은 처음부터 다시 해도 계속 남아요.</p><div class="cards ach-list" id="ach-list"></div></div>
+    <div id="dex-wrap" hidden><p class="card-help">모든 회차에 출연한 작품이 모여요. 같은 작품에 다시 서면 비중이 더 많은 배역을 할 수 있어요.</p><div id="dex-list"></div></div>
+    <div id="set-wrap" hidden><p class="card-help">계절 창가 장식이나 소품에 어울리는 옷을 함께 쓰면 세트 효과가 생겨요.</p><div class="cards ach-list" id="set-list"></div></div>
+    <div class="row"><button class="btn" id="ach-close">닫기</button></div>
+  </div>
+</div>
+
+<!-- 도감 상세 -->
+<div class="modal small" id="mdl-info" hidden>
+  <div class="panel">
+    <div id="info-body"></div>
+    <div class="row"><button class="btn" id="info-close">닫기</button><button class="btn primary" id="info-go" hidden>엔딩 다시 보기 ▶</button></div>
+  </div>
+</div>
+<!-- 옆집 모카의 계절 방문 -->
+<div class="modal small" id="mdl-visit" hidden>
+  <div class="panel">
+    <div id="visit-body"></div>
+    <div class="row"><button class="btn primary" id="visit-ok">고마워!</button></div>
+  </div>
+</div>
+<div class="ach-pop" id="ach-pop" hidden></div>
+<button class="full-btn" id="full-btn" type="button" aria-label="전체 화면" title="전체 화면"><i aria-hidden="true"></i><span>전체 화면</span></button>
+<button class="shot-btn" id="shot-btn" type="button" aria-label="스크린샷 찍기" title="스크린샷 (키보드 P)"><img id="shot-ico" alt=""><span>사진</span></button>
+
+<div class="modal" id="mdl-card" hidden>
+  <div class="panel">
+    <h2 id="card-title">엔딩 카드</h2>
+    <p class="card-help">이미지를 저장한 뒤 트위터에 올려봐요! 이미지를 길게 눌러 저장해도 돼요.</p>
+    <div class="card-wrap"><img id="card-img" alt="공유 이미지"></div>
+    <div class="row"><button class="btn" id="card-close">닫기</button><button class="btn" id="card-share" hidden>공유하기</button><a class="btn" id="card-tweet" target="_blank" rel="noopener">트위터에 올리기 ↗</a><button class="btn primary" id="card-dl">이미지 저장</button></div>
+    <p class="card-help" id="card-tip">트위터 글쓰기 창이 열리면, 방금 저장한 이미지를 첨부해 주세요.</p>
+  </div>
+</div>
+
+<div class="modal" id="mdl-shop" hidden>
+  <div class="panel">
+    <h2 class="wb-only"><span id="shop-title">방 꾸미기</span> <small class="shop-money"><img id="shop-carrot" alt="당근"><span id="shop-money"></span></small></h2>
+    <div class="frame"><canvas class="pix" id="cv-shop"></canvas></div>
+    <div id="shop-list"></div>
+    <div class="shop-foot">
+      <p id="shop-cart"></p>
+      <div class="row"><button class="btn" id="shop-reset" hidden>취소</button><button class="btn" id="shop-close">닫기</button><button class="btn primary" id="shop-buy" hidden>구매하기</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="mdl-friend" hidden>
+  <div class="panel">
+    <div class="frame"><canvas class="pix" id="cv-friend"></canvas></div>
+    <div class="fr-talk">
+      <span class="fr-name"><img id="fr-ico" alt="">비비</span>
+      <p id="fr-line" aria-live="polite"></p>
+      <button class="fr-more" id="fr-more" type="button" hidden>다음 ▼</button>
+    </div>
+    <div class="fr-opts" id="fr-opts"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="bunny.js"></script>
+<script src="actor.js"></script>
+<script src="scenes.js"></script>
+<script src="showsets.js"></script>
+<script src="rules.js"></script>
+<script src="data.js"></script>
+<script src="posters.js"></script>
+<script src="minigames.js"></script>
+<script src="friend.js"></script>
+<script src="bgm.js"></script>
+<script src="card.js"></script>
+<script src="ach.js"></script>
+<script src="main.js"></script>
+<script src="logo.js"></script>
+<script src="ui.js"></script>
+<script>document.getElementById('hud-carrot').src = iconURL('carrot', 3); document.getElementById('shop-carrot').src = iconURL('carrot', 3); document.getElementById('shot-ico').src = iconURL('camera', 3); document.getElementById('st-fan-ico').src = iconURL('heart', 3); document.getElementById('hud-fan-ico').src = iconURL('heart', 3); document.querySelectorAll('img[data-ico]').forEach(function (im) { im.src = iconURL(im.dataset.ico, 4); });</script>
+</body>
+</html>

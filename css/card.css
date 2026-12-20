@@ -1,0 +1,29 @@
+/* card.css — 카드: .card 와 공통 카드형 상자
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+.card:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.tip { font-size: calc(13px * var(--fs)); color: #b9a6e0; text-align: center; }
+.card.fan { background: #fff5f9; }
+.card .cd.warm { color: #c0581c; }
+.warn { background: #ffe1e1; border: 2px solid #e8435a; color: #a82a40; border-radius: 8px; padding: 6px 10px; font-size: calc(14px * var(--fs)); }
+.card { display: grid; grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: 10px; text-align: left; padding: 8px 10px; border: 3px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; box-shadow: 0 3px 0 var(--line); }
+.card:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--line); }
+.card:hover:not(:disabled) { background: #fff3f7; }
+.card:disabled { opacity: .45; cursor: default; }
+.card img { grid-row: 1 / 4; width: 40px; align-self: center; image-rendering: pixelated; }
+.card .cn { font-size: calc(17px * var(--fs)); }
+.card .cd { font-size: calc(13px * var(--fs)); color: #9a7c92; }
+.card:focus-visible { outline: 3px solid var(--lilac); }
+.tip { color: var(--line); }
+.card .cd { color: #a2708b; }
+.card { background: #fffafd; border-color: var(--line); }
+.card.fan { background: #fff3f8; }
+.card .cn { font-weight: 700; }
+.note-row { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.card-help { margin: 0 0 10px; font-size: calc(15px * var(--fs)); color: #9a7c92; }
+.tip { background: rgba(255, 250, 253, .94); border: 2px solid #f0d6e4; border-radius: 10px; padding: 4px 10px; color: var(--line); }
+.tip { display: inline-block; max-width: min(720px, 100%); }
+.card,
+.tip { border-width: var(--bw) !important; border-radius: var(--r-m) !important; }
+.card { box-shadow: var(--lip) !important; }
+.note-row { display: flex; align-items: center !important; gap: var(--s2); }

@@ -1,0 +1,28 @@
+/* screen-name.css — 토끼 만들기
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+#mdl-name .panel { width: min(400px, 100%); }
+#name-input { width: 100%; font: inherit; font-size: calc(22px * var(--fs)); padding: 10px 12px; border: 3px solid var(--line); border-radius: 10px; color: var(--ink); background: #fff; }
+#name-input { border-color: var(--line); background: #fffafd; color: var(--ink); }
+#perk-box h3 small { display: block; font-size: calc(13px * var(--fs)); color: #9a7c92; }
+.perk-list { display: grid; gap: 6px; max-height: calc(38 * var(--vh)); overflow: auto; }
+.perk { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 6px 10px; background: #fff; border: 2px solid var(--line); border-radius: 10px; cursor: pointer; }
+.perk span { font-size: calc(14px * var(--fs)); color: #9a7c92; }
+.perk.on { background: #fff8e1; border-color: #b8862b; box-shadow: 0 2px 0 #b8862b; }
+.perk.locked { opacity: .45; cursor: default; }
+#mdl-name .panel { width: min(520px, 100%) !important; }
+.mk-top { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
+.mk-preview { border: 3px solid var(--line); border-radius: 12px; background: #ffeef5; padding: 6px; display: grid; place-items: center; }
+.mk-preview canvas { width: 72px; height: 128px; image-rendering: pixelated; }
+.mk-fields { display: grid; gap: 6px; }
+.mk-label { display: grid; gap: 3px; font-size: calc(15px * var(--fs)); color: #9a7c92; }
+.mk-sw { display: flex; flex-wrap: wrap; gap: 5px; }
+.mk-sw button { min-width: 30px; height: 30px; padding: 0 8px; border: 2px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); font: inherit; font-size: calc(14px * var(--fs)); cursor: pointer; }
+.mk-sw button.c { width: 30px; padding: 0; }
+.mk-sw button.on { outline: 3px solid #e9679b; outline-offset: 1px; }
+#name-input { padding: 6px 10px; font-size: calc(20px * var(--fs)); }
+@media (max-height: 540px) { #mdl-name .row { position: sticky; bottom: 0; z-index: 2; margin: 8px 0 0; padding: 8px 0 4px; background: var(--cream); } }
+@media (max-height: 540px) { #mdl-name h2 { display: none; } }
+@media (max-height: 540px) { #mdl-name .mk-fields { gap: 6px; } }
+@media (max-height: 540px) { #mdl-name .mk-label { grid-template-columns: 3.4em minmax(0, 1fr); align-items: center; column-gap: 6px; } }
+body.in-game #mdl-name > .panel { width: calc(min(calc(100 * var(--vw)), calc(210 * var(--vh)), 1600px) / var(--mz, 1)) !important; }

@@ -1,0 +1,38 @@
+/* =====================================================================
+   tokens.css — 디자인 토큰 (색 · 두께 · 모서리 · 여백 · 높이 · 글자)
+   여기 값만 바꾸면 게임 전체에 반영된다. 예전엔 :root 가 5군데 흩어져 덮어쓰던 것을 최종값으로 합쳤다.
+   VOICE: 아기자기한 도트 육성 게임, 다정한 말투 · 파스텔 분홍·라벤더 체크, 크림핑크 창, 진분홍 강조 / Jua
+   ===================================================================== */
+:root {
+  /* 화면 단위 (main.js 가 실제 값으로 갱신) */
+  --vw: 1vw; --vh: 1dvh;
+
+  /* 색 */
+  --ink: #5e3550;    /* 글자 */
+  --line: #8a4a6c;   /* 테두리 · 입체 그림자 */
+  --cream: #fff5fa;  /* 창 바탕 */
+  --cream2: #fbdfeb; /* 창 바탕 (진하게) */
+  --pink: #f27aa5;   /* 주 버튼 */
+  --pink2: #ffd3e4;  /* 연분홍 */
+  --hot: #d4588c;    /* 강조 글자 */
+  --gold: #ffe08a;   /* 당근·보상 */
+  --lilac: #b9a8ec;
+  --peri: #c9d0f6;
+  --win: #f7c6d9; --win2: #fbe0eb; /* 창 제목줄 */
+  --bg: #1c1029; --bg2: #2a1838;   /* (예전 어두운 테마 잔재: 일부 배지에서만 사용) */
+  color-scheme: light;
+
+  /* 두께 · 모서리 · 입체 그림자 */
+  --bw: 2px; --bw-em: 3px;
+  --r-s: 8px; --r-m: 12px; --r-l: 16px; --r-pill: 999px;
+  --lip: 0 3px 0 var(--line); --lip-l: 0 5px 0 var(--line);
+
+  /* 여백 (4의 배수) · 높이 */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+  --h-s: 28px; --h-m: 40px; --h-l: 48px;
+
+  /* 글자: --fs = 화면 크기 배율 × --fsk(설정의 글자 크기) */
+  --fs: calc(.9 * var(--fsk, 1));
+  --t-xs: calc(12px * var(--fs)); --t-s: calc(14px * var(--fs)); --t-m: calc(16px * var(--fs)); --t-l: calc(20px * var(--fs)); --t-xl: calc(26px * var(--fs));
+}
+@media (max-width: 640px) and (orientation: landscape), (max-width: 640px) and (pointer: fine), (orientation: portrait) and (pointer: coarse) and (max-height: 640px) { :root { --fs: calc(.82 * var(--fsk, 1)); } }

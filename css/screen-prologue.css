@@ -1,0 +1,49 @@
+/* screen-prologue.css — 프롤로그 · 데뷔작 고르기
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+body.in-prologue .shot-btn { display: none; }
+#ovl-pro { z-index: 30; background: rgba(20, 10, 30, .82); }
+#ovl-pro > .panel { width: min(680px, 100%); }
+#pro-frame { cursor: pointer; }
+#pro-frame.fadein { animation: profade .7s ease-out; }
+.pro-step { margin-left: auto; font-size: calc(14px * var(--fs)); color: #9a7c92; }
+#pro-line { min-height: 3.2em; margin: 12px 4px 6px; font-size: calc(21px * var(--fs)); line-height: 1.45; color: var(--ink); }
+#pro-line.typing::after { content: '▍'; color: #e9679b; animation: frblink .6s steps(1) infinite; }
+#ovl-pro .row { justify-content: flex-end; gap: 8px; }
+@media (prefers-reduced-motion: reduce) { #pro-frame.fadein { animation: none; } }
+.pro-hint { margin-right: auto; align-self: center; font-size: calc(14px * var(--fs)); color: #9a7c92; }
+#mdl-debut { z-index: 32; }
+#mdl-debut > .panel { width: min(760px, 100%); }
+.debut-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+.debut-card:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--line); }
+.debut-card .dk { align-self: flex-start; padding: 1px 10px; border-radius: 999px; background: #c9b8f4; color: #2f2350; font-size: calc(14px * var(--fs)); }
+.debut-card.large .dk { background: #ffe08a; }
+.debut-card.small .dk { background: #ffc6da; }
+.debut-card.aud .dk { background: #bfe3ff; }
+.debut-card .dm { font-size: calc(14px * var(--fs)); color: #9a7c92; }
+.debut-card .ds { font-size: calc(15px * var(--fs)); line-height: 1.4; }
+.debut-card .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: auto; }
+.debut-card .chips span { padding: 1px 8px; border-radius: 999px; background: #f6f0ff; border: 1px solid #d5c6f2; font-size: calc(13px * var(--fs)); }
+.debut-card .chips span.up { background: #eafaf0; border-color: #9fd8bf; }
+.debut-card .chips span.warn { background: #fff4e0; border-color: #f2c77a; }
+.debut-result { padding: 14px; border: 3px dashed #e9a1bf; border-radius: 14px; background: #fffdf6; font-size: calc(19px * var(--fs)); line-height: 1.5; }
+#debut-row { justify-content: flex-end; gap: 8px; margin-top: 12px; }
+@media (orientation: portrait) and (pointer: coarse) { body.in-prologue:not(.rot-skip) .rotate-ask { display: flex; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body:is(.in-game, .in-prologue) #mdl-offer > .panel,
+body:is(.in-game, .in-prologue) #mdl-debut > .panel { display: flex !important; flex-direction: column; overflow: hidden !important; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut .debut-list { flex: 1 1 auto; min-height: 0; display: flex !important; gap: var(--s3); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 var(--s2); padding: var(--s1) var(--s2) var(--s3); margin: 0 calc(-1 * var(--s2)); overscroll-behavior-x: contain; scrollbar-width: thin; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut .debut-card { flex: 0 0 min(300px, 42%); scroll-snap-align: start; height: 100%; max-height: 100%; box-sizing: border-box; overflow: hidden; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut .debut-card .ds { flex: 1 1 auto; min-height: 0; overflow: hidden; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut #debut-help { display: none; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut .row { position: static !important; margin: var(--s2) 0 0 !important; padding: 0 !important; border: 0 !important; flex: none; } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut h2 { flex: none; margin-bottom: var(--s2); } }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut h2 { font-size: var(--t-l); margin-bottom: var(--s2); } }
+#debut-list { cursor: grab; }
+#debut-list { touch-action: pan-y; }
+@media (max-height: 540px) { #ovl-pro { padding: 6px; } }
+@media (max-height: 540px) { #ovl-pro > .panel { width: min(980px, 100%); display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 16px; } }
+@media (max-height: 540px) { #ovl-pro > .panel > * { grid-column: 2; min-width: 0; } }
+@media (max-height: 540px) { #ovl-pro > .panel > .winbar { grid-column: 1 / -1; } }
+@media (max-height: 540px) { #ovl-pro #pro-frame { grid-column: 1; grid-row: 2 / span 3; align-self: center; width: min(calc((100vh - 110px) * 16 / 9), 58vw); } }
+@media (max-height: 540px) { #ovl-pro #pro-line { margin: 8px 0; align-self: start; } }
+@media (max-height: 540px) { #ovl-pro .row { flex-wrap: wrap; } }

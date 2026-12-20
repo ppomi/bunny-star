@@ -1,0 +1,35 @@
+/* motion.css — 애니메이션 (@keyframes)
+   (자동 재정리: 원래 적용 순서를 지키도록 검사함. 새 규칙은 이 파일 맨 아래에) */
+
+@keyframes introfade { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes storyin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes popin { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 60% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); } 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes popfade { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.8); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -80%) scale(1); } }
+@keyframes twinkle { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes combobig { 0% { transform: scale(1); } 35% { transform: scale(1.2) rotate(-4deg); background: #fff2a8; } 70% { transform: scale(.95) rotate(2deg); } 100% { transform: scale(1); } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.12) rotate(-3deg); } 100% { transform: scale(1); } }
+@keyframes combopop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.3) rotate(-12deg); } 30% { opacity: 1; transform: translate(-50%, -50%) scale(1.25) rotate(4deg); }
+  55% { transform: translate(-50%, -50%) scale(.95) rotate(-2deg); } 75% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } 100% { opacity: 0; transform: translate(-50%, -70%) scale(1); } }
+@keyframes fever { 0% { box-shadow: 0 0 0 4px #ff9ec4, 0 0 22px 6px rgba(255,158,196,.85); } 25% { box-shadow: 0 0 0 4px #ffd166, 0 0 22px 6px rgba(255,209,102,.85); }
+  50% { box-shadow: 0 0 0 4px #a8e6cf, 0 0 22px 6px rgba(168,230,207,.85); } 75% { box-shadow: 0 0 0 4px #c9b8f4, 0 0 22px 6px rgba(201,184,244,.85); } 100% { box-shadow: 0 0 0 4px #ff9ec4, 0 0 22px 6px rgba(255,158,196,.85); } }
+@keyframes frblink { 50% { opacity: 0; } }
+@keyframes frbob { 50% { transform: translateY(3px); } }
+@keyframes giftin { from { transform: scale(.3) translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes bubin { from { transform: translate(-82%, -100%) scale(.5); } to { transform: translate(-82%, -100%) scale(1); } }
+@keyframes cnttick { from { transform: translate(-50%, -50%) scale(1.8); opacity: .2; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+@keyframes achin { 0% { transform: translate(-50%, -16px); opacity: 0; } 12%, 85% { transform: translate(-50%, 0); opacity: 1; } 100% { transform: translate(-50%, -16px); opacity: 0; } }
+@keyframes shotflash { from { opacity: .85; } to { opacity: 0; } }
+@keyframes profade { from { filter: brightness(0); } to { filter: none; } }
+@keyframes gopulse { 0%, 100% { box-shadow: 0 .8cqh 0 var(--line); } 50% { box-shadow: 0 .8cqh 0 var(--line), 0 0 0 1cqh rgba(233,103,155,.25); } }
+@keyframes rotphone { 0%, 25% { transform: rotate(0); } 55%, 85% { transform: rotate(-90deg); } 100% { transform: rotate(0); } }
+@keyframes mbanin { 0% { transform: scale(.9); opacity: 0; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: none; } }
+@keyframes fltin { from { opacity: 0; transform: translateY(-3cqh) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes fltout { to { opacity: 0; transform: translateY(-2cqh) scale(.95); } }
+@keyframes rtin { from { opacity: 0; transform: translateY(1cqh); } to { opacity: 1; transform: none; } }
+@keyframes lnin { from { opacity: 0; transform: translateY(1.2cqh); } to { opacity: 1; transform: none; } }
+@keyframes odin { from { opacity: 0; transform: scale(.95); } to { opacity: 1; transform: none; } }
+@keyframes swnudge { 0%, 100% { translate: 0 0; } 50% { translate: var(--dx) 0; } }
+@keyframes sayin { from { transform: translateY(calc(-100% - 12px)) scale(.6); opacity: .3; } to { transform: translateY(calc(-100% - 12px)) scale(1); opacity: 1; } }
+@keyframes guidein { from { transform: translate(-50%, -50%) scale(.7); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
+@keyframes toastpop { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } to { transform: translate(-50%, -50%) scale(1); opacity: 1; } }
