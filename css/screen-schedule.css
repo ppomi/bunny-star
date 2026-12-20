@@ -128,3 +128,13 @@ body.in-game #mdl-sched .preset-box { grid-column: 1; }
 .forecast .fwx { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 0 6px; border-radius: var(--r-pill); font-size: .92em; white-space: nowrap; }
 .forecast .fwx.rain { background: #e4ecfa; color: #4a5e8a; }
 .forecast .fwx.rainbow { background: #fff3d6; color: #a8672a; }
+.rec-box .rec-say { margin: 0; font-size: var(--t-m); color: #a2708b; }
+/* 비비 추천 미리보기: 칸별로 한 줄씩, 아래에 적용 버튼 */
+.rec-box { align-content: start; }
+.rec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+.rec-list li { display: flex; align-items: center; gap: var(--s2); padding: 4px 10px; border-radius: var(--r-m); background: #fff; font-size: var(--t-m); }
+.rec-list li b { flex: none; min-width: 2.6em; color: #a2708b; font-weight: normal; font-size: var(--t-s); }
+.rec-list li img { width: 24px; height: 24px; image-rendering: pixelated; }
+.rec-list li.keep span { color: #b8862b; }
+.rec-btns { display: flex; justify-content: flex-end; gap: var(--s2); }
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .rec-box { grid-column: 2; grid-row: 2 / 5; position: relative; z-index: 7; margin: 0; overflow: auto; min-height: 0; } }

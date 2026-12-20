@@ -8,6 +8,19 @@
   // =========================================================
   // 장면 엔진
   // =========================================================
+  // 누운 토끼: 잠든 모습(귀는 짧게 접음)을 시계 방향으로 눕혀 머리가 오른쪽(베개)으로
+  function lyingSprite() {
+    const f = getBunnyFrame('sleep'), per = f.__lie || (f.__lie = {});
+    if (per.v) return per.v;
+    const sp = spinSprite(f, 'sleep', null, null), S = 40, t = document.createElement('canvas'); t.width = t.height = S;
+    const g = t.getContext('2d'); g.imageSmoothingEnabled = false;
+    g.translate(S / 2, S / 2); g.rotate(Math.PI / 2); g.drawImage(sp.c, -sp.cx, -sp.cx); g.setTransform(1, 0, 0, 1, 0, 0);
+    const d = g.getImageData(0, 0, S, S).data; let x0 = S, x1 = -1, y0 = S, y1 = -1;
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) if (d[(y * S + x) * 4 + 3]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const w = x1 - x0 + 1, h = y1 - y0 + 1, c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(t, x0, y0, w, h, 0, 0, w, h);
+    return (per.v = { c, w, h });
+  }
   class Scene {
     constructor(canvas) {
       this.canvas = canvas;
@@ -59,14 +72,25 @@
       const gl = g.createRadialGradient(n.lamp[0], n.lamp[1], 1, n.lamp[0], n.lamp[1], 30); gl.addColorStop(0, 'rgba(255,214,140,0.28)'); gl.addColorStop(1, 'rgba(255,214,140,0)'); g.fillStyle = gl; g.fillRect(n.lamp[0] - 30, n.lamp[1] - 30, 60, 60);
       this._night = { src: n, cv }; return cv;
     }
-    // 침대에 누운 토끼: 눈 감은 모습을 옆으로 눕혀 그리고, 몸은 이불(배경에서 그대로 베껴 옴)로 덮는다
+    // 침대에 누운 토끼: 잠든 토끼를 옆으로 눕혀 머리는 베개에, 몸은 볼록한 이불 속에 (숨 쉴 때마다 이불이 오르내림)
     drawNap(c) {
-      const n = this.world.nap, f = getBunnyFrame('idle0', { blink: true });
+      const n = this.lie || this.world.nap, L = lyingSprite();
       const breathe = Math.floor(this.time * 1.2) % 2;
-      const [x, y, w, h] = n.cover;
-      c.drawImage(f, n.x - SPRITE_W / 2, y - 19 + breathe); // 이불 위로 얼굴만 빼꼼
-      c.drawImage(this.bg, x, y, w, h, x, y, w, h);
-      c.fillStyle = '#fffafd'; c.fillRect(n.x - 5, y - 1, 10, 1); // 이불 끝자락 접힌 줄
+      const x0 = n.head - L.w, y0 = n.bed - L.h; // 머리 끝 = n.head, 등 = 매트리스 윗면
+      if (n.pillow) { const [px, pw] = n.pillow; c.fillStyle = '#4a3047'; c.fillRect(px, n.bed - 9, pw, 9); c.fillStyle = '#ffffff'; c.fillRect(px + 1, n.bed - 8, pw - 2, 8); c.fillStyle = '#e8eef5'; c.fillRect(px + 1, n.bed - 2, pw - 2, 1); }
+      c.drawImage(L.c, x0, y0);
+      const bx = n.blanket[0], bw = n.blanket[1], top = y0 + 2 - breathe; // 이불: 몸통을 덮고 머리는 내놓는다
+      if (n.cover) { // 방 침대: 배경의 이불을 위로 끌어올려 볼록하게
+        const [cx, cy, cw, ch] = n.cover, up = cy - top, bg = this.bg.getContext('2d');
+        if (!n.fill) { const px = (x, y) => { const d = bg.getImageData(x, y, 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; }; n.fill = px(cx + 3, cy + 9); }
+        c.drawImage(this.bg, cx, cy, cw, 8, cx, top, cw, 8);               // 이불 윗단(테두리·하트 무늬)만 위로 끌어올리고
+        c.fillStyle = n.fill; c.fillRect(cx + 1, top + 8, cw - 1, cy + ch - 1 - (top + 8)); // 그 아래는 이불 바탕색으로 채워 한 장처럼
+      } else { // 병원 침대: 하늘색 이불
+        c.fillStyle = '#4a3047'; c.fillRect(bx, top, bw, n.bed - top + 4);
+        c.fillStyle = '#bfe6ff'; c.fillRect(bx + 1, top + 1, bw - 2, n.bed - top + 3);
+        c.fillStyle = '#e6f6ff'; c.fillRect(bx + 1, top + 1, bw - 2, 2);
+      }
+      c.fillStyle = '#fffafd'; c.fillRect(bx + bw - 6, top, 6, 1); // 이불 끝자락 접힌 줄
     }
     think(dt) {}
     update(dt) {
@@ -131,7 +155,7 @@
           c.fillStyle = '#ff6f9f'; c.fillRect(bx, by, 2, 2); c.fillRect(bx + 3, by, 2, 2); c.fillStyle = '#ffd3e4'; c.fillRect(bx + 2, by, 1, 2);
         }
       }
-      if (this.nap && this.world.nap) this.drawNap(c); else b.draw(c, this.time, this.world.solids);
+      if (this.nap && (this.lie || this.world.nap)) this.drawNap(c); else b.draw(c, this.time, this.world.solids);
       if (this.world.front) this.world.front(c);
       if (this.world.night) c.drawImage(this.nightLayer(), 0, 0); // 밤: 방 전체를 어둡게, 스탠드·창가만 밝게
       this.particles.draw(c);
@@ -239,6 +263,7 @@
       else this.setBackground(drawActivityScene, SCENE_BG[kind] || kind, opts.month);
       b.x = SCENE_W / 2; b.y = SCENE_FLOOR; b.vx = b.vy = 0; b.facing = 1;
       b.forced = null; b.prop = null; b.onGround = true;
+      this.nap = null; this.lie = null; // 누워 있는 연출(휴식·병원)은 아래에서 켠다
       this.ctrl = { dir: 0, jumpEdge: false, jumpHeld: false, speed: 0 };
       this.spot = kind === 'acting' || kind === 'perform';
       this.world.left = opts.runaway ? -40 : this.world.left;
@@ -270,8 +295,8 @@
         case 'cafe': b.prop = 'cup'; b.x = 70; break;
         case 'outing': b.prop = 'balloon'; b.x = 60; break;
         case 'carrotfield': b.prop = 'carrot'; b.x = 70; break;
-        case 'rest': b.forced = F(['sleep'], 1); b.x = 192; b.y = SCENE_FLOOR - 18; b.facing = -1; break;
-        case 'clinic': b.forced = F(['sleep'], 1); b.x = 180; b.y = 78; b.facing = -1; break;
+        case 'rest': b.forced = F(['sleep'], 1); b.x = 192; b.y = SCENE_FLOOR - 18; b.facing = -1; if (this.world.nap) this.nap = { t: 0, max: Infinity }; break; // 침대에 누워 푹 잔다
+        case 'clinic': b.forced = F(['sleep'], 1); b.x = 180; b.y = 78; b.facing = -1; this.nap = { t: 0, max: Infinity }; this.lie = { head: 207, bed: 86, blanket: [151, 45], pillow: [193, 16] }; break; // 병원 침대에 누워서
         case 'room': b.forced = F(['idle0', 'idle1'], 1.6); break;
         case 'audition': // 떨리는 오디션: 대기석엔 다른 지원자들
           b.forced = F(['idle0', 'idle1', 'idle0', 'emoFear'], 1.6); this.spot = true;
@@ -1058,6 +1083,7 @@
   }
 
   const isShow = (id) => id && id.startsWith('show:');
+  let recPlan = null, recWhy = []; // 비비 추천 미리보기
   // ---------- 스케줄 예상: 반기가 끝나면 체력·스트레스·당근이 어떻게 될지 (가운데값으로 어림) ----------
   function planForecast() {
     const mid = (v) => (Array.isArray(v) ? (v[0] + v[1]) / 2 : v);
@@ -1107,6 +1133,7 @@
   const actLocked = (a) => (a.need && !a.need(state) ? 1 : 0); // 아직 잠긴 카드는 맨 뒤로
   const actHp = (a) => { const v = a.fx && a.fx.hp; return v == null ? 0 : Array.isArray(v) ? (v[0] + v[1]) / 2 : v; };
   function renderSchedule() {
+    if (recPlan) { recPlan = null; $('#rec-box').hidden = true; } // 칸이 바뀌면 비비 추천 미리보기는 닫는다
     const { year, season } = calendar(state.idx);
     $('#sch-title').textContent = `데뷔 ${year}년차 ${SEASONS[season]} 스케줄`;
     $('#sch-slots').innerHTML = plan.map((id, i) => {
@@ -1197,7 +1224,7 @@
       ${p ? `<button class="btn" data-pload="${i}">채우기</button>` : ''}<button class="btn" data-psave="${i}" ${cur.length ? '' : 'disabled'}>${p ? '덮어쓰기' : '지금 조합 저장'}</button></div>`).join('')
       + '<p class="card-help">지금 고른 활동(공연 제외)을 조합으로 저장하고, 다음 반기에 한 번에 채울 수 있어요.</p>';
   }
-  $('#sch-preset').addEventListener('click', () => { const b = $('#preset-box'); b.hidden = !b.hidden; if (!b.hidden) renderPresets(); });
+  $('#sch-preset').addEventListener('click', () => { const b = $('#preset-box'); b.hidden = !b.hidden; if (!b.hidden) { $('#rec-box').hidden = true; renderPresets(); } });
   $('#preset-box').addEventListener('click', (e) => {
     const sv = e.target.closest('[data-psave]'), ld0 = e.target.closest('[data-pload]'), la = e.target.closest('[data-plast]');
     const ld = ld0 || la;
@@ -1211,8 +1238,9 @@
       $('#preset-box').hidden = true; renderSchedule();
     }
   });
-  // 비비 추천 스케줄: 빈 칸을 지금 상태에 맞게 채운다
-  $('#sch-rec').addEventListener('click', () => {
+  // 비비 추천 스케줄: 하고 있는 공연만 남기고 나머지 칸을 지금 상태에 맞게 다시 짠다 (미리 보고 적용)
+  function makeRec() {
+    const keep = plan; plan = plan.map((id) => (id && isShow(id) ? id : null)); // can()·planCost()가 공연만 남은 칸으로 계산하게
     const why = [], st = state.stats;
     let hp = state.hp, stress = state.stress, rested = 0;
     const left = () => state.money - planCost() - livingCost(state);
@@ -1231,9 +1259,33 @@
       if (req && st.fame < req.fame && can('busk')) { why.push('홍보를 위한 거리 공연'); return 'busk'; }
       return ['busk', 'teach', 'rest'].find(can) || null;
     };
-    plan = plan.map((p) => { if (p) return p; const id = pickOne(); hp -= 10; stress += 7; return id; });
-    renderSchedule();
-    toast(`비비: ${why.length ? why.join(' · ') : '빈 칸이 없어. 이미 다 짰잖아.'}`, 4200);
+    for (let k = 0; k < plan.length; k++) if (!plan[k]) { plan[k] = pickOne(); hp -= 10; stress += 7; }
+    const out = plan; plan = keep;
+    return { out, why };
+  }
+  function renderRec() {
+    const box = $('#rec-box'), shows = plan.filter((id) => id && isShow(id)).length, PART = ['초반', '중반', '후반', '막바지'];
+    const rows = recPlan.map((id, i) => {
+      const a = id && !isShow(id) ? ACT_BY_ID[id] : null;
+      const name = !id ? '비어 있음' : isShow(id) ? `공연 〈${SHOW_BY_ID[id.slice(5)].title}〉 (그대로)` : a.name;
+      return `<li class="${id && isShow(id) ? 'keep' : ''}"><b>${PART[i] || i + 1 + '번째'}</b>${a ? `<img src="${iconURL(a.icon)}" alt="">` : ''}<span>${esc(name)}</span></li>`;
+    }).join('');
+    box.innerHTML = `<p class="rec-say">비비: "${shows ? '하고 있는 공연 말고는 칸을 다 비우고' : '칸을 다 비우고'} 이렇게 다시 짜 볼게."</p>
+      <ol class="rec-list">${rows}</ol>
+      ${recWhy.length ? `<p class="card-help">${esc(recWhy.join(' · '))}</p>` : ''}
+      <div class="rec-btns"><button class="btn" data-rec="no">그만</button><button class="btn primary" data-rec="ok">이대로 적용</button></div>`;
+  }
+  $('#sch-rec').addEventListener('click', () => {
+    const box = $('#rec-box');
+    if (!box.hidden) { box.hidden = true; return; }
+    if (plan.every((id) => id && isShow(id))) { toast('비비: 공연으로 칸이 다 찼어. 이번 반기는 무대에 집중하자.', 3200); return; }
+    ({ out: recPlan, why: recWhy } = makeRec());
+    $('#preset-box').hidden = true; renderRec(); box.hidden = false;
+  });
+  $('#rec-box').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rec]'); if (!b) return;
+    if (b.dataset.rec === 'ok' && recPlan) { plan = recPlan.slice(); selSlot = null; renderSchedule(); toast('비비: 추천대로 짰어. 마음에 안 드는 칸은 바꿔도 돼.', 2600); }
+    $('#rec-box').hidden = true; recPlan = null;
   });
   function quitShow(id) {
     const c = state.contracts.find((k) => k.id === id); if (!c) return;
@@ -1257,7 +1309,7 @@
     plan = state.contracts.map((c) => 'show:' + c.id);
     while (plan.length < 3) plan.push(null);
     $('#sch-auto').hidden = !state.lastPlan;
-    selSlot = null; schCat = null; renderSchedule(); $('#preset-box').hidden = true; openModal('#mdl-sched');
+    selSlot = null; schCat = null; renderSchedule(); $('#preset-box').hidden = true; $('#rec-box').hidden = true; openModal('#mdl-sched');
   }
   $('#btn-schedule').addEventListener('click', () => {
     if (state.offerIdx !== state.idx) { state.offers = makeOffers(); state.offerIdx = state.idx; state.offerDone = -1; save(); }

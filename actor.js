@@ -176,10 +176,10 @@ class BunnyActor {
 }
 
 // 공중제비용 몸: 의상·소품까지 한 장에 그리고, 귀는 뒤로 접어 웅크린 공 모양으로 (포즈·의상·소품별 캐시)
-const _spinCache = {};
 function spinSprite(frame, poseName, costume, prop) {
   const key = poseName + '|' + (costume || '') + '|' + (prop || '');
-  if (_spinCache[key]) return _spinCache[key];
+  const per = frame.__spin || (frame.__spin = {}); // 털색·귀 모양이 바뀌면 frame도 바뀌므로 frame마다 따로 둔다
+  if (per[key]) return per[key];
   const S = 40, c = document.createElement('canvas'); c.width = c.height = S;
   const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
   const ox = (S - SPRITE_W) >> 1, oy = S - SPRITE_H - 4;
@@ -201,7 +201,7 @@ function spinSprite(frame, poseName, costume, prop) {
     g.drawImage(ear, 0, 0, S, L, 0, head - k, S, k);
     top = head - k; cy = (top + S - 4) / 2;
   }
-  return (_spinCache[key] = { c, cx: S / 2, cy: Math.round(cy) });
+  return (per[key] = { c, cx: S / 2, cy: Math.round(cy) });
 }
 
 // 손에 쥐는 소품 (hx, hy = 손잡이 위치)

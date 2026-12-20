@@ -661,7 +661,7 @@ function drawRoomScene(g, W, H, F, month = 3, deco = {}) {
   return {
     solids: [{ x: 0, y: F, w: W0, h: H - F }, Object.assign({}, bed, { x: bed.x + dx })],
     left: dx > 0 ? 12 : 24, right: W0 - 12,
-    nap: { x: 190 + dx, y: bed.y - 4, cover: [bed.x + dx, bed.y - 2, 31, 12] }, // 침대에 누운 토끼 자리 + 덮을 이불 영역
+    nap: { x: 190 + dx, y: bed.y - 4, head: 211 + dx, bed: bed.y + 1, blanket: [bed.x + dx, 31], cover: [bed.x + dx, bed.y - 2, 31, 12] }, // 누운 토끼: 머리 끝(베개)·등 높이·이불 범위 + 끌어올릴 배경 이불
     ambient: (c, t) => windowWeather(c, season, t, 21 + dx, 17, wx),
     night: night ? { lamp: [12 + dx, 62], window: [18 + dx, 14, 44, 40], lights: !!on.lights, w: W0, h: H } : null,
   };
