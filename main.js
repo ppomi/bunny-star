@@ -1215,29 +1215,7 @@
     if (planCost() > state.money) plan = plan.map((id) => (isShow(id) ? id : null));
     renderSchedule();
   });
-  // ---------- 내 조합 (스케줄 프리셋 3개, 모든 회차 공용) ----------
-  const PRESET_KEY = 'bunnystar-presets';
-  const loadPresets = () => { try { return JSON.parse(localStorage.getItem(PRESET_KEY)) || [null, null, null]; } catch (e) { return [null, null, null]; } };
-  function renderPresets() {
-    const ps = loadPresets(), cur = plan.filter((id) => id && !isShow(id));
-    $('#preset-box').innerHTML = ps.map((p, i) => `<div class="preset-row"><span class="pname ${p ? '' : 'empty'}">${i + 1}. ${p ? esc(p.map((id) => ACT_BY_ID[id].name).join(' · ')) : '비어 있음'}</span>
-      ${p ? `<button class="btn" data-pload="${i}">채우기</button>` : ''}<button class="btn" data-psave="${i}" ${cur.length ? '' : 'disabled'}>${p ? '덮어쓰기' : '지금 조합 저장'}</button></div>`).join('')
-      + '<p class="card-help">지금 고른 활동(공연 제외)을 조합으로 저장하고, 다음 반기에 한 번에 채울 수 있어요.</p>';
-  }
-  $('#sch-preset').addEventListener('click', () => { const b = $('#preset-box'); b.hidden = !b.hidden; if (!b.hidden) { $('#rec-box').hidden = true; renderPresets(); } });
-  $('#preset-box').addEventListener('click', (e) => {
-    const sv = e.target.closest('[data-psave]'), ld0 = e.target.closest('[data-pload]'), la = e.target.closest('[data-plast]');
-    const ld = ld0 || la;
-    if (sv) { const ps = loadPresets(); ps[+sv.dataset.psave] = plan.filter((id) => id && !isShow(id)); try { localStorage.setItem(PRESET_KEY, JSON.stringify(ps)); } catch (er) {} toast('조합을 저장했어요!'); renderPresets(); }
-    if (ld) {
-      const acts = la ? (state.lastPlan || []).filter((id) => id && !isShow(id)) : loadPresets()[+ld.dataset.pload] || []; let k = 0;
-      plan = plan.map((id) => (isShow(id) ? id : null)).map((id) => (id ? id : acts[k++] || null)).map((id) => {
-        if (!id || isShow(id)) return id; const a = ACT_BY_ID[id]; return !a || (a.need && !a.need(state)) ? null : id;
-      });
-      if (planCost() > state.money) { plan = plan.map((id) => (isShow(id) ? id : null)); toast('당근이 모자라서 채울 수 없어요.'); }
-      $('#preset-box').hidden = true; renderSchedule();
-    }
-  });
+  try { localStorage.removeItem('bunnystar-presets'); } catch (e) {} // 없앤 '내 조합' 기능이 남긴 저장값 정리
   // 비비 추천 스케줄: 하고 있는 공연만 남기고 나머지 칸을 지금 상태에 맞게 다시 짠다 (미리 보고 적용)
   function makeRec() {
     const keep = plan; plan = plan.map((id) => (id && isShow(id) ? id : null)); // can()·planCost()가 공연만 남은 칸으로 계산하게
@@ -1280,7 +1258,7 @@
     if (!box.hidden) { box.hidden = true; return; }
     if (plan.every((id) => id && isShow(id))) { toast('비비: 공연으로 칸이 다 찼어. 이번 반기는 무대에 집중하자.', 3200); return; }
     ({ out: recPlan, why: recWhy } = makeRec());
-    $('#preset-box').hidden = true; renderRec(); box.hidden = false;
+    renderRec(); box.hidden = false;
   });
   $('#rec-box').addEventListener('click', (e) => {
     const b = e.target.closest('[data-rec]'); if (!b) return;
@@ -1309,7 +1287,7 @@
     plan = state.contracts.map((c) => 'show:' + c.id);
     while (plan.length < 3) plan.push(null);
     $('#sch-auto').hidden = !state.lastPlan;
-    selSlot = null; schCat = null; renderSchedule(); $('#preset-box').hidden = true; $('#rec-box').hidden = true; openModal('#mdl-sched');
+    selSlot = null; schCat = null; renderSchedule(); $('#rec-box').hidden = true; openModal('#mdl-sched');
   }
   $('#btn-schedule').addEventListener('click', () => {
     if (state.offerIdx !== state.idx) { state.offers = makeOffers(); state.offerIdx = state.idx; state.offerDone = -1; save(); }
@@ -1330,7 +1308,7 @@
       const full = !on && total >= MAX_SHOWS;
       const wts = Object.entries(x.w).sort((a, b) => b[1] - a[1]).map(([k, w]) => `${statIco(k)}${'●'.repeat(Math.round(w * 5))}`).join(' · ');
       return `<button class="offer ${on ? 'on' : ''}" data-off="${o.id}" ${full ? 'disabled' : ''}>
-        <span class="otop"><b>〈${esc(x.title)}〉</b>${state.played && state.played[o.id] ? `<span class="orep">${state.played[o.id].n >= 2 ? '대표작 후보' : '재연'} · ${state.played[o.id].n + 1}번째${o.role > state.played[o.id].role ? ' · 배역 ▲' : ''}</span>` : ShowDex.load()[o.id] ? '' : '<span class="onew">첫 출연</span>'}<span class="orole">${ROLES[o.role].name}</span></span>
+        <span class="otop"><b>〈${esc(x.title)}〉</b>${state.played && state.played[o.id] ? `<span class="orep">${state.played[o.id].n + 1}번째</span>` : ShowDex.load()[o.id] ? '' : '<span class="onew">첫 출연</span>'}<span class="orole">${ROLES[o.role].name}</span></span>
         <span class="ometa">${esc(x.genre)} · ${SIZES[x.size].name}</span>
         <span class="osyn" title="눌러서 줄거리 전체 보기">${esc(x.synopsis)}</span>
         ${offerInfo(x, o, wts)}

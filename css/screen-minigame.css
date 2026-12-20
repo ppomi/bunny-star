@@ -117,7 +117,6 @@ body.in-game.mini-split #mini-pad .btn.emo { gap: 1.4cqw; }
 body.in-game.mini-split #mini-pad .btn span { white-space: nowrap; }
 body.in-game.mini-split #mini-pad .btn.emo img { width: 9cqh; height: 9cqh; }
 body.in-game.mini-split #mini-pad .btn.on { transform: translateY(.8cqh); box-shadow: 0 .2cqh 0 var(--line); }
-.preset-row .btn { padding: 4px 12px; font-size: calc(14px * var(--fs)); }
 .run-pop .row .btn { font-size: 4.4cqh; padding: 1.2cqh 3.4cqh; border-width: .5cqh; }
 .winbar .wb .wb-shot { width: auto; padding: 0 6px; gap: 3px; display: inline-flex; align-items: center; }
 .winbar .wb .wb-shot img { width: 16px; image-rendering: pixelated; }

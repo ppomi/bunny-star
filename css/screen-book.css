@@ -82,12 +82,12 @@ body.in-game #mdl-info.small > .panel { width: min(560px, calc(calc(100 * var(--
 .full-btn i { width: 14px; height: 14px; box-sizing: border-box; border: 3px solid var(--hot); border-radius: 2px; -webkit-mask: linear-gradient(#000 0 0) top left / 6px 6px no-repeat, linear-gradient(#000 0 0) top right / 6px 6px no-repeat, linear-gradient(#000 0 0) bottom left / 6px 6px no-repeat, linear-gradient(#000 0 0) bottom right / 6px 6px no-repeat; mask: linear-gradient(#000 0 0) top left / 6px 6px no-repeat, linear-gradient(#000 0 0) top right / 6px 6px no-repeat, linear-gradient(#000 0 0) bottom left / 6px 6px no-repeat, linear-gradient(#000 0 0) bottom right / 6px 6px no-repeat; }
 
 /* 업적 상품 의상 미리보기 */
-.card.ach.has-rw { position: relative; padding-right: 58px; }
+.card.ach.has-rw { position: relative; padding-right: 58px; min-height: 74px; }
 .card.ach.locked.has-rw { opacity: 1; filter: none; border-color: #c4b8c1; box-shadow: 0 3px 0 #c4b8c1; }
 .card.ach.locked.has-rw > :not(.ach-rw) { opacity: .55; filter: grayscale(.9); }
-.ach-rw { position: absolute; right: 6px; top: 50%; translate: 0 -50%; display: grid; justify-items: center; gap: 1px; padding: 2px 3px 3px; border-radius: 10px; background: #fff; border: 2px dashed #e0b45a; }
+.ach-rw { position: absolute; right: 6px; top: 5px; bottom: 5px; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 1px; box-sizing: border-box; padding: 2px 3px 3px; border-radius: 10px; background: #fff; border: 2px dashed #e0b45a; }
 .card.ach.got .ach-rw { border-style: solid; border-color: #b8862b; }
-.ach-rw img { width: 40px; height: auto; image-rendering: pixelated; }
+.ach-rw img { height: 100%; max-height: 48px; width: auto; max-width: 40px; object-fit: contain; image-rendering: pixelated; }
 .ach-rw small { font-size: calc(11px * var(--fs)); line-height: 1; color: #b8862b; font-weight: 700; }
 .info-rw { display: flex; align-items: center; gap: 12px; margin: 10px 0 4px; padding: 8px 12px; border-radius: 14px; background: #fff8e1; border: 2px dashed #e0b45a; }
 .info-rw.got { border-style: solid; border-color: #b8862b; }

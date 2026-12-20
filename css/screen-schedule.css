@@ -57,15 +57,12 @@ body.in-game #mdl-sched .quit-cost { grid-column: 1 / -1; } }
 @media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #sch-acts h3:first-child { margin-top: 0; } }
 @media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { body.in-game #mdl-sched .row { grid-column: 1 / -1; grid-row: 5; position: static; margin: 8px 0 0; padding: 8px 0 0; } }
 body.in-game #mdl-sched .slot-act { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-.preset-box { display: grid; gap: 6px; margin: 8px 0; padding: 10px; border: 3px dashed #e2c2d3; border-radius: 12px; background: #fff8fb; }
-.preset-row { display: flex; align-items: center; gap: 8px; }
-.preset-row .pname { flex: 1; min-width: 0; font-size: calc(15px * var(--fs)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.preset-row .pname.empty { color: #b8a3b0; }
+.rec-box { display: grid; gap: 6px; margin: 8px 0; padding: 10px; border: 3px dashed #e2c2d3; border-radius: 12px; background: #fff8fb; }
 body.in-game #mdl-sched .slot { grid-template-columns: auto auto minmax(0, 1fr) auto !important; }
 body.in-game #mdl-sched .slot .x { position: static; grid-column: 4; grid-row: 1; align-self: center; }
 .slot-quit { box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center; gap: var(--s1); height: var(--h-s); min-height: 0 !important; padding: 0 var(--s3) !important; font-size: var(--t-s) !important; line-height: 1 !important; border-width: var(--bw) !important; border-radius: var(--r-pill) !important; white-space: nowrap; vertical-align: middle; }
 .slot,
-.preset-box,
+.rec-box,
 .budget { border-width: var(--bw) !important; border-radius: var(--r-m) !important; }
 .slot.sel { border-style: solid !important; border-color: var(--hot) !important; background: #fff0f6 !important; box-shadow: 0 0 0 var(--bw) var(--hot) inset !important; }
 .slot.sel .slot-empty { color: var(--hot); }
@@ -122,7 +119,6 @@ body.in-game #mdl-sched .slot.show .quit-cost { grid-column: 1 / -1 !important; 
 .forecast .frisk { color: #c22c4a; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #sch-go.armed { background: #e8435a !important; }
 body.in-game #mdl-sched .forecast { grid-column: 1; grid-row: 4; align-self: end; }
-body.in-game #mdl-sched .preset-box { grid-column: 1; }
 
 /* 이번 반기 날씨 (비 · 무지개): 예상 줄 아래 작은 안내 */
 .forecast .fwx { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 0 6px; border-radius: var(--r-pill); font-size: .92em; white-space: nowrap; }
