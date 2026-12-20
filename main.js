@@ -21,6 +21,12 @@
     c.getContext('2d').drawImage(t, x0, y0, w, h, 0, 0, w, h);
     return (per.v = { c, w, h });
   }
+  function spriteTop(f) { // 그림의 맨 윗줄(귀 끝) 위치
+    if (f.__top != null) return f.__top;
+    const d = f.getContext('2d').getImageData(0, 0, f.width, f.height).data; let y = 0;
+    for (; y < f.height; y++) { let hit = false; for (let x = 0; x < f.width; x++) if (d[(y * f.width + x) * 4 + 3]) { hit = true; break; } if (hit) break; }
+    return (f.__top = y);
+  }
   class Scene {
     constructor(canvas) {
       this.canvas = canvas;
@@ -149,10 +155,12 @@
           c.fillStyle = '#ff6f9f'; c.fillRect(bx + 1, by, 2, 2); c.fillRect(bx + 7, by, 2, 2);
           if (Math.floor(this.time * 2) % 3 === 0) { c.fillStyle = '#fff2a8'; c.fillRect(bx + 12, by - 4, 1, 3); c.fillRect(bx + 11, by - 3, 3, 1); }
         }
-        if (e.rival) { // 라라의 리본
-          const bx = Math.round(e.x) + (e.flip ? -4 : 2), by = ey - SPRITE_H + 3;
-          c.fillStyle = '#4a3047'; c.fillRect(bx - 1, by - 1, 7, 4);
-          c.fillStyle = '#ff6f9f'; c.fillRect(bx, by, 2, 2); c.fillRect(bx + 3, by, 2, 2); c.fillStyle = '#ffd3e4'; c.fillRect(bx + 2, by, 1, 2);
+        if (e.rival) { // 라라의 별 헤어핀 (오른쪽 귀 밑)
+          const dy = spriteTop(f) - spriteTop(getRecolorFrame('idle0', RIVAL_PAL, 'rival')); // 자세마다 귀가 내려간 만큼 핀도 따라 내려감
+          const L = (lx, ly, w, h) => c.fillRect(e.flip ? Math.round(e.x) + 9 - lx - w : Math.round(e.x) - 9 + lx, ey - SPRITE_H + ly + dy, w, h);
+          c.fillStyle = '#4a3047'; L(12, 6, 3, 5); L(11, 7, 5, 3);
+          c.fillStyle = '#ffd166'; L(13, 7, 1, 3); L(12, 8, 3, 1);
+          c.fillStyle = '#fff2a8'; L(13, 8, 1, 1);
         }
       }
       if (this.nap && (this.lie || this.world.nap)) this.drawNap(c); else b.draw(c, this.time, this.world.solids);
