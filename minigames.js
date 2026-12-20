@@ -1265,7 +1265,8 @@ const MiniGames = (() => {
   GAMES.high = HighNoteGame;
 
   // 폰·태블릿 조이스틱 조작: y = 위아래로 끌기(누르고 있기), x = 좌우로 끌기, dir4 = 방향으로 툭 튕기기(한 번 입력)
-  RhythmGame.prototype.joy = 'y'; BuskGame.prototype.joy = 'x'; DanceGame.prototype.joy = 'dir4'; DanceGame.prototype.keepHint = true;
+  RhythmGame.prototype.joy = 'y'; BuskGame.prototype.joy = 'x'; // 따라 춤추기는 폰에서도 PC와 같은 양옆 화살표 버튼 + 무대 스와이프 (조이스틱 없음)
+  DanceGame.prototype.touchHelp = '토끼가 보여주는 동작 순서를 잘 기억했다가 똑같이 따라 해요! 방법은 두 가지예요. ① 양옆의 화살표 버튼을 눌러요. ② 무대 위를 손가락으로 쓱 밀어요: 위로 밀면 ▲, 아래로 밀면 ▼, 왼쪽으로 밀면 ◀, 오른쪽으로 밀면 ▶. 동작 하나에 한 번씩 짧게 밀고 손을 떼요.';
   Object.defineProperty(AuditionGame.prototype, 'joy', { get() { return this.sub && this.sub.joy; } });
   const JOY_HINT = { y: ['▲', '끌어 올리고', '끌어 내리기', '▼'], x: ['◀', '좌우로 끌어', '토끼 이동', '▶'], dir4: ['✦', '화살표 방향으로', '툭 튕기기', '✦'] };
   // 미니게임 최고 기록 (모든 회차·연습 합계, 브라우저 저장): { id: { s: 점수(0~1), g: 등급 } }
@@ -1316,7 +1317,7 @@ const MiniGames = (() => {
       const JOY_GUIDE = { y: '폰에서는 왼쪽 조이스틱을 위아래로 끌어요.', x: '폰에서는 왼쪽 조이스틱을 좌우로 끌어요.', dir4: '폰에서는 왼쪽 조이스틱을 화살표 방향으로 툭 튕겨요.' };
       const coarse = matchMedia('(pointer: coarse)').matches, inGame = document.body.classList.contains('in-game') && !document.body.classList.contains('ctrl-btn');
       const noKb = (t) => t.replace(/ · 키보드[^)·]*/g, '').replace(/ \(키보드[^)]*\)/g, ''); // 폰: 키보드 안내만 뺀다
-      const helpTxt = coarse ? (inGame && game.joy && JOY_GUIDE[game.joy] && kind !== 'audition' ? (game.keepHint ? noKb(game.help) : game.help.replace(/ \([^)]*\)$/, '')) + ' ' + JOY_GUIDE[game.joy] : noKb(game.help)) : game.help;
+      const helpTxt = coarse && game.touchHelp ? game.touchHelp : coarse ? (inGame && game.joy && JOY_GUIDE[game.joy] && kind !== 'audition' ? (game.keepHint ? noKb(game.help) : game.help.replace(/ \([^)]*\)$/, '')) + ' ' + JOY_GUIDE[game.joy] : noKb(game.help)) : game.help;
       $('#mini-help').textContent = ''; $('#mini-help').hidden = true;
       const guide = $('#mini-guide'); guide.innerHTML = '<b></b><p></p><div class="mg-btns"><button class="btn mg-close" type="button">닫기</button><button class="btn primary mg-start" type="button">시작!</button></div>'; // 안내 창 안에 버튼 (아래 버튼은 자리만 지킴)
       guide.querySelector('b').textContent = game.title || ''; guide.querySelector('p').textContent = helpTxt;
