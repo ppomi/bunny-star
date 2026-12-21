@@ -29,3 +29,4 @@ body.in-game #mdl-shop > .panel.colwrap > .shop-foot { grid-column: 1 !important
 #mdl-shop .shop-foot #shop-buy { flex: 1 1 auto; }
 .winbar .wt > h2 .shop-money { display: inline-flex; align-items: center; gap: 2px; color: #c98a1c; }
 .winbar .wt > h2 .shop-money img { height: 1em; width: auto; margin: 0; }
+#shop-list > :first-child { margin-top: 0 !important; } /* 오른쪽 목록 첫 줄 = 방 그림 상단 */

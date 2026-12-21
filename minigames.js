@@ -1338,7 +1338,7 @@ const MiniGames = (() => {
       const noKb = (t) => t.replace(/ · 키보드[^)·]*/g, '').replace(/ \(키보드[^)]*\)/g, ''); // 폰: 키보드 안내만 뺀다
       const helpTxt = coarse && game.touchHelp ? game.touchHelp : coarse ? (inGame && game.joy && JOY_GUIDE[game.joy] && kind !== 'audition' ? (game.keepHint ? noKb(game.help) : game.help.replace(/ \([^)]*\)$/, '')) + ' ' + JOY_GUIDE[game.joy] : noKb(game.help)) : game.help;
       $('#mini-help').textContent = ''; $('#mini-help').hidden = true;
-      const guide = $('#mini-guide'); guide.innerHTML = '<b></b><p></p><div class="mg-btns"><button class="btn mg-close" type="button">닫기</button><button class="btn primary mg-start" type="button">시작!</button></div>'; // 안내 창 안에 버튼 (아래 버튼은 자리만 지킴)
+      const guide = $('#mini-guide'); guide.innerHTML = '<b></b><p></p><div class="mg-btns"><button class="btn primary mg-start" type="button">시작!</button></div>'; // 안내 창 안에 버튼 (아래 버튼은 자리만 지킴)
       guide.querySelector('b').textContent = game.title || ''; guide.querySelector('p').textContent = helpTxt;
       guide.hidden = false; guide.classList.remove('in'); void guide.offsetWidth; guide.classList.add('in');
       $('#mini-caption').textContent = '';
@@ -1484,7 +1484,7 @@ const MiniGames = (() => {
       $('#mini-close').onclick = () => close();
       renderPad([{ id: '__close', label: '닫기' }, { id: '__start', label: '시작!', primary: true }]); pad.classList.add('pad-result');
       guide.querySelector('.mg-start').addEventListener('click', (ev) => { ev.preventDefault(); start(); });
-      guide.querySelector('.mg-close').addEventListener('click', (ev) => { ev.preventDefault(); close(); });
+      
 
       async function start() {
         if (phase !== 'intro') return;

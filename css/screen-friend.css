@@ -39,3 +39,11 @@ body.in-game .fr-talk { margin-top: 18px; }
 #mdl-friend .fr-talk { padding-bottom: 22px; }
 #mdl-friend .wcol { padding-bottom: 10px; }
 @media (max-height: 500px) { #mdl-friend #fr-line { height: 2.7em; } #mdl-friend .fr-talk { padding-bottom: 18px; } #mdl-friend .fr-opts { grid-auto-rows: 32px !important; } #mdl-friend .fr-opts .btn { height: 32px !important; } }
+/* 비비 말풍선: 오른쪽 칸 높이를 다 써서 대사가 잘리지 않게 (선택지는 아래) */
+#mdl-friend .wcol { display: flex; flex-direction: column; min-height: 0; }
+#mdl-friend .fr-talk { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+#mdl-friend #fr-line { flex: 1 1 auto; height: auto !important; min-height: 2.6em; }
+#mdl-friend .fr-opts { flex: none; }
+#mdl-friend .fr-opts:empty { display: none; }
+#mdl-friend .fr-talk:has(+ .fr-opts:empty) { border-bottom: 0; }
+#mdl-friend .wcol { margin-top: 13px; } /* 이름표 상단 = 무대 상단 */

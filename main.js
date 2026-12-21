@@ -1653,8 +1653,8 @@
     const changes = applyFx(state, { money: 30, stress: -4 });
     const tier = mochaTier(), talk = MOCHA_HI[tier] + ' ' + (hung ? v.has : v.no) + (tier >= 3 ? ' ' + pick(MOCHA_SECRET) : '');
     visitNow = v;
-    $('#visit-body').innerHTML = `<div class="visit"><img class="vface" src="${faceURL('모카')}" alt=""><div class="vtext"><div class="vname"><b>옆집 모카</b><span id="visit-tag">${mochaTag()}</span></div><p>"${esc(talk)}"</p></div></div>
-      <div class="visit-gift"><img src="${iconURL('balloon', 3)}" alt=""><span>모카가 <b>${esc(v.gift)}</b>${josa(v.gift, '을', '를').slice(v.gift.length)} 주고 갔어요</span></div>${changesHTML(changes)}
+    $('#visit-body').innerHTML = `<div class="visit"><img class="vface" src="${faceURL('모카')}" alt=""><div class="vtext"><p>"${esc(talk)}"</p></div></div>
+      <div class="visit-gift"><img src="${iconURL('balloon', 3)}" alt=""><span>모카가 <b>${esc(v.gift)}</b>${josa(v.gift, '을', '를').slice(v.gift.length)} 주고 갔어요</span>${changesHTML(changes)}</div>
       <div class="visit-reply" id="visit-reply"><p class="vhint">${esc(v.hint)} 무엇으로 답례할까요?</p><div class="vopts">${REPLY.map((r) => `<button class="btn" type="button" data-reply="${r.id}" ${r.cost && state.money < r.cost ? 'disabled' : ''}>${esc(r.label)}${r.cost ? `<small><img src="${iconURL('carrot', 3)}" alt="당근">-${r.cost}</small>` : ''}</button>`).join('')}</div></div>`;
     $('#visit-ok').hidden = true;
     renderHUD(); save();
@@ -1667,8 +1667,7 @@
     const r = REPLY.find((x) => x.id === bt.dataset.reply), fav = r.id === visitNow.fav;
     const before = mochaTier(), p = Math.min(MOCHA_MAX, mochaPts() + (fav ? 2 : 1)); state.flags.mocha = p;
     const ch = applyFx(state, r.fx), up = mochaTier(p) > before;
-    $('#visit-reply').innerHTML = `<p class="vsay">${esc(fav ? r.ok : r.meh)}</p><p class="vup">${fav ? '모카가 정말 기뻐해요! 호감도 +2' : '호감도 +1'}${up ? ` · 이제 <b>${esc(MOCHA_TIER[mochaTier(p)][1])}</b>!` : ''}</p>${Object.keys(r.fx).length ? changesHTML(ch) : ''}`;
-    $('#visit-tag').innerHTML = mochaTag(p);
+    $('#visit-reply').innerHTML = `<p class="vsay">${esc(fav ? r.ok : r.meh)}</p><p class="vup">${fav ? '모카가 정말 기뻐해요! 호감도 +2' : '호감도 +1'}${up ? ` · 이제 <b>${esc(MOCHA_TIER[mochaTier(p)][1])}</b>!` : ''} ${mochaHearts(p)}</p>${Object.keys(r.fx).length ? changesHTML(ch) : ''}`;
     logEv('event', `모카에게 답례로 ${r.log} (호감도 ${p}/${MOCHA_MAX})`);
     MiniGames.SFX.init(); (fav ? [784, 988, 1175] : [784, 988]).forEach((f, i) => setTimeout(() => MiniGames.SFX.tone(f, 0.09, 'triangle', 0.04), i * 90));
     if (fav) [0, 1, 2].forEach(() => roomScene.particles.icon('heart', roomScene.bunny.x + rand(-20, 20), roomScene.bunny.y - 40, '#ff6fa3', { vy: -14, vx: rand(-6, 6), life: 1.6, max: 1.6 }));
@@ -2382,8 +2381,7 @@
   }
   function frRenderOpts() {
     const busy = fr.queue.length > 0 || fr.typing;
-    $('#fr-opts').innerHTML = Friend.TOPICS.map((t) => `<button class="btn ask" data-topic="${t.id}" ${busy ? 'disabled' : ''}>${esc(t.label)}</button>`).join('') +
-      '<button class="btn" id="fr-close">집에 가기</button>';
+    $('#fr-opts').innerHTML = Friend.TOPICS.map((t) => `<button class="btn ask" data-topic="${t.id}" ${busy ? 'disabled' : ''}>${esc(t.label)}</button>`).join(''); // 닫기는 창 위쪽 X 버튼으로
   }
   function frType(page) {
     const el = $('#fr-line');
@@ -2422,7 +2420,7 @@
     friendScene.play('study'); friendScene.visible = true; friendScene.friendTalk = 0; friendScene.bunny.costume = myCostume(); friendScene.bunny.prop = propFor(myCostume());
     roomScene.visible = false;
     fr.queue = []; $('#fr-line').textContent = '똑똑…'; $('#fr-more').hidden = true;
-    $('#fr-opts').innerHTML = '<button class="btn" id="fr-close">집에 가기</button>';
+    $('#fr-opts').innerHTML = '';
     $('#mdl-friend').hidden = false;
     keyHandler = (e) => {
       if (e.code === 'Escape') { closeFriend(); return; }

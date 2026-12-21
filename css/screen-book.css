@@ -44,7 +44,7 @@ body.in-game #mdl-info.small > .panel { width: min(560px, calc(calc(100 * var(--
 @media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #mdl-info > .panel:has(.info-scene) > .winbar,
 #mdl-info > .panel:has(.info-scene) > .row { grid-column: 1 / -1; } }
 @media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #mdl-info > .panel:has(.info-scene) #info-body { display: contents; } }
-@media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #mdl-info .info-scene { align-self: start; margin-top: 6px; } }
+@media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #mdl-info .info-scene { align-self: start; margin-top: 0; } }
 .book-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
 #dex-list h4 { margin: 12px 0 6px; font-size: calc(15px * var(--fs)); color: #a2708b; font-weight: normal; }
 .dex-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; }
@@ -124,3 +124,20 @@ body.in-game #mdl-info.small > .panel { width: min(560px, calc(calc(100 * var(--
 @media (orientation: portrait) { body #mdl-info:has(.dex-vis) > .panel { max-height: min(calc(100 * var(--vh) - 32px), 960px) !important; width: min(640px, calc(100% - 8px)) !important; max-width: none; } }
 /* 작품 상세: 작은 가로 화면에서는 왼쪽(그림·태그) / 오른쪽(줄거리·기록) */
 @media (orientation: landscape) and (max-height: 500px) { body #mdl-info:has(.dex-vis) > .panel { width: min(780px, calc(100% - 16px)) !important; max-width: none; } #mdl-info > .panel.wrapped > .wscroll:has(.dex-vis) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } .dex-left { align-self: start; position: sticky; top: 0; } .dex-left .info-meta { margin-top: 8px; gap: 5px; } .dex-right > .info-text:first-child { margin-top: 2px; } }
+/* 모카 방문: 선물 줄에 변화 칩을 같이, 작은 화면에서도 한 화면에 */
+#mdl-visit .panel { max-width: 560px; }
+#mdl-visit .visit-gift { flex-wrap: wrap; row-gap: 4px; }
+#mdl-visit .visit-gift > span { flex: 1 1 auto; }
+#mdl-visit .visit-gift > :last-child:not(span) { margin: 0 !important; flex: none; }
+@media (max-height: 500px) {
+  #mdl-visit .vface { width: 46px; height: 54px; border-radius: 10px; }
+  #mdl-visit .vtext p { margin-top: 0; font-size: calc(15px * var(--fs)); line-height: 1.35; }
+  #mdl-visit .visit-gift { margin: 6px 0 0; padding: 4px 10px; font-size: calc(14px * var(--fs)); }
+  #mdl-visit .visit-reply { margin-top: 6px; padding: 6px 10px; }
+  #mdl-visit .vopts { margin-top: 6px; gap: 6px; }
+  #mdl-visit .vopts .btn { min-height: 34px; padding: 3px 6px; }
+  #mdl-visit .row { margin-top: 6px !important; }
+  #mdl-visit .row .btn { min-height: 34px; height: 34px; }
+}
+/* 2단 배치: 오른쪽 첫 글줄을 그림 상단에 맞춤 */
+@media (orientation: landscape) and (max-height: 500px), (orientation: portrait) and (pointer: coarse) and (max-width: 500px) { #mdl-info .info-scene + div > .info-no:first-child { margin-top: 0; line-height: 1.1; } #mdl-info .info-scene + div > :first-child:not(.info-no) { margin-top: 0; } }
