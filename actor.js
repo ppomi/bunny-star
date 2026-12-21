@@ -369,7 +369,7 @@ function cutePal(hex) {
 // ---------- 공연 의상 (스프라이트 좌표 기준, back = 몸 뒤 / front = 몸 앞) ----------
 // 머리에 쓰는 의상: 모자 모양은 그대로 두고, 키 큰 모자는 귀 윗부분만 '구멍을 뚫고 나온 것처럼' 다시 얹는다
 // 귀 끝(0~4줄)보다 낮은 모자는 귀가 원래 모자 위로 보이므로 손대지 않는다
-const HAT_X = { tophat: [6, 11], gat: [7, 10], gat2: [7, 10], crown: [5, 12], hook: [2, 16], santa: [5, 13], witch: [5, 12], regent: [3, 9], nightcap: [7, 13] }; // 귀 중간 줄에서 모자가 덮는 칸
+const HAT_X = { tophat: [6, 11], gat: [7, 10], gat2: [6, 12], crown: [5, 12], hook: [2, 16], santa: [5, 13], witch: [5, 12], regent: [3, 9], nightcap: [7, 13] }; // 귀 중간 줄에서 모자가 덮는 칸
 const HEADWEAR = new Set(Object.keys(HAT_X));
 const _earCols = new WeakMap();
 function earCols(f, row) { // 그 줄에서 귀가 있는 칸들 (구멍 테두리 자리)
@@ -416,7 +416,11 @@ function drawCostumeBody(ctx, name, poseName, ox, oy, layer) {
   switch (name) {
     case 'cape': R('#5b2a6e', 5, 16, 2, 2); R('#5b2a6e', 11, 16, 2, 2); R('#e9b949', 8, 17, 2, 1); break;   // 높은 깃 + 금 브로치
     case 'tophat': R(O, 4, 9, 10, 2); R('#3a2440', 5, 9, 8, 1); R(O, 6, 5, 6, 4); R('#3a2440', 7, 6, 4, 2); R('#ff6f9f', 7, 7, 4, 1); break; // 머리에 눌러 쓴 실크햇 (귀 윗부분이 모자 위로)
-    case 'gat2': // 기본 의상 갓 = 공연 의상 갓과 같은 모양
+    case 'gat2': { // 기본 의상: 밀짚모자와 분홍 리본 (저장 호환 위해 id는 gat2 유지)
+      MAP(['......oooooo......', '.....oyYyyyyo.....', '.....oyyyyyYo.....', '.....oppwppppo....', 'ooyyyyyyyyyyyyyyoo', '.ooYyyyyyyyyyyYoo.', '...oooooooooooo...'], 0, 4, { o: O, y: '#f2cf74', Y: '#d9ae4e', p: '#ff7aa8', w: '#ffc6da' });
+      [[14, 11], [15, 12], [14, 13]].forEach(([x, y]) => { R(O, x + 1, y, 1, 1); R('#ff7aa8', x, y, 1, 1); }); // 바람에 날리는 리본 끈
+      break;
+    }
     case 'gat': // 갓: 넓은 챙 + 작은 모자 + 갓끈
       R(O, 1, 9, 16, 1); R('rgba(40,26,46,0.75)', 2, 8, 14, 1); R(O, 7, 5, 4, 4); R('#3a2440', 8, 6, 2, 2);
       for (let y = 11; y < 18; y += 2) { R('#e9b949', 4, y, 1, 1); R('#e9b949', 13, y, 1, 1); }

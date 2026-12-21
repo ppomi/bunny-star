@@ -533,7 +533,7 @@
     ['catband', '왕리본'], ['starbag', '별 모양 크로스백'], ['tie', '하트 선글라스'], ['bucket', '버킷햇'], ['cap', '초록 볼캡'],
     ['jacket', '야구 잠바와 배트'], ['glasses', '빨간 동그란 안경'], ['duck', '오리 튜브'], ['gunbelt', '건 벨트와 장총'],
     ['halfmask', '하얀 반가면'], ['wig', '노란 볼륨 가발'],
-    ['gat2', '갓'], ['regent', '리젠트 가발'], ['bib', '턱받이'], ['earrose', '귀 옆 장미 한 송이'], ['witch', '마녀의 검은 모자'],
+    ['gat2', '밀짚모자와 분홍 리본'], ['regent', '리젠트 가발'], ['bib', '턱받이'], ['earrose', '귀 옆 장미 한 송이'], ['witch', '마녀의 검은 모자'],
     ['sequin', '반짝이 스팽글 재킷'], ['boa', '깃털 보아 목도리'], ['headset', '무대 헤드셋 마이크'], ['lei', '커튼콜 꽃목걸이'], ['tails', '지휘봉과 연미복'],
     ['cattail', '고양이 꼬리와 방울'], ['redshoes', '빨간 구두'], ['eyepatch', '해적 안대'], ['prince', '왕자 망토와 작은 왕관'], ['halo', '천사 링'],
     ['berrypin', '딸기 머리핀'], ['winter', '목도리와 귀마개'], ['rain', '우비와 노란 장화'], ['carrotband', '당근 머리띠'], ['nightcap', '잠옷 고깔모자와 베개'], ['bday', '생일 고깔모자'],
@@ -2411,6 +2411,19 @@
   }
   function frSay(pages) { fr.queue = pages.slice(1); frType(pages[0]); }
   function ttokki() { return state.ttokki || (state.ttokki = { aff: 0, seen: -1 }); }
+  // 비비 창: 아래 닫기 버튼이 빠진 만큼 무대 그림을 창 높이까지 키운다 (오른쪽 대화 칸은 최소 260px)
+  function fitFriendStage() {
+    const m = $('#mdl-friend'), P = m.querySelector('.panel'), f = P.querySelector(':scope > .frame'), w = P.querySelector(':scope > .wcol');
+    if (!f) return; f.style.width = '';
+    if (m.hidden || !w || !P.classList.contains('colwrap') || !document.body.classList.contains('in-game')) return;
+    const cv = f.querySelector('canvas'), cs = getComputedStyle(P);
+    const exH = f.offsetHeight - cv.offsetHeight, exW = f.offsetWidth - cv.offsetWidth;
+    const availH = w.offsetHeight + (parseFloat(getComputedStyle(w).marginTop) || 0);
+    const contentW = P.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (parseFloat(cs.columnGap) || 0);
+    const want = Math.min((availH - exH) * 224 / 126 + exW, contentW - 260);
+    if (want > f.offsetWidth) f.style.width = Math.floor(want) + 'px';
+  }
+  addEventListener('resize', () => requestAnimationFrame(fitFriendStage));
   function openFriend(tutorialPages) {
     Bgm.play('lab');
     const tk = ttokki();
@@ -2421,7 +2434,7 @@
     roomScene.visible = false;
     fr.queue = []; $('#fr-line').textContent = '똑똑…'; $('#fr-more').hidden = true;
     $('#fr-opts').innerHTML = '';
-    $('#mdl-friend').hidden = false;
+    $('#mdl-friend').hidden = false; fitFriendStage(); requestAnimationFrame(fitFriendStage);
     keyHandler = (e) => {
       if (e.code === 'Escape') { closeFriend(); return; }
       if (e.code === 'Space' || e.code === 'Enter') { if (fr.typing || fr.queue.length) { e.preventDefault(); frAdvance(); } else return false; }
