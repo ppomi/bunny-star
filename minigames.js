@@ -263,6 +263,19 @@ const MiniGames = (() => {
   // =========================================================
   const DIRS = ['up', 'down', 'left', 'right'];
   const DANCE_POSE = { up: ['cheer', 1], down: ['land', 1], left: ['dance0', -1], right: ['dance1', 1] };
+  // 스와이프 힌트: 반투명 화살표 + 손가락이 위→오른쪽→아래→왼쪽으로 차례로 쓱 밀기
+  const FINGER = ['...xx.....', '..xwwx....', '..xwwx....', '..xwwxxxx.', '.xxwwwwwwx', 'xwxwwwwwwx', 'xwwwwwwwwx', '.xwwwwwwwx', '..xwwwwwx.', '...xxxxx..'];
+  function drawSwipeHint(g, cx, cy, t) {
+    const order = ['up', 'right', 'down', 'left'], per = 0.9, d = order[Math.floor(t / per) % 4], k = (t % per) / per;
+    const [vx, vy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[d];
+    g.save();
+    g.globalAlpha = 0.28; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 24, 0, Math.PI * 2); g.fill();
+    g.globalAlpha = 0.5; g.save(); g.translate(Math.round(cx + vx * 12 - 7), Math.round(cy + vy * 12 - 7)); g.scale(2, 2); drawArrow(g, d, 0, 0, '#ff6fa8'); g.restore();
+    const m = Math.min(1, k * 1.4), fx = Math.round(cx - vx * 10 + vx * 22 * m), fy = Math.round(cy - vy * 10 + vy * 22 * m - 4);
+    g.globalAlpha = 0.75 * (k < 0.8 ? 1 : (1 - k) / 0.2);
+    for (let r = 0; r < FINGER.length; r++) for (let c = 0; c < FINGER[r].length; c++) { const ch = FINGER[r][c]; if (ch === '.') continue; g.fillStyle = ch === 'x' ? '#4a3047' : '#fff6e9'; g.fillRect(fx - 7 + c * 2, fy + r * 2, 2, 2); }
+    g.restore();
+  }
   class DanceGame {
     get sayAt() { return { x: W / 2, y: F - 36 }; }
     constructor(o = {}) {
@@ -304,6 +317,7 @@ const MiniGames = (() => {
     press(d) {
       d = d.replace(/2$/, ''); // 오른쪽 열의 ▲▼
       if (this.phase !== 'input') return;
+      this.tried = true;
       if (d === this.seq[this.pos]) {
         this.marks[this.pos] = 'ok'; this.pos++; this.correct++; this.combo = (this.combo || 0) + 1; this.strike(d);
         SFX.tone([659, 784, 880, 1046][DIRS.indexOf(d)], 0.1, 'square', 0.045);
@@ -366,6 +380,7 @@ const MiniGames = (() => {
         g.save(); g.globalAlpha = Math.min(1, k * 1.6); g.translate(Math.round(W / 2 + vx * (24 + (1 - k) * 6) - 7), Math.round(F - 22 + vy * (16 + (1 - k) * 4) - 7)); g.scale(2, 2);
         drawArrow(g, this.swFx.d, 0, 0, '#ff6fa8'); g.restore();
       }
+      if (this.phase === 'input' && this.round === 0 && !this.tried) drawSwipeHint(g, W / 2 + 54, F - 34, this.t); // 첫 문제: 스와이프 힌트
       this.p.draw(g);
     }
     get hud() { return `${Math.min(this.round + 1, this.lengths.length)} / ${this.lengths.length} 라운드`; }

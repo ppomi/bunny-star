@@ -252,7 +252,7 @@
   class ActivityScene extends Scene {
     play(kind, opts = {}) {
       const b = this.bunny;
-      this.kind = kind; this.opts = opts; this.theme = null; this.curtain = false; this.time = 0; this.fx = 0; this.particles.list = []; this.extras = null; this.celebrate = false;
+      this.kind = kind; this.opts = opts; this.theme = null; this.curtain = false; this.time = 0; this.fx = 0; this.particles.list = []; this.extras = null; this.celebrate = false; this._snowInit = false;
       b.costume = null;
       if (kind === 'room') this.setBackground(drawRoomScene, opts.month, opts.deco || {});
       else if (kind.startsWith('pro_')) this.setBackground(drawPrologueScene, { pro_school: 'classroom', pro_practice: 'dance' }[kind] || kind);
@@ -374,6 +374,11 @@
         this.ctrl.dir = t > 0.6 ? -1 : 0; this.ctrl.speed = 120;
         if (t < 0.6 && every(0.3)) P.icon('drop', b.x + 6, b.y - 30, '#8be9fd');
         return;
+      }
+      if (this.opts.snow) { // 크리스마스 공연: 하얀 종이 눈이 펑펑
+        const flake = () => [pick(['flake', 'spark', 'spark']), pick(['#ffffff', '#ffffff', '#f3f0ff', '#e6f4ff'])];
+        if (!this._snowInit) { this._snowInit = true; for (let i = 0; i < 26; i++) { const [sh, col] = flake(); P.icon(sh, rand(4, SCENE_W - 4), rand(-4, SCENE_FLOOR - 10), col, { vx: rand(-4, 4), vy: rand(9, 16), life: rand(2, 6), max: 7, sway: 3 }); } }
+        if (Math.random() < dt * (this.celebrate ? 26 : 16)) { const [sh, col] = flake(); P.icon(sh, rand(4, SCENE_W - 4), -4, col, { vx: rand(-4, 4), vy: rand(9, 16), life: 7, max: 7, sway: 3 }); }
       }
       switch (this.kind) {
         case 'vocal': case 'busk':
@@ -1807,7 +1812,7 @@
     if (ev === AWARDS_EVENT) Bgm.play('awards');
     try { MiniGames.SFX.init(); MiniGames.SFX.pop(); } catch (e) {} // 이벤트 등장: 깡충깡충깡충
     const rv = rivalOf(state);
-    runScene.play(ev.scene, { month, rank: state.rank, deco: roomDeco(), rival: ev === AWARDS_EVENT || (ev === AUDITION_EVENT && rv.rank === state.rank) });
+    runScene.play(ev.scene, { month, rank: state.rank, deco: roomDeco(), snow: ev === XMAS_EVENT, rival: ev === AWARDS_EVENT || (ev === AUDITION_EVENT && rv.rank === state.rank) });
     if (ev.rival) runScene.extras = [{ x: 156, frames: ['idle0', 'idle1', 'wave', 'idle0'], fps: 1.2, rival: true, flip: true }];
     if (ev.popo) runScene.extras = [{ x: 156, frames: ['dance0', 'dance1', 'cheer', 'dance1'], fps: 2, popo: true, flip: true }];
     if (ev.shasha) runScene.extras = [{ x: 156, frames: ['idle0', 'wave', 'idle1', 'act0'], fps: 1.2, shasha: true, flip: true }];
