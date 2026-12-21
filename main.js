@@ -946,7 +946,7 @@
   }
 
   // 아이콘 알림 점: 할 일이 생기면 빨간 점
-  const wardCount = () => Object.keys(state.wardrobe || {}).length + Object.keys(state.costumeProps || {}).length + basicCount();
+  const wardCount = () => Object.keys(state.wardrobe || {}).filter((id) => !(BASIC_NAME[id] && basicOpen(id))).length + Object.keys(state.costumeProps || {}).length + basicCount();
   const achSeenKey = 'bunnystar-ach-seen';
   let achNewIds = new Set(); // 업적 창을 열 때 새로 생긴 업적 (NEW 표시)
   function syncDots() {
@@ -1822,6 +1822,10 @@
       const i = await askChoices(ev.choices.map((c) => c.label), ev.choices.map((c) => !c.need || c.need(state)));
       out = await ev.choices[i].run(state, { mini: async (k) => { const r = await MiniGames.play(k, { level: miniLevel() }); if (r && r.grade === 'S') Ach.bump('miniS'); return r; } });
       out._choice = i;
+      if (ev === XMAS_EVENT && i === 0) { // 산타 모자: 무대 위 토끼가 쓰고, 아직 없으면 의상실에 들어온다
+        runScene.bunny.costume = 'santa';
+        if (!basicOpen('santa') && !(state.wardrobe && state.wardrobe.santa)) { (state.wardrobe = state.wardrobe || {}).santa = 1; out.msg += '\n새 의상 획득: 산타 모자! 의상실에서 입을 수 있어요.'; achCheck(); }
+      }
     } else {
       setLine(text || '');
       if (text) await sleep(900 * speedK());
@@ -3287,5 +3291,5 @@
   }
 
   goTitle();
-  window.__game = { get state() { return state; }, set state(v) { state = v; }, runTurn: (a) => runTurn(a), visit: () => maybeVisit(), refreshRoom: () => refreshRoom(), roomWeather: () => roomWeather(), roomNight: () => roomNight(), roomScene, friendScene, titleScene, runScene, showEnding, newState };
+  window.__game = { get state() { return state; }, set state(v) { state = v; }, runTurn: (a) => runTurn(a), event: (ev, m) => runOneEvent(ev, m), visit: () => maybeVisit(), refreshRoom: () => refreshRoom(), roomWeather: () => roomWeather(), roomNight: () => roomNight(), roomScene, friendScene, titleScene, runScene, showEnding, newState };
 })();

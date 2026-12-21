@@ -507,7 +507,7 @@ const MiniGames = (() => {
   class BuskGame {
     constructor(o = {}) {
       this.title = '당근 받기';
-      this.help = '관객이 던져주는 동전·당근·음표를 받아요! 빈 깡통은 피해요. (◀ ▶ 또는 화면을 터치해서 이동)';
+      this.help = '관객이 던져주는 동전·당근·음표를 받아요! 빈 깡통은 피해요. (◀ ▶ 버튼, 또는 무대를 누른 채 좌우로 밀어서 이동)';
       this.bg = makeBg('busk');
       this.p = new Particles();
       this.bunny = new BunnyActor(W / 2, F);
@@ -1265,7 +1265,7 @@ const MiniGames = (() => {
   GAMES.high = HighNoteGame;
 
   // 폰·태블릿 조이스틱 조작: y = 위아래로 끌기(누르고 있기), x = 좌우로 끌기, dir4 = 방향으로 툭 튕기기(한 번 입력)
-  RhythmGame.prototype.joy = 'y'; BuskGame.prototype.joy = 'x'; // 따라 춤추기는 폰에서도 PC와 같은 양옆 화살표 버튼 + 무대 스와이프 (조이스틱 없음)
+  // 폰에서도 조이스틱 없이 PC와 같은 버튼 + 무대 위 스와이프(누른 채 끌기)로 조작
   DanceGame.prototype.touchHelp = '토끼가 보여주는 동작 순서를 잘 기억했다가 똑같이 따라 해요! 방법은 두 가지예요. ① 양옆의 화살표 버튼을 눌러요. ② 무대 위를 손가락으로 쓱 밀어요: 위로 밀면 ▲, 아래로 밀면 ▼, 왼쪽으로 밀면 ◀, 오른쪽으로 밀면 ▶. 동작 하나에 한 번씩 짧게 밀고 손을 떼요.';
   Object.defineProperty(AuditionGame.prototype, 'joy', { get() { return this.sub && this.sub.joy; } });
   const JOY_HINT = { y: ['▲', '끌어 올리고', '끌어 내리기', '▼'], x: ['◀', '좌우로 끌어', '토끼 이동', '▶'], dir4: ['✦', '화살표 방향으로', '툭 튕기기', '✦'] };
