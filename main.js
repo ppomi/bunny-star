@@ -1143,7 +1143,7 @@
       if (isShow(id)) {
         const c = state.contracts.find((x) => 'show:' + x.id === id), x = SHOW_BY_ID[c.id];
         const q = quitShowFx(state, c), armed = quitArm === c.id;
-        return `<div class="slot full show ${armed ? 'quitting' : ''}"><span class="slot-name">${SLOT_NAMES[i]} · 공연</span><img src="${iconURL('star')}" alt=""><span class="slot-act">〈${esc(x.title)}〉</span><span class="x">${ROLES[c.role].name}</span>
+        return `<div class="slot full show ${armed ? 'quitting' : ''}"><span class="slot-name">${SLOT_NAMES[i]}<span class="sn-kind"> · 공연</span></span><img src="${iconURL('star')}" alt=""><span class="slot-act">〈${esc(x.title)}〉</span><span class="x">${ROLES[c.role].name}</span>
           <button type="button" class="slot-quit" title="${state.money < q.fee ? `위약금 당근 ${q.fee}개가 모자라요` : `중도 하차 · 위약금 당근 ${q.fee}`}" data-quit="${c.id}" ${state.money < q.fee ? 'disabled' : ''}>${armed ? '정말 그만둘까요?' : state.money < q.fee ? '그만둘 수 없어요' : '그만두기'}</button>
           ${armed ? `<span class="quit-cost" title="위약금 · 인기 · 팬 · 매력 감소, 다음 반기 제안 -1"><i>${statIco('money')}-${q.fee}</i><i>${statIco('fame')}-${q.fame}</i><i>${statIco('fans')}-${fmtFans(q.fans)}</i><i>${statIco('charm')}-1</i><i>다음 제안 -1</i></span>` : ''}</div>`;
       }
