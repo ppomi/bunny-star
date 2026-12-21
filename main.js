@@ -1774,7 +1774,10 @@
     let html = '';
     if (gifts.length) {
       html += `<span class="gift-row">${gifts.map((g) => `<span class="gift"><img src="${iconURL(g.icon, 3)}" alt="">${esc(g.name)}</span>`).join('')}</span>`;
-      html += esc(pick(['팬들이 정성껏 준비한 선물이에요. 먹고 힘내야지!', '"공연하느라 지치셨죠? 꼭 챙겨 드세요!"', '선물 상자에 작은 쪽지도 붙어 있어요. "늘 응원해요!"']));
+      const food = gifts.filter((g) => g.id !== 'flower').length, flower = gifts.some((g) => g.id === 'flower'); // 꽃다발은 먹는 게 아니니까 대사를 따로
+      html += esc(pick(!food ? ['향기로운 꽃다발! 대기실 화병에 예쁘게 꽂아 둬야지.', '"오늘 무대도 꽃처럼 빛났어요!" 꽃향기만 맡아도 기운이 나요.', '꽃다발에 작은 쪽지도 붙어 있어요. "늘 응원해요!"']
+        : flower ? ['꽃다발은 대기실 화병에 꽂고, 나머지는 먹고 힘내야지!', '"공연하느라 지치셨죠? 꼭 챙겨 드세요!" 꽃다발까지 함께 왔어요.', '선물 상자에 작은 쪽지도 붙어 있어요. "늘 응원해요!"']
+        : ['팬들이 정성껏 준비한 선물이에요. 먹고 힘내야지!', '"공연하느라 지치셨죠? 꼭 챙겨 드세요!"', '선물 상자에 작은 쪽지도 붙어 있어요. "늘 응원해요!"']));
     }
     if (letters) {
       const [body, sign] = pick(FAN_LETTERS)(state.name, showTitle || null);
