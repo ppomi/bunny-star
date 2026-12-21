@@ -120,3 +120,7 @@ body.in-game #mdl-info.small > .panel { width: min(560px, calc(calc(100 * var(--
 #mdl-visit .vopts .btn small { display: inline-flex; align-items: center; gap: 2px; font-size: .85em; opacity: .85; }
 #mdl-visit .vopts .btn small img { width: 14px; image-rendering: pixelated; }
 @media (max-height: 500px) { #mdl-visit .vopts .btn { min-height: 36px; } #mdl-visit .visit-gift { margin: 6px 0 4px; } }
+/* 작품 상세: 세로 화면에서는 화면 높이를 넉넉히 쓰기 */
+@media (orientation: portrait) { body #mdl-info:has(.dex-vis) > .panel { max-height: min(calc(100 * var(--vh) - 32px), 960px) !important; width: min(640px, calc(100% - 8px)) !important; max-width: none; } }
+/* 작품 상세: 작은 가로 화면에서는 왼쪽(그림·태그) / 오른쪽(줄거리·기록) */
+@media (orientation: landscape) and (max-height: 500px) { body #mdl-info:has(.dex-vis) > .panel { width: min(780px, calc(100% - 16px)) !important; max-width: none; } #mdl-info > .panel.wrapped > .wscroll:has(.dex-vis) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; } .dex-left { align-self: start; position: sticky; top: 0; } .dex-left .info-meta { margin-top: 8px; gap: 5px; } .dex-right > .info-text:first-child { margin-top: 2px; } }

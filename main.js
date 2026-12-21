@@ -2122,7 +2122,8 @@
     const pc = document.createElement('div'); pc.className = 'poster-card' + (r ? '' : ' locked');
     const pv = document.createElement('canvas'); pv.width = Posters.W; pv.height = Posters.H; pv.getContext('2d').drawImage(Posters.draw(id), 0, 0);
     pc.append(pv); const pt = document.createElement('div'); pt.className = 'poster-title'; pt.textContent = r ? x.title : '???'; pc.append(pt);
-    const vis = document.createElement('div'); vis.className = 'dex-vis'; vis.append(cv, pc); body.append(vis);
+    const vis = document.createElement('div'); vis.className = 'dex-vis'; vis.append(cv, pc);
+    const left = document.createElement('div'); left.className = 'dex-left'; left.append(vis); body.append(left);
     const d = document.createElement('div');
     const meta = `<span>${esc(SIZES[x.size].name)}</span><span>${esc(x.genre)}</span><span>${x.seasons * 6}개월 공연</span>`;
     if (r) {
@@ -2135,7 +2136,8 @@
       d.innerHTML = `<div class="info-meta">${meta}</div>
         <p class="info-text">아직 출연하지 않은 작품이에요. 작품 제안이 오면 도전해 보세요!</p>`;
     }
-    body.append(d);
+    const mt = d.querySelector('.info-meta'); if (mt) left.append(mt); // 태그는 그림 밑에
+    d.className = 'dex-right'; body.append(d);
     $('#info-go').hidden = true; infoEnd = null;
     openInfo();
   }
