@@ -65,3 +65,5 @@ body:not(.in-game) .modal > .panel:not(.wrapped):not(.colwrap) { overflow-y: aut
 .winbar .wt > small.wt-info:empty { display: none; }
 .winbar .wt > small.shop-money { color: #c98a1c; }
 .winbar .wt > small.shop-money img { height: 1em; width: auto; margin: 0; }
+/* 세로 화면(아이패드 등): 창이 가로 비율 띠에 갇히지 않고 화면 높이를 넉넉히 쓰기 */
+@media (orientation: portrait) { body:not(.in-game) .modal > .panel { max-height: min(calc(100 * var(--vh) - 32px), 1000px) !important; } body.in-game .modal.small > .panel { max-height: calc(min(calc(100 * var(--vh) - 32px), 1000px) / var(--mz, 1)) !important; } body.in-game :is(#mdl-help, #mdl-book, #mdl-letters, #mdl-album, #mdl-ach, #mdl-shop):not(.small) > .panel { height: calc(min(calc(100 * var(--vh) - 48px), calc(100 * var(--vw)), 1100px) / var(--mz, 1)) !important; } }
