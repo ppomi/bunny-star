@@ -189,9 +189,10 @@ const MiniGames = (() => {
         { id: 'lo', label: '▼ 내리기', keys: ['ArrowDown', 'KeyS', 'KeyF'], cls: 'tall' },
       ];
     }
-    press(id) { this.hold[id] = true; this.goal = null; }
+    press(id) { this.hold[id] = true; this.goal = null; this.tried = true; }
     release(id) { this.hold[id] = false; }
     pointer(x, y, type) { // 무대를 누른 채 위아래로 끌면 그 높이로
+      if (type === 'pointermove') this.tried = true;
       if (type === 'pointerup' || type === 'pointercancel') { this.goal = null; return; }
       this.goal = Math.max(this.top, Math.min(this.bot, y));
     }
@@ -249,6 +250,7 @@ const MiniGames = (() => {
       }
       const rp = celeb(this, this.sing > 0 ? (Math.floor(this.t * 6) % 2 ? 'sing' : 'sing2') : 'idle' + (Math.floor(this.t * 2) % 2));
       drawBunny(g, 30, F + rp.dy, rp.pose);
+      if (!this.tried && this.t < this.notes[0].t1 + 1.5 && isTouch()) drawSwipeHint(g, W - 44, Math.round((this.top + this.bot) / 2), this.t, ['up', 'down']); // 첫 음: 위아래로 밀기 힌트
       this.p.draw(g);
     }
     get hud() { return `콤보 ${this.combo}`; }
@@ -265,8 +267,9 @@ const MiniGames = (() => {
   const DANCE_POSE = { up: ['cheer', 1], down: ['land', 1], left: ['dance0', -1], right: ['dance1', 1] };
   // 스와이프 힌트: 반투명 화살표 + 손가락이 위→오른쪽→아래→왼쪽으로 차례로 쓱 밀기
   const FINGER = ['...xx.....', '..xwwx....', '..xwwx....', '..xwwxxxx.', '.xxwwwwwwx', 'xwxwwwwwwx', 'xwwwwwwwwx', '.xwwwwwwwx', '..xwwwwwx.', '...xxxxx..'];
-  function drawSwipeHint(g, cx, cy, t) {
-    const order = ['up', 'right', 'down', 'left'], per = 0.9, d = order[Math.floor(t / per) % 4], k = (t % per) / per;
+  const isTouch = () => matchMedia('(pointer: coarse)').matches; // 폰·태블릿에서만 스와이프 힌트
+  function drawSwipeHint(g, cx, cy, t, order = ['up', 'right', 'down', 'left']) {
+    const per = 0.9, d = order[Math.floor(t / per) % 4], k = (t % per) / per;
     const [vx, vy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[d];
     g.save();
     g.globalAlpha = 0.28; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 24, 0, Math.PI * 2); g.fill();
@@ -380,7 +383,7 @@ const MiniGames = (() => {
         g.save(); g.globalAlpha = Math.min(1, k * 1.6); g.translate(Math.round(W / 2 + vx * (24 + (1 - k) * 6) - 7), Math.round(F - 22 + vy * (16 + (1 - k) * 4) - 7)); g.scale(2, 2);
         drawArrow(g, this.swFx.d, 0, 0, '#ff6fa8'); g.restore();
       }
-      if (this.phase === 'input' && this.round === 0 && !this.tried) drawSwipeHint(g, W / 2 + 54, F - 34, this.t); // 첫 문제: 스와이프 힌트
+      if (this.phase === 'input' && this.round === 0 && !this.tried && isTouch()) drawSwipeHint(g, W / 2 + 54, F - 34, this.t); // 첫 문제: 스와이프 힌트
       this.p.draw(g);
     }
     get hud() { return `${Math.min(this.round + 1, this.lengths.length)} / ${this.lengths.length} 라운드`; }
@@ -537,9 +540,9 @@ const MiniGames = (() => {
         { id: 'right', label: '▶', keys: ['ArrowRight', 'KeyD'], cls: 'wide' },
       ];
     }
-    press(id) { this.held[id] = true; this.goal = null; }
+    press(id) { this.held[id] = true; this.goal = null; this.tried = true; }
     release(id) { this.held[id] = false; }
-    pointer(x) { this.goal = x; }
+    pointer(x) { this.goal = x; this.tried = true; }
     onCombo() { this.bunny.queueTrick(); this.jumpNext = true; } // 콤보 땐 묘기 점프!
     update(dt) {
       this.t += dt; this.stun -= dt;
@@ -594,6 +597,7 @@ const MiniGames = (() => {
           g.fillStyle = d.pal[ch]; g.fillRect(x0 + i * 2, y0 + j * 2, 2, 2);
         }));
       }
+      if (!this.tried && this.t < 6 && isTouch()) drawSwipeHint(g, W / 2, F - 58, this.t, ['left', 'right']); // 처음: 좌우로 밀기 힌트
       this.p.draw(g);
     }
     get hud() { return `당근 점수 ${this.pts}`; }
