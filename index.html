@@ -313,12 +313,12 @@
   <div class="panel">
     <div class="run-head">
       <span class="run-step" id="mini-tag">미니게임</span><h2 id="mini-title"></h2>
-      <span class="mini-hud" id="mini-hud"></span>
-      <button class="mini-sound mini-shot" id="mini-shot" type="button" aria-label="스크린샷"><img data-ico="camera" alt=""></button>
-      <button class="mini-sound" id="mini-sound" type="button">소리 켬</button>
-      <button class="mini-sound" id="mini-close" type="button">닫기</button>
     </div>
     <div class="frame mini-stage">
+      <div class="mini-ovl"><span class="mini-hud" id="mini-hud"></span><span class="mini-tools">
+        <button class="mini-sound mini-shot" id="mini-shot" type="button" aria-label="스크린샷" title="스크린샷"><img data-ico="camera" alt=""></button>
+        <button class="mini-sound mini-snd" id="mini-sound" type="button" aria-label="소리 켬" title="소리 켬/끔"><img id="mini-snd-ico" alt=""></button>
+        <button class="mini-sound mini-x" id="mini-close" type="button" aria-label="닫기" title="닫기">×</button></span></div>
       <canvas class="pix" id="cv-mini"></canvas>
       <div class="mini-pop" id="mini-pop" hidden></div>
       <div class="mini-say" id="mini-say" hidden></div>

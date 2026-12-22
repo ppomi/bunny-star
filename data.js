@@ -80,6 +80,8 @@ const ICONS = {
   carrot: ['.....GG.', '....GGG.', '..ooooG.', '.oaaaao.', 'oaaaao..', 'oaaao...', 'oaao....', '.oo.....'],
   heart: ['.oo.oo.', 'oppopppo', 'opwppppo', 'oppppppo', '.oppppo.', '..oppo..', '...oo...'],
   star: ['....o....', '...oyo...', 'oooyyyooo', 'oyyyyyyyo', '.oyyyyyo.', '.oyyoyyo.', 'oyoo.ooyo', 'oo.....oo'],
+  sound: ['...oo.....', '..oko..o..', 'ooooko..o.', 'okkkko.o.o', 'okkkko.o.o', 'ooooko..o.', '..oko..o..', '...oo.....'],
+  mute: ['...oo.....', '..oko.....', 'ooooko.r.r', 'okkkko..r.', 'okkkko.r.r', 'ooooko....', '..oko.....', '...oo.....'],
   camera: ['..oooo....', '.okkkko...', 'oooooooooo', 'okkkoookko', 'okkobbokko', 'okkobbokko', 'okkkoookko', 'oooooooooo'],
   board: ['oooooooooo', 'oddddddddo', 'odwwdddddo', 'odddwwwddo', 'oddddddddo', 'oooooooooo', '..o....o..', '.o......o.'],
   megaphone: ['......oo..', '....ooyo..', 'oo.oyyyo..', 'owooyyyyo.', 'owooyyyyo.', 'oo.oyyyo..', '....ooyo..', '......oo..'],

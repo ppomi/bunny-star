@@ -2474,12 +2474,13 @@
       const cw = panel.clientWidth, ch = panel.clientHeight, u = ch / 100;
       const side = n ? 24 * u : 0, gap = n ? 2 * u : 0, padX = 2.2 * u;
       const PT = 14, head = panel.querySelector(':scope > .run-head'), hh = head ? head.offsetHeight : 0;
-      const sw = Math.max(50, Math.min(cw - 2 * padX - 2 * side - 2 * gap, (ch - 15 * u) * 224 / 126, (ch - PT - hh - 6 * u) * 224 / 126)), sh = sw * 126 / 224;
+      const noHead = !hh; // 상단바 없음: 점수·버튼은 무대 위 모서리에 겹쳐 있다
+      const sw = Math.max(50, Math.min(cw - 2 * padX - 2 * side - 2 * gap, (ch - (noHead ? 6 : 15) * u) * 224 / 126, (ch - PT - hh - 6 * u) * 224 / 126)), sh = sw * 126 / 224;
       panel.style.setProperty('--sw', sw + 'px'); panel.style.setProperty('--sh', sh + 'px');
       panel.style.gridTemplateColumns = n ? `minmax(${side}px, ${30 * u}px) ${sw}px minmax(${side}px, ${30 * u}px)` : `0 ${sw}px 0`;
       panel.style.columnGap = gap + 'px';
       // 위 막대는 다른 창과 같은 높이(위 여백 14px)에 고정하고, 무대는 남는 공간 가운데에
-      panel.style.padding = `${PT}px ${padX}px 0`; panel.style.alignContent = 'start';
+      panel.style.padding = `${noHead ? Math.max(3 * u, (ch - sh) / 2) : PT}px ${padX}px 0`; panel.style.alignContent = 'start';
       if (head) head.style.setProperty('margin-bottom', Math.max(2 * u, (ch - PT - hh - sh) / 2) + 'px', 'important');
       panel.style.gridTemplateRows = `auto repeat(${R}, ${sh / R}px)`;
       const st = panel.querySelector(':scope > .frame'); if (st) st.style.gridRow = `2 / span ${R}`;

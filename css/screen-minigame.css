@@ -237,3 +237,12 @@ body.in-game.mini-split #mini-pad.pad-sys { bottom: 8cqh; }
 #ovl-mini .mini-guide { pointer-events: auto; }
 .mini-guide .mg-btns { display: flex; justify-content: center; gap: .8em; margin-top: .45em; }
 .mini-guide .mg-btns .btn { margin: 0; min-height: 0; padding: .4em 1.6em; font-size: 1em; }
+/* 상단바 없앰: 점수는 무대 왼쪽 위, 스크린샷·소리·닫기는 오른쪽 위에 작게 겹침 */
+body.in-game.mini-split #ovl-mini > .panel > .run-head { display: none !important; }
+#ovl-mini .mini-ovl { position: absolute; top: 1.4cqh; left: 1.6cqh; right: 1.6cqh; z-index: 6; display: flex; align-items: flex-start; gap: 1cqh; pointer-events: none; }
+#ovl-mini .mini-ovl .mini-hud { pointer-events: none; margin: 0 !important; padding: .25em .8em; background: rgba(255, 250, 253, .88); border: .4cqh solid var(--line); border-radius: 999px; font-size: 3.2cqh !important; line-height: 1.2; white-space: nowrap; color: var(--line); }
+#ovl-mini .mini-ovl .mini-hud:empty { display: none; }
+#ovl-mini .mini-tools { margin-left: auto; display: flex; gap: 1cqh; pointer-events: auto; }
+#ovl-mini .mini-tools .mini-sound { box-sizing: border-box; width: 7cqh; height: 7cqh; min-width: 0; min-height: 0 !important; padding: 0 !important; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 250, 253, .9); border: .4cqh solid var(--line) !important; border-radius: 1.6cqh; box-shadow: 0 .5cqh 0 var(--line); font-size: 4.4cqh !important; line-height: 1; color: var(--line); cursor: pointer; }
+#ovl-mini .mini-tools .mini-sound img { width: 4.2cqh; height: auto; image-rendering: pixelated; }
+#ovl-mini .mini-tools .mini-x { background: #e9679b; color: #fff; }

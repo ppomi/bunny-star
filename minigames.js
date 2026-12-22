@@ -269,7 +269,7 @@ const MiniGames = (() => {
   const FINGER = ['...xx.....', '..xwwx....', '..xwwx....', '..xwwxxxx.', '.xxwwwwwwx', 'xwxwwwwwwx', 'xwwwwwwwwx', '.xwwwwwwwx', '..xwwwwwx.', '...xxxxx..'];
   const isTouch = () => matchMedia('(pointer: coarse)').matches; // 폰·태블릿에서만 스와이프 힌트
   function drawSwipeHint(g, cx, cy, t, order = ['up', 'right', 'down', 'left']) {
-    const per = 0.9, d = order[Math.floor(t / per) % 4], k = (t % per) / per;
+    const per = 0.9, tt = Math.max(0, t), d = order[Math.floor(tt / per) % order.length], k = (tt % per) / per;
     const [vx, vy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[d];
     g.save();
     g.globalAlpha = 0.28; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 24, 0, Math.PI * 2); g.fill();
@@ -1343,7 +1343,7 @@ const MiniGames = (() => {
       guide.hidden = false; guide.classList.remove('in'); void guide.offsetWidth; guide.classList.add('in');
       $('#mini-caption').textContent = '';
       $('#mini-caption').hidden = true;
-      $('#mini-sound').textContent = SFX.on ? '소리 켬' : '소리 끔';
+      const sndIco = () => { $('#mini-snd-ico').src = iconURL(SFX.on ? 'sound' : 'mute', 3); $('#mini-sound').setAttribute('aria-label', SFX.on ? '소리 켬' : '소리 끔'); }; sndIco();
       ov.hidden = false;
       game.draw(g);
 
@@ -1479,7 +1479,7 @@ const MiniGames = (() => {
       cv.addEventListener('pointerdown', onCanvas); cv.addEventListener('pointermove', onCanvas); cv.addEventListener('pointerup', onCanvas); cv.addEventListener('pointercancel', onCanvas);
       window.addEventListener('keydown', onKey, true); window.addEventListener('keyup', onKey, true);
       const soundBtn = $('#mini-sound');
-      soundBtn.onclick = () => { SFX.on = !SFX.on; soundBtn.textContent = SFX.on ? '소리 켬' : '소리 끔'; };
+      soundBtn.onclick = () => { SFX.on = !SFX.on; sndIco(); };
 
       $('#mini-close').onclick = () => close();
       renderPad([{ id: '__close', label: '닫기' }, { id: '__start', label: '시작!', primary: true }]); pad.classList.add('pad-result');
