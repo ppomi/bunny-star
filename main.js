@@ -2413,8 +2413,10 @@
   function ttokki() { return state.ttokki || (state.ttokki = { aff: 0, seen: -1 }); }
   // 비비 창: 아래 닫기 버튼이 빠진 만큼 무대 그림을 창 높이까지 키운다 (오른쪽 대화 칸은 최소 260px)
   function fitFriendStage() {
-    const m = $('#mdl-friend'), P = m.querySelector('.panel'), f = P.querySelector(':scope > .frame'), w = P.querySelector(':scope > .wcol');
+    const m = $('#mdl-friend'), P = m.querySelector('.panel'), f = P.querySelector(':scope > .frame'), w = P.querySelector(':scope > .wcol'), op = $('#fr-opts');
     if (!f) return; f.style.width = '';
+    // 대화 버튼은 일단 오른쪽 칸으로 되돌려 놓고 잰다
+    if (w && op.parentElement !== w) { w.append(op); } P.classList.remove('fr-under');
     if (m.hidden || !w || !P.classList.contains('colwrap') || !document.body.classList.contains('in-game')) return;
     const cv = f.querySelector('canvas'), cs = getComputedStyle(P);
     const exH = f.offsetHeight - cv.offsetHeight, exW = f.offsetWidth - cv.offsetWidth;
@@ -2422,6 +2424,9 @@
     const contentW = P.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (parseFloat(cs.columnGap) || 0);
     const want = Math.min((availH - exH) * 224 / 126 + exW, contentW - 260);
     if (want > f.offsetWidth) f.style.width = Math.floor(want) + 'px';
+    // 넓은 화면(PC 등): 무대 아래 빈 칸에 대화 버튼 6개가 3×2로 들어가면 그리로 옮기고, 오른쪽 칸은 비비 대사만
+    const oc = getComputedStyle(op), rowH = parseFloat(oc.gridAutoRows) || 36, gap = parseFloat(oc.rowGap) || 6, needH = rowH * 2 + gap + 10;
+    if (availH - f.offsetHeight >= needH) { P.classList.add('fr-under'); P.insertBefore(op, w); }
   }
   addEventListener('resize', () => requestAnimationFrame(fitFriendStage));
   function openFriend(tutorialPages) {

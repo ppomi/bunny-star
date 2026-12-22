@@ -541,9 +541,9 @@ function drawRoomScene(g, W, H, F, month = 3, deco = {}) {
     box(g, 83, 69, 8, 8, '#6f6390'); for (let i = 0; i < 3; i++) R(g, '#9a8fbd', 85 + i * 2, 71, 1, 4); R(g, '#ffd166', 83, 75, 8, 2); R(g, '#ffffff', 84, 70, 2, 1);
   }
   if (on.spotlight) { // 무대 조명 스탠드
-    R(g, OL, 150, 70, 2, 34); R(g, OL, 145, 102, 12, 2);
-    box(g, 144, 62, 12, 9, '#5e4f98'); R(g, '#fff2a8', 144, 64, 2, 5);
-    g.fillStyle = 'rgba(255,242,168,0.16)'; g.beginPath(); g.moveTo(144, 64); g.lineTo(144, 69); g.lineTo(104, 100); g.lineTo(96, 80); g.fill();
+    R(g, OL, 153, 78, 2, 26); R(g, OL, 148, 102, 12, 2); // 코르크판·트로피 선반과 안 겹치게 아래로
+    box(g, 148, 70, 12, 9, '#5e4f98'); R(g, '#fff2a8', 148, 72, 2, 5);
+    g.fillStyle = 'rgba(255,242,168,0.16)'; g.beginPath(); g.moveTo(148, 72); g.lineTo(148, 77); g.lineTo(108, 102); g.lineTo(100, 84); g.fill();
   }
   if (on.cushion) { // 거대 당근 쿠션
     box(g, 150, 92, 17, 12, '#ff9a3c', '#ffb86b'); R(g, '#e87a1e', 154, 96, 8, 1); R(g, '#e87a1e', 156, 99, 6, 1);
@@ -582,17 +582,23 @@ function drawRoomScene(g, W, H, F, month = 3, deco = {}) {
     MP(['oo..oo', 'owoowo', 'owwwwo', 'oowwoo'], 82, 56, { o: OL, w: '#ffffff' }); // 토끼 피규어
     MP(['ppp', 'pPp', 'ppp', '.g.'], 91, 57, { p: '#ff9ec4', P: '#ffd166', g: '#4caf50' }); // 미니 꽃
   }
-  if (on.clock) { // 토끼 벽시계 (작품 액자 오른쪽)
-    R(g, OL, 199, 46, 2, 4); R(g, OL, 205, 46, 2, 4); R(g, '#ffc6da', 200, 47, 1, 2); R(g, '#ffc6da', 206, 47, 1, 2);
-    box(g, 196, 50, 14, 12, '#ffffff', '#fff0f6'); R(g, OL, 203, 53, 1, 4); R(g, OL, 203, 56, 3, 1); R(g, '#ff9ec4', 198, 58, 2, 1); R(g, '#ff9ec4', 206, 58, 2, 1);
+  if (on.clock) { // 토끼 벽시계 (작품 액자 오른쪽, 트로피 선반이 있으면 그 위로)
+    const cy = deco.awards ? -8 : 0;
+    R(g, OL, 199, 46 + cy, 2, 4); R(g, OL, 205, 46 + cy, 2, 4); R(g, '#ffc6da', 200, 47 + cy, 1, 2); R(g, '#ffc6da', 206, 47 + cy, 1, 2);
+    box(g, 196, 50 + cy, 14, 12, '#ffffff', '#fff0f6'); R(g, OL, 203, 53 + cy, 1, 4); R(g, OL, 203, 56 + cy, 3, 1); R(g, '#ff9ec4', 198, 58 + cy, 2, 1); R(g, '#ff9ec4', 206, 58 + cy, 2, 1);
   }
-  if (on.neon) { // 침대 바로 위 하트 네온사인 (빛 번짐)
+  if (on.neon) { // 침대 바로 위 하트 네온사인 (빛 번짐). 트로피 선반이 생기면 당근 액자 오른쪽 위 벽으로
+    const nx = deco.awards ? 16 : 0, ny = deco.awards ? -30 : 0;
+    g.save(); g.translate(nx, ny);
     R(g, 'rgba(255,111,159,.22)', 181, 54, 15, 11);
     MP(['.ppp...ppp.', 'pwwwp.pwwwp', 'pw..ppp..wp', 'pw.......wp', '.pw.....wp.', '..pw...wp..', '...pw.wp...', '....pwp....', '.....p.....'], 183, 55, { p: '#ff6f9f', w: '#ffd0e0' }); // 침대 한가운데 위
+    g.restore();
   }
   if (on.balloons) { // 침대 발치에 묶은 풍선 다발
-    for (const [x, y, c] of [[156, 62, '#ff8fab'], [163, 58, '#ffd166'], [168, 65, '#c9a3ff']]) { R(g, OL, x - 3, y - 4, 7, 8); R(g, c, x - 2, y - 3, 5, 6); R(g, '#ffffff', x - 1, y - 2, 1, 2); R(g, OL, x, y + 4, 1, 1); }
-    for (let i = 0; i < 18; i++) { R(g, '#8a7a96', 156 + Math.round(i * 0.55), 67 + i, 1, 1); R(g, '#8a7a96', 163 + Math.round(i * 0.2), 63 + i, 1, 1); }
+    const BL = deco.awards ? [[165, 76, '#ff8fab'], [172, 72, '#ffd166'], [178, 77, '#c9a3ff']] : [[156, 62, '#ff8fab'], [163, 58, '#ffd166'], [168, 65, '#c9a3ff']]; // 트로피 선반이 있으면 선반 아래로
+    for (const [x, y, c] of BL) { R(g, OL, x - 3, y - 4, 7, 8); R(g, c, x - 2, y - 3, 5, 6); R(g, '#ffffff', x - 1, y - 2, 1, 2); R(g, OL, x, y + 4, 1, 1); }
+    if (deco.awards) for (const [x, y] of BL) for (let yy = y + 5; yy < 86; yy++) R(g, '#8a7a96', x + Math.round((yy - y - 5) * (169 - x) / Math.max(1, 86 - y - 5)), yy, 1, 1); // 침대 발치에 묶은 줄
+    else for (let i = 0; i < 18; i++) { R(g, '#8a7a96', 156 + Math.round(i * 0.55), 67 + i, 1, 1); R(g, '#8a7a96', 163 + Math.round(i * 0.2), 63 + i, 1, 1); }
   }
   if (on.teatable) { // 동그란 티 테이블 + 찻잔
     box(g, 98, F - 13, 24, 3, '#fffaf4'); R(g, '#ffc6da', 99, F - 12, 22, 1); R(g, '#e0b48a', 109, F - 10, 2, 10); R(g, '#e0b48a', 104, F - 1, 12, 1);
@@ -612,8 +618,8 @@ function drawRoomScene(g, W, H, F, month = 3, deco = {}) {
     for (const [nx, ny, c] of [[x - 6, F - 19, '#e9679b'], [x - 3, F - 17, '#7a5fc8'], [x + 3, F - 18, '#e9679b'], [x + 6, F - 15, '#7a5fc8']]) { R(g, c, nx, ny, 2, 2); R(g, c, nx + 1, ny - 3, 1, 3); }
   }
   if (on.plush) { // 대형 토끼 인형 (침대 위)
-    const px = 184, py = bed.y - 22;
-    R(g, OL, px + 3, py, 3, 9); R(g, OL, px + 10, py, 3, 9); R(g, '#ffffff', px + 4, py + 1, 1, 7); R(g, '#ffffff', px + 11, py + 1, 1, 7);
+    const px = 184, py = bed.y - 22, ek = deco.awards ? 4 : 0; // 트로피 선반이 있으면 귀를 살짝 접어 선반 아래에
+    R(g, OL, px + 3, py + ek, 3, 9 - ek); R(g, OL, px + 10, py + ek, 3, 9 - ek); R(g, '#ffffff', px + 4, py + 1 + ek, 1, 7 - ek); R(g, '#ffffff', px + 11, py + 1 + ek, 1, 7 - ek);
     box(g, px, py + 8, 16, 13, '#ffffff'); R(g, OL, px + 4, py + 13, 2, 2); R(g, OL, px + 10, py + 13, 2, 2); R(g, '#ff9ec4', px + 7, py + 16, 2, 1);
     R(g, '#ffc6da', px + 2, py + 15, 2, 1); R(g, '#ffc6da', px + 12, py + 15, 2, 1); R(g, '#e8435a', px + 6, py + 19, 4, 2);
   }

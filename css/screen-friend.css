@@ -47,3 +47,6 @@ body.in-game .fr-talk { margin-top: 18px; }
 #mdl-friend .fr-opts:empty { display: none; }
 #mdl-friend .fr-talk:has(+ .fr-opts:empty) { border-bottom: 0; }
 #mdl-friend .wcol { margin-top: 13px; } /* 이름표 상단 = 무대 상단 */
+/* 넓은 화면: 대화 버튼을 무대 그림 아래 3×2로 */
+body.in-game #mdl-friend > .panel.fr-under > #fr-opts { grid-column: 1 !important; grid-row: 2 !important; align-self: end; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; margin: 0; }
+body.in-game #mdl-friend > .panel.fr-under .fr-talk { border-bottom: 0; padding-bottom: 2px; }
