@@ -7,3 +7,4 @@
 .code-msg { min-height: 1.3em; margin: 6px 0 0; font-size: calc(14px * var(--fs)); color: #3f9a6a; }
 .code-msg.err { color: #c93d5e; }
 #mdl-code .row { justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.code-ver { margin: 2px 0 0; font-size: calc(12px * var(--fs)); color: #9a7c92; text-align: right; }

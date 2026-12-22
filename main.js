@@ -722,6 +722,7 @@
     const t = String(code).normalize('NFKC').replace(/[^A-Za-z0-9+/=:]/g, '');
     const m = /BUNNYSTAR([12]):/i.exec(t); if (!m) throw new Error('head'); // 앞에 다른 글자가 붙어 와도 찾아서 읽기
     const v2 = m[1] === '2', body = t.slice(m.index + m[0].length).replace(/[^A-Za-z0-9+/=]/g, '');
+    if (body.length > 200 && !/[A-Z]/.test(body)) throw new Error('lower'); // 코드 전체가 소문자로 바뀌어 들어옴 (복구 불가)
     let bytes;
     try { const bin = atob(body); bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0)); } catch (e) { throw new Error('cut'); }
     if (v2) { if (!canZip) throw new Error('old'); try { bytes = await pipeBytes(bytes, new DecompressionStream('deflate-raw')); } catch (e) { throw new Error('cut'); } }
@@ -738,12 +739,13 @@
       $('#code-title').textContent = '저장 코드 만들기';
       $('#code-help').textContent = '이 코드를 복사해 두었다가, 타이틀 화면의 "저장 코드로 불러오기"에 붙여 넣으면 이어 할 수 있어요.';
       ta.value = '코드를 만드는 중…'; ta.readOnly = true; $('#code-go').textContent = '복사하기';
-      $('#code-share').hidden = !navigator.share;
+      $('#code-share').hidden = !navigator.share; $('#code-share').textContent = '공유하기';
       encodeSave(state).then((c) => { ta.value = c; $('#code-msg').textContent = `코드 길이 ${c.length.toLocaleString()}자 · 카카오톡에서는 메시지를 눌러 '전체보기'를 연 뒤 복사해야 전부 옮겨져요.`; ta.focus(); ta.select(); });
     } else {
       $('#code-title').textContent = '저장 코드로 불러오기';
       $('#code-help').textContent = '복사해 둔 코드를 아래에 붙여 넣어 주세요. (BUNNYSTAR 로 시작해요)';
-      ta.value = ''; ta.readOnly = false; $('#code-go').textContent = '불러오기'; $('#code-share').hidden = true;
+      ta.value = ''; ta.readOnly = false; $('#code-go').textContent = '불러오기';
+      $('#code-share').hidden = !(navigator.clipboard && navigator.clipboard.readText); $('#code-share').textContent = '복사한 코드 붙여넣기';
     }
     openModal('#mdl-code');
   }
@@ -751,7 +753,13 @@
   $('#menu-export').addEventListener('click', () => { closeModal('#mdl-menu'); openCode('export'); });
   $('#btn-import').addEventListener('click', () => openCode('import'));
   $('#code-close').addEventListener('click', () => closeModal('#mdl-code'));
-  $('#code-share').addEventListener('click', async () => { // 폰: 공유 시트로 카카오톡 등에 코드 전체를 바로 보내기
+  $('#code-share').addEventListener('click', async () => {
+    if (codeMode !== 'export') { // 불러오기: 키보드·입력칸을 거치지 않고 복사해 둔 글을 그대로 읽어서 바로 불러오기
+      try { $('#code-text').value = await navigator.clipboard.readText(); $('#code-go').click(); }
+      catch (e) { $('#code-msg').classList.add('err'); $('#code-msg').textContent = '복사한 글을 읽지 못했어요. 아래 칸에 길게 눌러 붙여 넣어 주세요.'; }
+      return;
+    }
+    // 만들기(폰): 공유 시트로 카카오톡 등에 코드 전체를 바로 보내기
     const c = $('#code-text').value; if (!c.startsWith('BUNNYSTAR')) return;
     try { await navigator.share({ text: c }); } catch (e) { /* 취소 */ }
   });
@@ -768,6 +776,7 @@
       msg.classList.add('err');
       msg.textContent = e.message === 'head' ? '저장 코드를 찾지 못했어요. BUNNYSTAR 로 시작하는 코드를 통째로 붙여 넣어 주세요.'
         : e.message === 'cut' ? `코드가 중간에 잘린 것 같아요 (지금 ${ta.value.replace(/\s+/g, '').length.toLocaleString()}자). 카카오톡이라면 메시지를 눌러 '전체보기'를 연 뒤 전체를 복사해 주세요.`
+        : e.message === 'lower' ? "코드의 영어 대문자가 모두 소문자로 바뀌어 들어왔어요. 코드를 다시 복사한 뒤 '복사한 코드 붙여넣기' 버튼을 눌러 주세요."
         : e.message === 'old' ? '이 브라우저는 새 저장 코드를 읽지 못해요. 브라우저를 최신 버전으로 업데이트해 주세요.'
         : '저장 코드가 올바르지 않아요. 처음부터 끝까지 빠짐없이 붙여 넣었는지 확인해 주세요.';
       return; }

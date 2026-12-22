@@ -51,6 +51,8 @@ html = html.replace(/<script src="([\w.-]+\.js)"><\/script>/g, (m, f) => {
 });
 // 4) HTML 들여쓰기 제거
 html = html.split(/(<script>[\s\S]*?<\/script>)/).map((part, i) => i % 2 ? part : part.split('\n').map((l) => l.trim()).filter(Boolean).join('\n')).join('');
+// 5) 빌드 시각 (한국 시간) = 화면에 보이는 버전 표시
+{ const k = new Date(Date.now() + 9 * 3600e3).toISOString(); html = html.split('__BUILD__').join(`${k.slice(2, 4)}.${k.slice(5, 7)}.${k.slice(8, 10)} ${k.slice(11, 16)}`); }
 fs.mkdirSync(OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 // 호스팅용 (dist/web): 홈 화면에 설치 + 오프라인 (PWA). 아티팩트용 dist/index.html 에는 넣지 않는다
