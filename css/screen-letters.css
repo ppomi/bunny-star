@@ -15,3 +15,6 @@
 .fan-letter .lw { display: block; font-size: calc(13px * var(--fs)); color: #b0708f; line-height: 1.4; }
 #mdl-letters .row { justify-content: flex-end; margin-top: 10px; }
 .fan-letter { border-width: var(--bw) !important; border-radius: var(--r-m) !important; }
+/* 팬레터 글씨 크기 통일: 편지함·활동 결과 어디서나 같은 중간 크기 (줄 노트 간격도 글씨에 맞춤) */
+.fan-letter, :is(.run-pop, .flt, .rt-pane) .fan-letter { --lh: calc(22px * var(--fs)); font-size: calc(14.5px * var(--fs)) !important; line-height: var(--lh) !important; background-image: repeating-linear-gradient(transparent 0 calc(var(--lh) - 1px), #f3dfe8 calc(var(--lh) - 1px) var(--lh)); }
+.fan-letter i, :is(.run-pop, .flt, .rt-pane) .fan-letter i { font-size: .9em; }

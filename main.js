@@ -2742,8 +2742,8 @@
       tipEl.style.left = r.left + r.width / 2 + 'px'; tipEl.style.top = r.top - 6 + 'px';
       clearTimeout(tmo); tmo = setTimeout(() => { tipEl.hidden = true; }, 1400);
     }, true); }
+  $('#mdl-friend').addEventListener('click', (e) => { if (e.target.closest('.wb-x')) closeFriend(); }); // 제목줄 × (아래쪽 '집에 가기' 버튼은 없앴음)
   $('#fr-opts').addEventListener('click', (e) => {
-    if (e.target.closest('#fr-close')) { closeFriend(); return; }
     const b = e.target.closest('[data-topic]'); if (!b || b.disabled) return;
     const t = Friend.TOPICS.find((x) => x.id === b.dataset.topic);
     friendScene.ctrl.jumpEdge = true;
