@@ -58,7 +58,17 @@ fs.writeFileSync(path.join(OUT, 'index.html'), html);
   const WEB = path.join(OUT, 'web'), PWA = path.join(__dirname, 'pwa'), ver = Date.now().toString(36);
   fs.mkdirSync(WEB, { recursive: true });
   const head = '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#ffb3cf">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="뮤지컬스타">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" type="image/png" href="icon-192.png">';
-  const reg = '<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", function () { var had = !!navigator.serviceWorker.controller; navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") r.update().catch(function () {}); }); }).catch(function () {}); navigator.serviceWorker.addEventListener("controllerchange", function () { if (had && !(window.__game && window.__game.state) && !sessionStorage.getItem("bs-sw-rl")) { sessionStorage.setItem("bs-sw-rl", "1"); location.reload(); } }); });</script>';
+  // 새 버전 반영: 앱을 열거나 다시 볼 때마다 확인 → 새 버전이 들어오면 게임 밖(타이틀)에선 바로 새로고침,
+  // 게임 중이면 화면 위에 '새 버전 적용' 알림을 띄워서 원할 때 누르게 (아이폰 홈 화면 앱은 거의 다시 시작되지 않아서)
+  const reg = '<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", function () {'
+    + ' var had = !!navigator.serviceWorker.controller, pend = false, R = function () { if (sessionStorage.getItem("bs-sw-rl") === String(Date.now() / 60000 | 0)) return; sessionStorage.setItem("bs-sw-rl", String(Date.now() / 60000 | 0)); location.reload(); };'
+    + ' var playing = function () { return !!(window.__game && window.__game.state); };'
+    + ' var note = function () { if (document.getElementById("sw-new")) return; var d = document.createElement("button"); d.id = "sw-new"; d.type = "button"; d.textContent = "✨ 새 버전이 나왔어요 · 눌러서 적용 (마지막 저장부터 이어져요)";'
+    + ' d.style.cssText = "position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:99999;padding:8px 16px;border:3px solid #4a3047;border-radius:999px;background:#fff0f6;color:#4a3047;font:inherit;font-size:14px;box-shadow:0 3px 0 #4a3047;cursor:pointer;max-width:92vw";'
+    + ' d.onclick = R; document.body.appendChild(d); };'
+    + ' var got = function () { if (!had) return; pend = true; if (playing()) note(); else R(); };'
+    + ' navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(function (r) { var chk = function () { r.update().catch(function () {}); }; document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { chk(); if (pend && !playing()) R(); } }); setInterval(chk, 30 * 60000); }).catch(function () {});'
+    + ' navigator.serviceWorker.addEventListener("controllerchange", got); });</script>';
   const web = html.replace('<title>', head + '\n<title>').replace('</body>', reg + '\n</body>');
   fs.writeFileSync(path.join(WEB, 'index.html'), web);
   for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', '.htaccess']) fs.copyFileSync(path.join(PWA, f), path.join(WEB, f));
