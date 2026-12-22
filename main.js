@@ -718,9 +718,10 @@
     return CODE_HEAD + b64(bytes);
   }
   async function decodeSave(code) {
-    const t = String(code).replace(/\s+/g, '');
-    const i = t.search(/BUNNYSTAR[12]:/); if (i < 0) throw new Error('head'); // 앞에 다른 글자가 붙어 와도 찾아서 읽기
-    const v2 = t.startsWith(CODE_HEAD2, i), body = t.slice(i + CODE_HEAD.length).replace(/[^A-Za-z0-9+/=]/g, '');
+    // 메신저·키보드가 끼워 넣는 보이지 않는 글자, 전각 문자(：Ａ), 줄바꿈 등은 모두 걸러 내고 읽는다
+    const t = String(code).normalize('NFKC').replace(/[^A-Za-z0-9+/=:]/g, '');
+    const m = /BUNNYSTAR([12]):/i.exec(t); if (!m) throw new Error('head'); // 앞에 다른 글자가 붙어 와도 찾아서 읽기
+    const v2 = m[1] === '2', body = t.slice(m.index + m[0].length).replace(/[^A-Za-z0-9+/=]/g, '');
     let bytes;
     try { const bin = atob(body); bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0)); } catch (e) { throw new Error('cut'); }
     if (v2) { if (!canZip) throw new Error('old'); try { bytes = await pipeBytes(bytes, new DecompressionStream('deflate-raw')); } catch (e) { throw new Error('cut'); } }
