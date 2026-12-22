@@ -708,17 +708,23 @@
   $('#slot-cancel').addEventListener('click', () => closeModal('#mdl-slot'));
 
   // ---------- 저장 코드: 다른 기기·브라우저로 옮기기 ----------
-  const CODE_HEAD = 'BUNNYSTAR1:';
-  function encodeSave(st) {
+  const CODE_HEAD = 'BUNNYSTAR1:', CODE_HEAD2 = 'BUNNYSTAR2:'; // 2 = 압축한 코드 (훨씬 짧아서 메신저로 보내도 안 잘림)
+  const b64 = (bytes) => { let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+  const canZip = typeof CompressionStream !== 'undefined' && typeof DecompressionStream !== 'undefined';
+  const pipeBytes = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+  async function encodeSave(st) {
     const bytes = new TextEncoder().encode(JSON.stringify(Object.assign({}, st, { album: undefined }))); // 예전 사진 앨범 자료는 코드에 넣지 않는다
-    let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-    return CODE_HEAD + btoa(bin);
+    if (canZip) { try { return CODE_HEAD2 + b64(await pipeBytes(bytes, new CompressionStream('deflate-raw'))); } catch (e) { /* 아래 옛 방식 */ } }
+    return CODE_HEAD + b64(bytes);
   }
-  function decodeSave(code) {
+  async function decodeSave(code) {
     const t = String(code).replace(/\s+/g, '');
-    if (!t.startsWith(CODE_HEAD)) throw new Error('head');
-    const bin = atob(t.slice(CODE_HEAD.length)), bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
-    const st = JSON.parse(new TextDecoder().decode(bytes));
+    const i = t.search(/BUNNYSTAR[12]:/); if (i < 0) throw new Error('head'); // 앞에 다른 글자가 붙어 와도 찾아서 읽기
+    const v2 = t.startsWith(CODE_HEAD2, i), body = t.slice(i + CODE_HEAD.length).replace(/[^A-Za-z0-9+/=]/g, '');
+    let bytes;
+    try { const bin = atob(body); bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0)); } catch (e) { throw new Error('cut'); }
+    if (v2) { if (!canZip) throw new Error('old'); try { bytes = await pipeBytes(bytes, new DecompressionStream('deflate-raw')); } catch (e) { throw new Error('cut'); } }
+    let st; try { st = JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { throw new Error('cut'); }
     if (!st || st.v !== 4 || !st.stats || typeof st.idx !== 'number') throw new Error('shape');
     return st;
   }
@@ -730,19 +736,24 @@
       save();
       $('#code-title').textContent = '저장 코드 만들기';
       $('#code-help').textContent = '이 코드를 복사해 두었다가, 타이틀 화면의 "저장 코드로 불러오기"에 붙여 넣으면 이어 할 수 있어요.';
-      ta.value = encodeSave(state); ta.readOnly = true; $('#code-go').textContent = '복사하기';
+      ta.value = '코드를 만드는 중…'; ta.readOnly = true; $('#code-go').textContent = '복사하기';
+      $('#code-share').hidden = !navigator.share;
+      encodeSave(state).then((c) => { ta.value = c; $('#code-msg').textContent = `코드 길이 ${c.length.toLocaleString()}자 · 카카오톡에서는 메시지를 눌러 '전체보기'를 연 뒤 복사해야 전부 옮겨져요.`; ta.focus(); ta.select(); });
     } else {
       $('#code-title').textContent = '저장 코드로 불러오기';
-      $('#code-help').textContent = '복사해 둔 코드를 아래에 붙여 넣어 주세요. (BUNNYSTAR1: 로 시작해요)';
-      ta.value = ''; ta.readOnly = false; $('#code-go').textContent = '불러오기';
+      $('#code-help').textContent = '복사해 둔 코드를 아래에 붙여 넣어 주세요. (BUNNYSTAR 로 시작해요)';
+      ta.value = ''; ta.readOnly = false; $('#code-go').textContent = '불러오기'; $('#code-share').hidden = true;
     }
     openModal('#mdl-code');
-    if (mode === 'export') { ta.focus(); ta.select(); }
   }
   $('#code-text').addEventListener('keydown', (e) => e.stopPropagation());
   $('#menu-export').addEventListener('click', () => { closeModal('#mdl-menu'); openCode('export'); });
   $('#btn-import').addEventListener('click', () => openCode('import'));
   $('#code-close').addEventListener('click', () => closeModal('#mdl-code'));
+  $('#code-share').addEventListener('click', async () => { // 폰: 공유 시트로 카카오톡 등에 코드 전체를 바로 보내기
+    const c = $('#code-text').value; if (!c.startsWith('BUNNYSTAR')) return;
+    try { await navigator.share({ text: c }); } catch (e) { /* 취소 */ }
+  });
   $('#code-go').addEventListener('click', async () => {
     const msg = $('#code-msg'), ta = $('#code-text');
     if (codeMode === 'export') {
@@ -752,7 +763,13 @@
       return;
     }
     let st;
-    try { st = decodeSave(ta.value); } catch (e) { msg.classList.add('err'); msg.textContent = '저장 코드가 올바르지 않아요. 처음부터 끝까지 빠짐없이 붙여 넣었는지 확인해 주세요.'; return; }
+    try { st = await decodeSave(ta.value); } catch (e) {
+      msg.classList.add('err');
+      msg.textContent = e.message === 'head' ? '저장 코드를 찾지 못했어요. BUNNYSTAR 로 시작하는 코드를 통째로 붙여 넣어 주세요.'
+        : e.message === 'cut' ? `코드가 중간에 잘린 것 같아요 (지금 ${ta.value.replace(/\s+/g, '').length.toLocaleString()}자). 카카오톡이라면 메시지를 눌러 '전체보기'를 연 뒤 전체를 복사해 주세요.`
+        : e.message === 'old' ? '이 브라우저는 새 저장 코드를 읽지 못해요. 브라우저를 최신 버전으로 업데이트해 주세요.'
+        : '저장 코드가 올바르지 않아요. 처음부터 끝까지 빠짐없이 붙여 넣었는지 확인해 주세요.';
+      return; }
     closeModal('#mdl-code');
     openSlots('new', () => { state = st; save(); startHome(false); toast(`${st.name}의 기록을 불러왔어요!`); });
   });
