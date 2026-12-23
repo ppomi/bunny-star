@@ -769,6 +769,25 @@
     const c = $('#code-text').value; if (!c.startsWith('BUNNYSTAR')) return;
     try { await navigator.share({ text: c }); } catch (e) { /* 취소 */ }
   });
+  // ---------- 마스터 키: 모든 엔딩·업적 열기 (불러오기 칸에 입력). 코드에는 키의 해시만 둔다 ----------
+  const MASTER_HASH = '1n0ymqcyutn';
+  function keyHash(s) { let h1 = 0xdeadbeef, h2 = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); } h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909); h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909); return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36); }
+  function masterKey(text) {
+    const k = String(text).normalize('NFKC').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (k.length > 40 || keyHash(k) !== MASTER_HASH) return false;
+    const d = new Date(), today = `${d.getFullYear()}.${d.getMonth() + 1}.${d.getDate()}`;
+    // 엔딩: 이미 본 엔딩의 기록은 그대로 두고, 안 본 것만 채운다
+    const rec = loadEndings(); let newEnd = 0;
+    ENDINGS.forEach((e) => { if (!rec[e.id]) { rec[e.id] = { name: '토끼', big: false, date: today, count: 1, log: null, sum: null, note: '', master: true }; newEnd++; } });
+    try { localStorage.setItem(END_KEY, JSON.stringify(rec)); } catch (e) {}
+    // 업적: 마찬가지로 안 딴 것만
+    const a = Ach.load(); a.at = a.at || {}; let newAch = 0;
+    Ach.LIST.forEach((x) => { if (!a.got[x.id]) { a.got[x.id] = today; a.at[x.id] = '마스터 키로 열림'; newAch++; } });
+    try { localStorage.setItem('bunnystar-ach-v1', JSON.stringify(a)); } catch (e) {}
+    closeModal('#mdl-code');
+    toast(`마스터 키! 엔딩 ${ENDINGS.length}개와 업적 ${Ach.LIST.length}개가 모두 열렸어요. (새로 열림: 엔딩 ${newEnd} · 업적 ${newAch})`, 6000);
+    return true;
+  }
   $('#code-go').addEventListener('click', async () => {
     const msg = $('#code-msg'), ta = $('#code-text');
     if (codeMode === 'export') {
@@ -777,6 +796,7 @@
       catch (e) { msg.textContent = '자동 복사가 막혀 있어요. 위 코드를 길게 눌러(또는 Ctrl+C) 직접 복사해 주세요.'; }
       return;
     }
+    if (masterKey(ta.value)) return;
     let st;
     try { st = await decodeSave(ta.value); } catch (e) {
       msg.classList.add('err');
