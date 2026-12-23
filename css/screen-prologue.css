@@ -47,3 +47,15 @@ body:is(.in-game, .in-prologue) #mdl-debut > .panel { display: flex !important; 
 @media (max-height: 540px) { #ovl-pro #pro-frame { grid-column: 1; grid-row: 2 / span 3; align-self: start; width: min(calc((100vh - 110px) * 16 / 9), 58vw); } }
 @media (max-height: 540px) { #ovl-pro #pro-line { margin: 8px 0; align-self: start; } }
 @media (max-height: 540px) { #ovl-pro .row { flex-wrap: wrap; } }
+/* 콘텐츠 시작·끝 맞춤: 배지 윗선 = 그림 윗선, 건너뛰기 버튼 아랫선 = 그림 아랫선
+   (그림과 오른쪽 묶음을 한 줄에 두고, 오른쪽 묶음 높이를 그림 높이에 맞춤) */
+.pro-side { display: flex; flex-direction: column; min-width: 0; }
+.pro-side > .row { margin-top: auto; }
+@media (orientation: landscape), (pointer: fine) { #ovl-pro > .panel { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 20px; align-content: stretch; } }
+@media (orientation: landscape), (pointer: fine) { #ovl-pro > .panel > #pro-frame { grid-column: 1; grid-row: 2 !important; align-self: start; margin: 0; } }
+@media (orientation: landscape), (pointer: fine) { #ovl-pro > .panel > .pro-side { grid-column: 2; grid-row: 2; align-self: stretch; } }
+@media (orientation: landscape), (pointer: fine) { #ovl-pro .pro-side > .run-head { margin-top: 0; } }
+@media (orientation: landscape), (pointer: fine) { #ovl-pro .pro-side > .row { position: static; margin-bottom: 0; padding: 0; } }
+@media (max-height: 540px) { #ovl-pro > .panel { column-gap: 16px; } }
+@media (orientation: landscape), (pointer: fine) { #ovl-pro .pro-side > #pro-line { min-height: 0; } }
+@media (max-height: 400px) and (orientation: landscape) { #ovl-pro .pro-side > .run-head { margin-bottom: 6px; } #ovl-pro .pro-side > #pro-line { margin: 6px 0 4px; } }
