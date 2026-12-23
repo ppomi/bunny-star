@@ -568,9 +568,10 @@ function drawCostumeBody(ctx, name, poseName, ox, oy, layer) {
       break;
     }
     case 'sequin': { // 반짝이 스팽글 재킷 (반짝임이 자리를 바꿈)
-      MAP(['oyyyyo', 'oyyyyo', 'oyyyyo', 'oyyyyo', 'oyyyyo', 'oyyyyo', 'oooooo'], 7, 17, { o: O, y: '#f5c242' });
-      const ph = Math.floor(Date.now() / 220) % 3;
-      [[[8, 18], [10, 20], [9, 22]], [[9, 18], [8, 21], [10, 22]], [[10, 19], [9, 20], [8, 22]]][ph].forEach(([x, y]) => R('#fff6c8', x, y, 1, 1));
+      // 금색 재킷 + 가운데가 트인 흰 셔츠 + 빨간 나비넥타이, 진한 금색 점이 스팽글 무늬
+      MAP(['oyRRyo', 'oywwyo', 'oYyyyo', 'oYyyyo', 'oYyyyo', 'oYyyyo', 'oooooo'], 7, 17, { o: O, y: '#f5c242', Y: '#d4932a', R: '#e8435a', w: '#fffaf4' });
+      const ph = Math.floor(Date.now() / 260) % 4; // 반짝임 1~2개가 자리를 바꿔 가며 깜빡
+      [[[10, 19]], [[9, 21], [11, 22]], [[11, 20]], [[9, 19], [10, 22]]][ph].forEach(([x, y]) => R('#fffbe0', x, y, 1, 1));
       break;
     }
     case 'boa': // 깃털 보아 목도리
