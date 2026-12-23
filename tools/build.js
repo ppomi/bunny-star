@@ -59,7 +59,11 @@ fs.writeFileSync(path.join(OUT, 'index.html'), html);
 {
   const WEB = path.join(OUT, 'web'), PWA = path.join(__dirname, 'pwa'), ver = Date.now().toString(36);
   fs.mkdirSync(WEB, { recursive: true });
-  const head = '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#ffb3cf">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="뮤지컬스타">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" type="image/png" href="icon-192.png">';
+  // 카카오톡·메신저 링크 미리보기 (그림은 절대 주소여야 함)
+  const SITE = 'https://ppomi.github.io/bunny-star/', DESC = '데뷔 1년차 토끼의 20년 무대 인생! 연습하고 오디션 보고 무대에 서면서 작은 토끼를 뮤지컬 스타로 키워 보세요.';
+  const og = [['og:type', 'website'], ['og:site_name', '토끼는 뮤지컬스타'], ['og:title', '토끼는 뮤지컬스타'], ['og:description', DESC], ['og:url', SITE], ['og:image', SITE + 'og.png'], ['og:image:width', '1200'], ['og:image:height', '630'], ['og:locale', 'ko_KR']]
+    .map(([k, v]) => `<meta property="${k}" content="${v}">`).join('\n') + `\n<meta name="description" content="${DESC}">\n<meta name="twitter:card" content="summary_large_image">\n`;
+  const head = og + '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#ffb3cf">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="뮤지컬스타">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" type="image/png" href="icon-192.png">';
   // 새 버전 반영: 앱을 열거나 다시 볼 때마다 확인 → 새 버전이 들어오면 게임 밖(타이틀)에선 바로 새로고침,
   // 게임 중이면 화면 위에 '새 버전 적용' 알림을 띄워서 원할 때 누르게 (아이폰 홈 화면 앱은 거의 다시 시작되지 않아서)
   const reg = '<script>if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", function () {'
@@ -73,7 +77,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), html);
     + ' navigator.serviceWorker.addEventListener("controllerchange", got); });</script>';
   const web = html.replace('<title>', head + '\n<title>').replace('</body>', reg + '\n</body>');
   fs.writeFileSync(path.join(WEB, 'index.html'), web);
-  for (const f of ['manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-180.png', '.htaccess']) fs.copyFileSync(path.join(PWA, f), path.join(WEB, f));
+  for (const f of ['manifest.webmanifest', 'og.png', 'icon-192.png', 'icon-512.png', 'icon-180.png', '.htaccess']) fs.copyFileSync(path.join(PWA, f), path.join(WEB, f));
   fs.writeFileSync(path.join(WEB, 'sw.js'), fs.readFileSync(path.join(PWA, 'sw.js'), 'utf8').replace('__VER__', ver));
   console.log('dist/web (PWA)', fs.readdirSync(WEB).join(', '));
 }
