@@ -2711,6 +2711,7 @@
     ['#dk-letters', '팬레터', '팬들이 보낸 편지를 다시 읽어요.'],
     ['.stage169 .hud', '위쪽 바', '번개 = 체력, 달 = 스트레스, 하트 = 팬, 가면 = 지금 하는 공연, 당근 = 돈.'],
     ['#btn-menu', '설정', '진행 속도·소리·저장 코드. 이 안내도 여기서 다시 볼 수 있어요.'],
+    ['#btn-talk', '잘 모르겠다면?', '언제든 비비를 찾아가 보세요! 지금 뭘 하면 좋을지, 다음 승급까지 뭐가 모자란지 알려 줘요.'],
   ];
   function runCoach(tries = 0) {
     if (!$('#scr-home').classList.contains('on') || document.querySelector('.coach')) return;
