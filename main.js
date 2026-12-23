@@ -784,8 +784,17 @@
     const a = Ach.load(); a.at = a.at || {}; let newAch = 0;
     Ach.LIST.forEach((x) => { if (!a.got[x.id]) { a.got[x.id] = today; a.at[x.id] = '마스터 키로 열림'; newAch++; } });
     try { localStorage.setItem('bunnystar-ach-v1', JSON.stringify(a)); } catch (e) {}
+    // 출연작 도감: 안 나온 작품만, 그 작품에서 맡을 수 있는 가장 높은 배역으로 1번 출연
+    const dex = ShowDex.load(); let newDex = 0;
+    SHOWS.forEach((x) => { if (!dex[x.id]) { dex[x.id] = { n: 1, role: x.fixedRole !== undefined ? x.fixedRole : ROLES.length - 1, year: 20 }; newDex++; } });
+    try { localStorage.setItem('bunnystar-shows-v1', JSON.stringify(dex)); } catch (e) {}
+    // 세트 도감
+    const sets = loadSets(); let newSet = 0;
+    ROOM_SETS.forEach((z) => { if (!sets[z.id]) { sets[z.id] = 1; newSet++; } });
+    try { localStorage.setItem(SETS_KEY, JSON.stringify(sets)); } catch (e) {}
     closeModal('#mdl-code');
-    toast(`마스터 키! 엔딩 ${ENDINGS.length}개와 업적 ${Ach.LIST.length}개가 모두 열렸어요. (새로 열림: 엔딩 ${newEnd} · 업적 ${newAch})`, 6000);
+    toast(`마스터 키! 엔딩 ${ENDINGS.length}개 · 업적 ${Ach.LIST.length}개 · 출연작 ${SHOWS.length}편 · 세트 ${ROOM_SETS.length}개가 모두 열렸어요.`, 6000);
+    void newEnd; void newAch; void newDex; void newSet;
     return true;
   }
   $('#code-go').addEventListener('click', async () => {
