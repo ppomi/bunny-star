@@ -2742,29 +2742,41 @@
     ['#btn-menu', '설정', '진행 속도·소리·저장 코드. 이 안내도 여기서 다시 볼 수 있어요.'],
     ['#btn-talk', '잘 모르겠다면?', '언제든 비비를 찾아가 보세요! 지금 뭘 하면 좋을지, 다음 승급까지 뭐가 모자란지 알려 줘요.'],
   ];
-  function runCoach(tries = 0) {
-    if (!$('#scr-home').classList.contains('on') || document.querySelector('.coach')) return;
-    if ([...document.querySelectorAll('.modal')].some((m) => !m.hidden)) { if (tries < 30) setTimeout(() => runCoach(tries + 1), 1000); return; }
+  // 화면 위 요소를 하나씩 짚어 주는 안내 (list = [[선택자, 제목, 설명], ...])
+  function coachTour(list, onDone) {
+    if (document.querySelector('.coach')) return;
     let i = 0;
     const ov = document.createElement('div'); ov.className = 'coach';
     ov.innerHTML = '<div class="coach-ring"></div><div class="coach-tip"><b></b><p></p><small>화면을 누르면 다음 ▶</small></div>';
     document.body.append(ov);
     const step = () => {
-      if (i >= COACH.length) { ov.remove(); try { localStorage.setItem(COACH_KEY, '1'); } catch (e) {} return; }
-      const [sel, name, text] = COACH[i], el = $(sel), r = localRect(el), pad = 6;
+      while (i < list.length && !($(list[i][0]) && $(list[i][0]).getClientRects().length)) i++;
+      if (i >= list.length) { ov.remove(); if (onDone) onDone(); return; }
+      const [sel, name, text] = list[i], el = $(sel), r = localRect(el), pad = 6;
       const ring = ov.querySelector('.coach-ring'), tip = ov.querySelector('.coach-tip');
       Object.assign(ring.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
-      tip.querySelector('b').textContent = `${name}  (${i + 1}/${COACH.length})`; tip.querySelector('p').textContent = text;
-      const tw = Math.min(320, vpW() - 24); tip.style.width = tw + 'px';
-      const right = r.left + r.width / 2 > vpW() / 2;
-      let x = right ? r.left - tw - 14 : r.right + 14;
-      if (r.width > vpW() * 0.5) x = Math.max(12, Math.min(vpW() - tw - 12, r.left + 40));
-      x = Math.max(12, Math.min(vpW() - tw - 12, x));
-      let y = r.width > vpW() * 0.5 ? r.bottom + 14 : r.top + r.height / 2 - 50;
-      tip.style.left = x + 'px'; tip.style.top = Math.max(12, Math.min(vpH() - 130, y)) + 'px';
+      tip.querySelector('b').textContent = `${name}  (${i + 1}/${list.length})`; tip.querySelector('p').textContent = text;
+      const W = vpW(), H = vpH(), big = r.width > W * 0.5 && r.height > H * 0.45;
+      // 옆자리: 짚은 칸을 가리지 않도록, 넓은 쪽에 두고 자리가 좁으면 말풍선을 줄인다
+      const roomL = r.left - 26, roomR = W - r.right - 26, side = roomR >= roomL ? 'r' : 'l';
+      let tw = Math.min(320, W - 24);
+      if (!big && r.width <= W * 0.5) tw = Math.max(190, Math.min(tw, Math.max(roomL, roomR)));
+      tip.style.width = tw + 'px';
+      const th = tip.offsetHeight;
+      let x, y;
+      if (big) { x = (W - tw) / 2; y = (H - th) / 2; } // 화면 대부분을 짚을 때는 가운데
+      else if (r.width > W * 0.5) { x = r.left + 40; y = r.bottom + 14; if (y + th > H - 12) y = r.top - th - 14; }
+      else { x = side === 'r' ? r.right + 14 : r.left - tw - 14; y = r.top + r.height / 2 - th / 2; }
+      x = Math.max(12, Math.min(W - tw - 12, x)); y = Math.max(12, Math.min(H - th - 12, y));
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
       i++;
     };
     ov.addEventListener('click', step); step();
+  }
+  function runCoach(tries = 0) {
+    if (!$('#scr-home').classList.contains('on') || document.querySelector('.coach')) return;
+    if ([...document.querySelectorAll('.modal')].some((m) => !m.hidden)) { if (tries < 30) setTimeout(() => runCoach(tries + 1), 1000); return; }
+    coachTour(COACH, () => { try { localStorage.setItem(COACH_KEY, '1'); } catch (e) {} });
   }
   $('#menu-coach').addEventListener('click', () => { closeModal('#mdl-menu'); setTimeout(() => runCoach(), 200); });
 
@@ -3251,6 +3263,22 @@
       <span class="ds">${esc(x.synopsis.length > 70 ? x.synopsis.slice(0, 68) + '…' : x.synopsis)}</span>
       <span class="chips">${extra}</span></button>`;
   }
+  // 데뷔 오디션 합격선 (0.4~0.7): 지금 실력보다 요구치가 높을수록 올라감
+  function passLine(o) { const x = SHOW_BY_ID[o.id]; const gap = ROLES[o.role].need + SIZES[x.size].need - showSkill(state, x); return Math.max(0.4, Math.min(0.7, 0.4 + gap / 150)); }
+  const DEBUT_COACH_KEY = 'bunnystar-coach-debut';
+  const DEBUT_COACH1 = [
+    ['#debut-list [data-kind=large]', '대극장 작품 · 안정적인 시작', '큰 무대의 앙상블(여러 명이 함께 서는 배역)로 바로 데뷔해요. 팬은 천천히 늘지만 당근과 능력치가 꾸준히 올라요. 처음이라면 추천!'],
+    ['#debut-list [data-kind=small]', '소·중극장 작품 · 팬을 빨리', '작은 무대의 조연으로 바로 데뷔해요. 관객과 가까워서 팬이 빨리 늘지만, 공연마다 당근·능력치가 들쭉날쭉해요.'],
+    ['#debut-list [data-kind=aud-list]', '오디션 · 더 큰 배역에 도전', '작품 3개 중 하나를 골라 미니게임으로 오디션을 봐요. 합격하면 처음부터 더 큰 배역! 떨어지면 다른 작품의 앙상블로 데뷔해요.'],
+    ['#debut-list', '카드를 누르면 바로 결정!', '대극장·소극장 카드는 누르는 순간 데뷔작이 정해져요. 천천히 읽어 보고 골라 주세요. 이 안내는 오른쪽 위 ? 버튼에서도 볼 수 있어요.'],
+  ];
+  const DEBUT_COACH2 = [
+    ['#debut-list .debut-card .chips', '카드 아래를 확인하세요', '작품마다 오디션 미니게임이 달라요. 미니게임 이름, 난이도, 합격선을 보고 고르세요. 처음이라면 "해볼 만함"을 추천해요.'],
+    ['#debut-list', '누르면 바로 오디션 시작', '카드를 누르면 미니게임이 시작돼요. 시작 전에 하는 방법이 먼저 나와요. 합격선 점수를 넘으면 합격!'],
+    ['#debut-back', '마음이 바뀌었다면', '◀ 뒤로를 누르면 대극장·소극장 작품으로 돌아가요.'],
+  ];
+  const debutCoachSeen = (k) => { try { return (JSON.parse(localStorage.getItem(DEBUT_COACH_KEY)) || {})[k]; } catch (e) { return true; } };
+  const debutCoachMark = (k) => { try { const d = JSON.parse(localStorage.getItem(DEBUT_COACH_KEY)) || {}; d[k] = 1; localStorage.setItem(DEBUT_COACH_KEY, JSON.stringify(d)); } catch (e) {} };
   function chooseDebut() {
     return new Promise((resolve) => {
       const opts = debutOptions(state);
@@ -3281,6 +3309,7 @@
             <span class="dm">작품 3개 중 하나를 골라 오디션</span><span class="ds">붙으면 처음부터 더 큰 배역! 작품마다 중요한 재능과 미니게임이 달라요. 떨어지면 다른 작품 앙상블로 데뷔해요.</span>
             <span class="chips"><span class="up">더 큰 배역</span><span class="warn">미니게임으로 합격 결정</span><span>작품마다 달라요</span></span></button>`;
         row.innerHTML = '';
+        if (!debutCoachSeen('s1')) setTimeout(() => coachTour(DEBUT_COACH1, () => debutCoachMark('s1')), 450);
       };
       const step2 = () => {
         $('#debut-title').textContent = '오디션 볼 작품 고르기';
@@ -3288,10 +3317,11 @@
         list.innerHTML = opts.auds.map((o, i) => {
           const x = SHOW_BY_ID[o.id], k = topStat(x), need = ROLES[o.role].need + SIZES[x.size].need, gap = need - showSkill(state, x);
           const diff = gap > 38 ? ['어려움', 'warn'] : gap > 22 ? ['보통', ''] : ['해볼 만함', 'up'];
-          return debutCard('aud', Object.assign({ idx: i }, o), `<span>${STAT_NAME[k]} 중심</span><span>미니게임: ${MiniGames.INFO.find((m) => m.id === MINI_FOR[k]).name}</span><span class="${diff[1]}">난이도 ${diff[0]}</span>`);
+          return debutCard('aud', Object.assign({ idx: i }, o), `<span>${STAT_NAME[k]} 중심</span><span>미니게임: ${MiniGames.INFO.find((m) => m.id === MINI_FOR[k]).name}</span><span class="${diff[1]}">난이도 ${diff[0]}</span><span>합격선 ${Math.round(passLine(o) * 100)}점</span>`);
         }).join('');
         row.innerHTML = '<button class="btn" id="debut-back">◀ 뒤로</button>';
         $('#debut-back').onclick = step1;
+        if (!debutCoachSeen('s2')) setTimeout(() => coachTour(DEBUT_COACH2, () => debutCoachMark('s2')), 350);
       };
       list.onclick = async (e) => {
         const b = e.target.closest('[data-kind]'); if (!b) return;
@@ -3301,8 +3331,7 @@
         if (kind === 'small') return done(opts.small, `${SIZES[SHOW_BY_ID[opts.small.id].size].name} 〈${SHOW_BY_ID[opts.small.id].title}〉 조연으로 데뷔해요! 관객과 가까운 무대라 팬은 빨리 늘지만, 출연료와 성장은 공연마다 들쭉날쭉해요.`);
         if (kind === 'aud') {
           const o = opts.auds[+b.dataset.idx], x = SHOW_BY_ID[o.id], k = topStat(x);
-          const gap = ROLES[o.role].need + SIZES[x.size].need - showSkill(state, x);
-          const pass = Math.max(0.4, Math.min(0.7, 0.4 + gap / 150));
+          const pass = passLine(o);
           $('#mdl-debut').hidden = true;
           const r = await MiniGames.play(MINI_FOR[k], { short: true });
           $('#mdl-debut').hidden = false;
@@ -3317,6 +3346,10 @@
         }
       };
       step1();
+      // 이 창의 ? 버튼은 게임 도움말 대신 지금 화면의 카드 안내를 다시 보여 줌
+      const q = $('#mdl-debut .wb-help');
+      if (q && !q.dataset.debutCoach) { q.dataset.debutCoach = '1'; q.title = '카드 설명 다시 보기';
+        q.addEventListener('click', (e) => { e.stopImmediatePropagation(); coachTour($('#debut-back') ? DEBUT_COACH2 : DEBUT_COACH1); }, true); }
       $('#mdl-debut').hidden = false; document.body.classList.add('in-prologue');
       Bgm.play('room');
     });

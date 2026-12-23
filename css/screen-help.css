@@ -73,3 +73,4 @@
 /* 터치 조작 선택: 폰·태블릿에서만 보임 */
 #mdl-menu .set-row.touch-only { display: none; }
 @media (pointer: coarse) { #mdl-menu .set-row.touch-only { display: flex; } }
+.coach-tip b { white-space: pre-wrap !important; word-break: keep-all; }

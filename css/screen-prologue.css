@@ -59,3 +59,7 @@ body:is(.in-game, .in-prologue) #mdl-debut > .panel { display: flex !important; 
 @media (max-height: 540px) { #ovl-pro > .panel { column-gap: 16px; } }
 @media (orientation: landscape), (pointer: fine) { #ovl-pro .pro-side > #pro-line { min-height: 0; } }
 @media (max-height: 400px) and (orientation: landscape) { #ovl-pro .pro-side > .run-head { margin-bottom: 6px; } #ovl-pro .pro-side > #pro-line { margin: 6px 0 4px; } }
+/* 데뷔작 카드 3장이 스크롤 없이 한 화면에 다 보이게 */
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut .debut-card { flex: 1 1 0 !important; min-width: 0; } }
+/* 카드 폭이 좁아져 줄거리가 넘칠 때, 줄 중간에서 뚝 잘리지 않고 아래로 흐려지게 */
+@media (orientation: landscape), (orientation: portrait) and (pointer: coarse), (orientation: portrait) and (pointer: fine) { #mdl-debut .debut-card .ds { -webkit-mask-image: linear-gradient(#000 calc(100% - 1.6em), transparent); mask-image: linear-gradient(#000 calc(100% - 1.6em), transparent); } }
