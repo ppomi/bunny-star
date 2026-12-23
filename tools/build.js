@@ -60,7 +60,7 @@ fs.writeFileSync(path.join(OUT, 'index.html'), html);
   const WEB = path.join(OUT, 'web'), PWA = path.join(__dirname, 'pwa'), ver = Date.now().toString(36);
   fs.mkdirSync(WEB, { recursive: true });
   // 카카오톡·메신저 링크 미리보기 (그림은 절대 주소여야 함)
-  const SITE = 'https://ppomi.github.io/bunny-star/', DESC = '데뷔 1년차 토끼의 20년 무대 인생! 연습하고 오디션 보고 무대에 서면서 작은 토끼를 뮤지컬 스타로 키워 보세요.';
+  const SITE = 'https://ppomi.github.io/bunny-star/', DESC = '데뷔 1년차 토끼의 20년 무대 인생! 토끼는 과연 어떤 배우가 될까요? 당신의 선택에 달려있습니다.';
   const og = [['og:type', 'website'], ['og:site_name', '토끼는 뮤지컬스타'], ['og:title', '토끼는 뮤지컬스타'], ['og:description', DESC], ['og:url', SITE], ['og:image', SITE + 'og.png'], ['og:image:width', '1200'], ['og:image:height', '630'], ['og:locale', 'ko_KR']]
     .map(([k, v]) => `<meta property="${k}" content="${v}">`).join('\n') + `\n<meta name="description" content="${DESC}">\n<meta name="twitter:card" content="summary_large_image">\n`;
   const head = og + '<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#ffb3cf">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="뮤지컬스타">\n<link rel="apple-touch-icon" href="icon-180.png">\n<link rel="icon" type="image/png" href="icon-192.png">';
