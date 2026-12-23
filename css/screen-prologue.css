@@ -44,6 +44,6 @@ body:is(.in-game, .in-prologue) #mdl-debut > .panel { display: flex !important; 
 @media (max-height: 540px) { #ovl-pro > .panel { width: min(980px, 100%); display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: 16px; } }
 @media (max-height: 540px) { #ovl-pro > .panel > * { grid-column: 2; min-width: 0; } }
 @media (max-height: 540px) { #ovl-pro > .panel > .winbar { grid-column: 1 / -1; } }
-@media (max-height: 540px) { #ovl-pro #pro-frame { grid-column: 1; grid-row: 2 / span 3; align-self: center; width: min(calc((100vh - 110px) * 16 / 9), 58vw); } }
+@media (max-height: 540px) { #ovl-pro #pro-frame { grid-column: 1; grid-row: 2 / span 3; align-self: start; width: min(calc((100vh - 110px) * 16 / 9), 58vw); } }
 @media (max-height: 540px) { #ovl-pro #pro-line { margin: 8px 0; align-self: start; } }
 @media (max-height: 540px) { #ovl-pro .row { flex-wrap: wrap; } }
