@@ -617,6 +617,11 @@ function drawRoomScene(g, W, H, F, month = 3, deco = {}) {
     for (let j = 0; j < 3; j++) { R(g, '#c9b8f4', x - 7, F - 20 + j * 3, 7, 1); R(g, '#c9b8f4', x + 2, F - 20 + j * 3, 7, 1); }
     for (const [nx, ny, c] of [[x - 6, F - 19, '#e9679b'], [x - 3, F - 17, '#7a5fc8'], [x + 3, F - 18, '#e9679b'], [x + 6, F - 15, '#7a5fc8']]) { R(g, c, nx, ny, 2, 2); R(g, c, nx + 1, ny - 3, 1, 3); }
   }
+  if (on.mirror) MP(['...o.o...', '..opopo..', '...opo...', '....o....', '.ooooooo.', 'oPPPPPPPo', 'oPbwbbbPo', 'oPbwbbbPo', 'oPbbwbbPo', 'oPbbbbbPo', 'oPbbbbbPo', '.oPbbbPo.', '..ooooo..'],
+    3, 31, { o: OL, P: '#ff9ec4', p: '#ff6f9f', b: '#d8ecfa', w: '#ffffff' }); // 하트 벽거울 (서랍장 스탠드 위 벽)
+  if (on.slippers) for (const [x, y] of [[56, F + 6], [66, F + 9]]) MP(['..o.o....', '.opopo...', '.opopo...', 'oooooooo.', 'owwwwwwwo', 'owkwwwwwo', 'owwrwwwwo', '.ooooooo.'], x, y, { o: OL, w: '#ffffff', p: '#ff9ec4', k: OL, r: '#ff9ec4' }); // 토끼 슬리퍼 (보면대 옆 바닥 · 휴대폰 이동 패드에 안 가리게)
+  if (on.vase) MP(['.p..y.', 'pPpyYy', '.pgyy.', '..gg..', '..g...', 'oooooo', 'obwbbo', 'obbbbo', 'obbbbo', 'obbbbo', '.obbo.', '.oooo.'], 142, F - 12,
+    { o: OL, p: '#ff8fab', P: '#e9476d', y: '#ffd166', Y: '#f5a623', g: '#5fae5a', b: '#c9b8f4', w: '#ffffff' }); // 꽃다발 화병 (책 더미와 조명 스탠드 사이)
   if (on.plush) { // 대형 토끼 인형 (침대 위)
     const px = 184, py = bed.y - 22, ek = deco.awards ? 4 : 0; // 트로피 선반이 있으면 귀를 살짝 접어 선반 아래에
     R(g, OL, px + 3, py + ek, 3, 9 - ek); R(g, OL, px + 10, py + ek, 3, 9 - ek); R(g, '#ffffff', px + 4, py + 1 + ek, 1, 7 - ek); R(g, '#ffffff', px + 11, py + 1 + ek, 1, 7 - ek);
