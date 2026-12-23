@@ -678,7 +678,13 @@
   }
   let slot = 1; // 저장 칸 1~3 (1번은 예전 저장과 같은 자리)
   const slotKey = (n) => (n === 1 ? SAVE_KEY : `${SAVE_KEY}-s${n}`);
-  function save() { try { localStorage.setItem(slotKey(slot), JSON.stringify(state)); return true; } catch (e) { return false; } }
+  let saveWarned = false; // 자동 저장이 막힌 브라우저(시크릿 모드·일부 앱 안 브라우저 등)면 한 번 알려 주기
+  function save() {
+    try { localStorage.setItem(slotKey(slot), JSON.stringify(state)); return true; } catch (e) {
+      if (!saveWarned) { saveWarned = true; setTimeout(() => toast('이 브라우저에서는 기록이 저장되지 않아요. 사파리·크롬에서 열거나, 메뉴에서 저장 코드를 만들어 두세요.', 7000), 600); }
+      return false;
+    }
+  }
   function loadSave(n = slot) { try { const t = localStorage.getItem(slotKey(n)); const s = t ? JSON.parse(t) : null; return s && s.v === 4 ? s : null; } catch (e) { return null; } }
   function clearSave() { try { localStorage.removeItem(slotKey(slot)); } catch (e) {} }
   const anySave = () => [1, 2, 3].some((n) => loadSave(n));
