@@ -1677,7 +1677,7 @@
     achCheck();
     setTimeout(maybeVisit, 2600); // 가끔 옆집 모카가 계절 선물을 들고 놀러 옴
     const c = calendar(state.idx);
-    say(c.season === 0 ? pick([`데뷔 ${c.year}년차 시작! 아쟈아쟈!`, `데뷔 ${c.year}년차가 시작됐어! 올해도 힘!!!내자!`]) : pick(['벌써 하반기! 오디션이랑 연말 어워즈가 기다려. 아쟈아쟈!', '하반기도 힘!!!내자! 연말 어워즈까지 달려 보자!']));
+    say(c.season === 0 ? pick([`데뷔 ${c.year}년차 시작! 아쟈아쟈!`, `데뷔 ${c.year}년차가 시작됐어! 올해도 힘!!!내자!`]) : (c.year % 2 === 1 || c.year === TOTAL_YEARS ? pick(['벌써 하반기! 오디션이랑 연말 어워즈가 기다려. 아쟈아쟈!', '하반기도 힘!!!내자! 연말 어워즈까지 달려 보자!']) : pick(['벌써 하반기! 올해는 어워즈가 없는 해. 내년 어워즈를 위해 실력을 쌓자!', '하반기도 힘!!!내자! 오디션까지 달려 보자!'])));
   }
 
   // ---------- 옆집 모카의 계절 방문: 4반기쯤마다 한 번, 그 계절 창가 장식 이야기 + 작은 선물 ----------
@@ -1873,6 +1873,8 @@
     for (const ev of pickEvents(state)) await runOneEvent(ev, month);
   }
   async function runOneEvent(ev, month) {
+    const evOrig = ev;
+    if (ev.useAlt && ev.useAlt(state)) ev = Object.assign({}, ev, ev.alt, { useAlt: null }); // 조건이 안 되면 받을 수 있는 다른 제안으로
     if (ev === AWARDS_EVENT) Bgm.play('awards');
     try { MiniGames.SFX.init(); MiniGames.SFX.pop(); } catch (e) {} // 이벤트 등장: 깡충깡충깡충
     const rv = rivalOf(state);
@@ -1888,7 +1890,10 @@
     let out;
     if (ev.choices) {
       setLine(text);
-      const i = await askChoices(ev.choices.map((c) => c.label), ev.choices.map((c) => !c.need || c.need(state)));
+      // 못 고르는 선택지: 당근이 드는 것은 '당근 부족'으로 잠그고, 그 밖의 조건(호감도 등)은 아예 숨김 (본문이 아직이라고 알려 줌)
+      const vis = ev.choices.map((c, k) => ({ c, k, ok: !c.need || c.need(state) })).filter((x) => (!x.c.show || x.c.show(state)) && (x.ok || /\(-\d+\)/.test(x.c.label)));
+      const pick = await askChoices(vis.map((x) => x.ok ? x.c.label : `${x.c.label} · 당근 부족`), vis.map((x) => x.ok));
+      const i = vis[pick].k;
       out = await ev.choices[i].run(state, { mini: async (k) => { const r = await MiniGames.play(k, { level: miniLevel() }); if (r && r.grade === 'S') Ach.bump('miniS'); return r; } });
       out._choice = i;
       if (ev === XMAS_EVENT && i === 0) { // 산타 모자: 무대 위 토끼가 쓰고, 아직 없으면 의상실에 들어온다
@@ -1915,7 +1920,7 @@
     if (out.rank !== undefined) { state.rank = out.rank; roomScene.setBackground(drawRoomScene, month, roomDeco()); logEv('rank', `오디션 합격 — ${RANKS[out.rank].name} 배우로!`); }
     if (out.fx && out.fx.awards) logEv('award', (out.msg.split(' 수상')[0] || '연말 어워즈') + ' 수상');
     else if (ev === AWARDS_EVENT && /후보/.test(out.msg)) logEv('nominee', '연말 어워즈 후보 지명');
-    if (ev.chronicle !== false && Object.values(MILESTONES).includes(ev)) logEv('event', ev.title + (ev.choices ? ` — ${ev.choices[out._choice || 0].label.replace(/ \(.*\)$/, '')}` : ''));
+    if (ev.chronicle !== false && Object.values(MILESTONES).includes(evOrig)) logEv('event', ev.title + (ev.choices ? ` — ${ev.choices[out._choice || 0].label.replace(/ \(.*\)$/, '')}` : ''));
     const ch = applyFx(state, out.fx || {});
     if (out.rank !== undefined) ch.unshift(['rank', out.rank]);
     const b = runScene.bunny;
@@ -2679,7 +2684,7 @@
         <li>${ic('ticket', 2)} <b>작품 제안</b>: 출연할 작품을 골라요. 작품을 누르면 줄거리 전체가 보여요. 최대 3작품까지 겹칠 수 있지만 그만큼 힘들어요.</li>
         <li>${ic('calendar', 2)} <b>스케줄</b>: 초반·중반·후반 칸을 눌러 분류 탭에서 활동을 골라요. 시작 전까지는 칸을 다시 눌러 바꿀 수 있어요.</li>
         <li>${ic('star', 2)} 진행: 결과 창의 탭(결과 · 변화 · 목표)으로 내용을 확인하고 [다음 ▶].</li>
-        <li>${ic('trophy', 2)} 하반기 끝: <b>시즌 오디션</b>(배역 승급)과 <b>연말 어워즈</b>.</li></ol></div>
+        <li>${ic('trophy', 2)} 하반기 끝: <b>시즌 오디션</b>(배역 승급)과 <b>연말 어워즈</b>(2년에 한 번, 홀수 해). 어워즈가 없는 해엔 연말 이벤트가 있어요.</li></ol></div>
       <div class="hsec"><h3>배역 등급</h3><ul><li>앙상블 → 조연 → 주연 → 간판 스타. 오디션에서 노래·춤·연기 평균, 인기, 무대 경력, 팬 수 조건을 채우면 올라가요.</li><li>같은 작품에 다시 출연하면 비중있는 배역을 맡을 수 있고, 3번이면 <b>대표작</b>이 돼요.</li></ul></div>
       <div class="hsec"><h3>나이와 체력</h3><ul><li>젊을 땐 체력이 넘쳐서 활동과 공연에 체력이 덜 들어요. 연차가 쌓일수록 체력은 조금 더 들지만, 살림 요령이 붙어 레슨비·생활비 같은 당근은 덜 나가요.</li></ul></div>
       <div class="hsec"><h3>방에서</h3><ul><li>방을 누르면 토끼가 걸어가고, 토끼를 누르면 말을 걸며 점프해요. 가끔 스플릿·공중제비·텀블링!</li><li>토끼의 모습으로 상태를 알 수 있어요: 꾸벅꾸벅(체력 부족) · 눈물(스트레스) · 트로피 만세(수상 직후).</li><li>코르크판을 누르면 팬레터를 다시 읽어요.</li></ul></div>

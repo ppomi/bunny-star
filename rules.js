@@ -722,16 +722,44 @@ const AWARDS_EVENT = {
       else { msg = `${award} 후보에 올랐어요! 아쉽지만 이름이 불린 것만으로도 영광.`; fx = { fame: 2 }; }
     }
     else { msg = '객석에서 동료들의 수상을 축하했어요. 언젠가 나도!'; fx = { stress: -3 }; }
-    // 한 해 마무리: 공연을 쉬면 인기가 식고, 나이가 들면 몸이 무거워진다
-    fx.fame = (fx.fame || 0) - (s.counts.yearStage === 0 ? 6 : 3);
-    if (year >= 13) { fx.dance = -2; fx.hpMax = -2; msg += '\n(해가 갈수록 몸이 조금씩 무거워져요)'; }
-    fx.yearStage = -s.counts.yearStage;
-    return { msg, fx };
+    return yearEnd(s, { msg, fx });
   },
 };
+// 한 해 마무리: 공연을 쉬면 인기가 식고, 나이가 들면 몸이 무거워진다 (어워즈가 없는 해에도 똑같이)
+function yearEnd(s, out) {
+  const fx = out.fx = Object.assign({}, out.fx || {});
+  fx.fame = (fx.fame || 0) - (s.counts.yearStage === 0 ? 6 : 3);
+  if (calendar(s.idx).year >= 13) { fx.dance = (fx.dance || 0) - 2; fx.hpMax = (fx.hpMax || 0) - 2; out.msg += '\n(해가 갈수록 몸이 조금씩 무거워져요)'; }
+  fx.yearStage = -s.counts.yearStage;
+  return out;
+}
+// 어워즈는 홀수 해와 마지막 해에만. 나머지 해의 연말엔 이 중 하나
+const isAwardsYear = (year) => year % 2 === 1 || year === TOTAL_YEARS;
+const YE = (run) => (s, api) => Promise.resolve(run(s, api)).then((out) => yearEnd(s, out));
+const YEAR_END_EVENTS = [
+  { title: '극단 송년회', scene: 'cafe', text: '올해 함께한 배우·스태프들이 모인 송년회! 다들 한 해 수고했다며 잔을 부딪쳐요.',
+    choices: [
+      { label: '끝까지 함께 논다', run: YE(() => ({ msg: '노래방에서 넘버 메들리를 부르다 목이 쉬었어요. 그래도 동료들과 한층 가까워졌어요.', fx: { charm: 2, stress: -8, hp: -5 } })) },
+      { label: '일찍 들어가 쉰다', run: YE(() => ({ msg: '인사만 하고 먼저 나왔어요. 따뜻한 이불 속에서 푹 잤어요.', fx: { hp: 8, stress: -4 } })) },
+    ] },
+  { title: '팬들과 연말 파티', scene: 'fanmeet', text: '팬카페에서 작은 연말 파티를 열어 줬어요. 직접 가 볼까요?',
+    choices: [
+      { label: '깜짝 방문한다', run: YE((s) => ({ msg: '문을 열고 들어서자 비명 같은 환호! 팬들과 케이크를 나눠 먹고 사진도 잔뜩 찍었어요.', fx: { fans: 40 + Math.round(s.fans * 0.015), charm: 1, hp: -4, stress: -4 } })) },
+      { label: '영상 편지를 보낸다', run: YE(() => ({ msg: '"올해도 고마웠어요!" 짧은 영상 하나에 팬카페가 밤새 들썩였대요.', fx: { fans: 20, stress: -3 } })) },
+    ] },
+  { title: '송년 갈라 콘서트', scene: 'concert', text: '여러 작품의 배우들이 모이는 송년 갈라 콘서트에 초대받았어요. 한 곡을 불러 달래요.',
+    choices: [
+      { label: '무대에 선다', run: YE(() => ({ msg: '다른 작품 배우들과 듀엣으로 부른 넘버에 기립 박수가 터졌어요.', fx: { vocal: 2, fame: 2, hp: -6, stress: 2 } })) },
+      { label: '객석에서 응원한다', run: YE(() => ({ msg: '객석에서 다른 배우들의 무대를 보며 많이 배웠어요.', fx: { acting: 1, stress: -5 } })) },
+    ] },
+  { title: '한 해 돌아보기', scene: 'outing',
+    auto: (s) => yearEnd(s, { msg: s.counts.yearStage > 0
+      ? `올해 무대에 ${s.counts.yearStage}번 섰어요. 당근밭 언덕에서 한 해를 돌아보며 내년 다짐을 적었어요.`
+      : '올해는 무대에 서지 못했어요. 당근밭 언덕에서 내년엔 꼭 무대에 서자고 다짐했어요.', fx: { stress: -6 } }) },
+];
 
 const XMAS_EVENT = {
-  title: '크리스마스 특별 공연', scene: 'concert', text: '연말 어워즈가 끝나고, 크리스마스 이브 특별 공연에 초대받았어요!',
+  title: '크리스마스 특별 공연', scene: 'concert', text: (s) => `${isAwardsYear(calendar(s.idx).year) ? '연말 어워즈가 끝나고' : '한 해를 마무리하며'}, 크리스마스 이브 특별 공연에 초대받았어요!`,
   choices: [
     { label: '산타 모자 쓰고 출연!', run: (s) => ({ msg: '캐럴 메들리에 객석이 함께 노래했어요. 하얀 종이 눈이 무대 위로 펑펑!', fx: { fans: 60 + Math.round(s.fans * 0.02), charm: 1, hp: -8, stress: -3 } }) },
     { label: '집에서 쉬며 보낸다', run: () => ({ msg: '따뜻한 당근 수프와 함께 조용한 크리스마스. 한 해를 돌아봤어요.', fx: { hp: 10, stress: -6 } }) },
@@ -780,7 +808,7 @@ const MILESTONES = {
       ? '비비가 소극장 대관 계약서를 내밀어요. "대관비가 조금 모자라. 같이 내 줄래? 거절해도 계산엔 영향 없어. …아마도."'
       : '비비가 혼자 소극장 앞을 서성이는 걸 봤어요. 무슨 일일까요?'),
     choices: [
-      { label: '대관비 보태기 (-150)', need: (s) => s.flags.tkDream && s.money >= 150, run: () => ({ msg: '작은 소극장 문 위에 비비가 직접 쓴 간판이 걸렸어요. 〈극단 당근노트〉.', fx: { money: -150, direct: 5 }, ttokki: 2, flag: 'troupe', story: '〈극단 당근노트〉 창단 준비' }) },
+      { label: '대관비 보태기 (-150)', show: (s) => !!s.flags.tkDream, need: (s) => s.flags.tkDream && s.money >= 150, run: () => ({ msg: '작은 소극장 문 위에 비비가 직접 쓴 간판이 걸렸어요. 〈극단 당근노트〉.', fx: { money: -150, direct: 5 }, ttokki: 2, flag: 'troupe', story: '〈극단 당근노트〉 창단 준비' }) },
       { label: '지금은 무리야', run: () => ({ msg: '"그래, 무리할 필요는 없어." 비비는 계약서를 서랍에 넣었어요.', fx: { stress: -2 } }) },
     ] },
   '15-0': { title: '라라의 제안', scene: 'concert', rival: true,
@@ -802,6 +830,13 @@ const MILESTONES = {
       { label: '배우에 집중할래요', run: () => ({ msg: '정중히 거절했어요. 연출가는 "언제든 환영"이래요.', fx: { acting: 1 } }) },
     ] },
   '9-0': { title: '드라마 캐스팅', scene: 'shoot', text: '주말 드라마 〈당근밭의 봄〉에서 출연 제의가 왔어요!',
+    // 인기가 모자라면 주연급 제의 대신 단역 제의가 온다
+    useAlt: (s) => s.stats.fame < 30,
+    alt: { title: '드라마 단역 제의', text: '주말 드라마 〈당근밭의 봄〉 제작진이 "작은 역이지만 한 회 나와 줄 수 있어요?" 하고 연락했어요.',
+      choices: [
+        { label: '단역으로 출연한다', run: () => ({ msg: '대사는 두 줄뿐이었지만, 방송 다음 날 "그 토끼 누구야?" 하는 글이 올라왔어요.', fx: { screen: 1, fame: 2, money: 60, stress: 4 } }) },
+        { label: '무대를 지킬래', run: () => ({ msg: '"제 자리는 무대예요." 팬들이 더 좋아해 줬어요.', fx: { charm: 2 } }) },
+      ] },
     choices: [
       { label: '출연한다', need: (s) => s.stats.fame >= 30, run: () => ({ msg: '첫 드라마가 대박! 길에서 알아보는 사람이 확 늘었어요.', fx: { screen: 3, fame: 8, money: 200, acting: 3, stress: 10 } }) },
       { label: '무대를 지킬래', run: () => ({ msg: '"제 자리는 무대예요." 팬들이 더 좋아해 줬어요.', fx: { charm: 2 } }) },
@@ -814,6 +849,13 @@ const MILESTONES = {
       { label: '거절한다', run: () => ({ msg: '응원만 하기로 했어요. 오픈 날 화환을 보냈어요.', fx: { charm: 1 } }) },
     ] },
   '14-0': { title: '겸임교수 제의', scene: 'classroom', text: '뮤지컬학과에서 겸임교수로 강의해 달라는 제의가 왔어요.',
+    // 교양이 모자라면 교수 제의 대신 받을 수 있는 특강 제의가 온다
+    useAlt: (s) => s.stats.intellect < 40,
+    alt: { title: '모교 특강 제의', text: '모교 뮤지컬학과에서 특강을 한 번 해 달라는 연락이 왔어요. "교양을 더 쌓으시면 정식 교수로 모시고 싶어요."',
+      choices: [
+        { label: '특강을 한다', run: () => ({ msg: '떨리는 첫 특강! 질문이 쏟아져서 시간이 모자랐어요. 공부를 더 해 보고 싶어졌어요.', fx: { teach: 1, intellect: 3, stress: 3 } }) },
+        { label: '다음에 할게요', run: () => ({ msg: '"그럼 다음 학기에 다시 연락드릴게요!"', fx: { stress: -2 } }) },
+      ] },
     choices: [
       { label: '수락한다', need: (s) => s.stats.intellect >= 40, run: () => ({ msg: '첫 강의 날, 학생들의 반짝이는 눈을 보고 가슴이 뛰었어요.', fx: { teach: 4, intellect: 6, stress: 5 } }) },
       { label: '아직은 배우로', run: () => ({ msg: '가르치는 건 조금 더 나중에.', fx: { stress: -3 } }) },
@@ -1000,10 +1042,14 @@ const RANDOM_EVENTS = [
     auto: () => ({ msg: '고민 많은 후배에게 밤새 조언해 줬어요. 가르치는 재미가 쏠쏠!', fx: { intellect: 2, teach: 1, stress: 3 } }) },
 ];
 
-// 이번 턴이 끝날 때 일어날 이벤트들: 상반기 = 기념일 또는 랜덤, 하반기 = 시즌 오디션 → 연말 어워즈
+// 이번 턴이 끝날 때 일어날 이벤트들: 상반기 = 기념일 또는 랜덤, 하반기 = 시즌 오디션 → 연말 어워즈(홀수 해·마지막 해) 또는 연말 이벤트
 function pickEvents(s, rnd = Math.random) {
   const { year, season } = calendar(s.idx);
-  if (season === TURNS_PER_YEAR - 1) return (s.rank < 3 ? [AUDITION_EVENT] : []).concat([AWARDS_EVENT], rnd() < 0.3 ? [XMAS_EVENT] : []);
+  if (season === TURNS_PER_YEAR - 1) {
+    let end = AWARDS_EVENT;
+    if (!isAwardsYear(year)) { const pool = YEAR_END_EVENTS.filter((e) => e.title !== s.flags.lastYE); end = pickR(pool.length ? pool : YEAR_END_EVENTS, rnd); s.flags.lastYE = end.title; }
+    return (s.rank < 3 ? [AUDITION_EVENT] : []).concat([end], rnd() < 0.3 ? [XMAS_EVENT] : []);
+  }
   const m = MILESTONES[`${year}-${season}`];
   const out = m ? [m] : [];
   // 이야기 이벤트가 있는 반기에도 가끔 일상 이벤트가 하나 더 (후반부엔 더 자주)
