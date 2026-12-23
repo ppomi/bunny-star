@@ -28,7 +28,7 @@ const Ach = (() => {
     { id: 'triple', icon: 'bolt', name: '세 작품 동시 출연', desc: '3작품 겹치기 해내기', prog: (s) => [s.contracts.length, 3, '동시 출연 작품'], tip: '체력이 넉넉할 때 작품 제안을 여러 개 받아 보세요.', test: (s) => s.contracts.length >= 3 },
     { id: 'rank3', icon: 'star', name: '간판 스타', desc: '간판 스타 등급 달성', prog: (s) => [s.rank, 3, '배역 등급'], tip: '무대에 꾸준히 서고 수상을 하면 등급이 올라요.', test: (s) => s.rank >= 3 },
     { id: 'award1', icon: 'star', name: '첫 트로피', desc: '연말 어워즈에서 첫 수상', prog: (s) => [s.counts.awards, 1, '이번 회차 수상'], tip: '연말 어워즈 전에 공연을 많이 하고 실력을 올려 두세요.', test: (s) => s.counts.awards >= 1 },
-    { id: 'award5', icon: 'star', name: '트로피 진열장', desc: '한 회차에 트로피 5개', prog: (s) => [s.counts.awards, 5, '이번 회차 수상'], tip: '실력과 인기를 둘 다 높게 유지해야 해요.', test: (s) => s.counts.awards >= 5 },
+    { id: 'award5', icon: 'star', name: '트로피 진열장', desc: '한 회차에 트로피 4개', prog: (s) => [s.counts.awards, 4, '이번 회차 수상'], tip: '실력과 인기를 둘 다 높게 유지해야 해요.', test: (s) => s.counts.awards >= 4 },
     { id: 'fans10k', icon: 'heart', name: '팬 1만 명', desc: '팬 1만 명 모으기', prog: (s) => [s.fans, 10000, '팬'], tip: '팬미팅·방송·큰 극장 공연이 팬을 많이 모아요.', test: (s) => s.fans >= 10000 },
     { id: 'fans100k', icon: 'heart', name: '국민 배우', desc: '팬 10만 명 모으기', prog: (s) => [s.fans, 100000, '팬'], tip: '방송과 콘서트, 큰 작품의 주연이 지름길이에요.', test: (s) => s.fans >= 100000 },
     { id: 'concert', icon: 'mic', name: '나만의 객석', desc: '첫 단독 콘서트 열기', prog: (s) => [s.counts.concerts || 0, 1, '단독 콘서트'], tip: '인기가 아주 높아지면 단독 콘서트 기회가 생겨요.', test: (s) => (s.counts.concerts || 0) >= 1 },
@@ -47,7 +47,7 @@ const Ach = (() => {
     { id: 'dex10', icon: 'ticket', name: '무대 여행자', desc: '서로 다른 작품 10편 출연 (모든 회차)', prog: (s, c) => [ShowDex.count(), 10, '출연 작품', true], tip: '여러 작품 제안을 골고루 받아 보세요. 출연작 도감에 쌓여요.', test: () => ShowDex.count() >= 10 },
     { id: 'dex30', icon: 'ticket', name: '레퍼토리 부자', desc: '서로 다른 작품 30편 출연 (모든 회차)', prog: (s, c) => [ShowDex.count(), 30, '출연 작품', true], tip: '회차를 거듭하며 안 해 본 작품에 도전해 보세요.', test: () => ShowDex.count() >= 30 },
     { id: 'rep', icon: 'star', name: '나의 대표작', desc: '같은 작품에 3번 출연해 대표작 만들기', prog: (s) => [Math.max(0, ...Object.values(s.played || {}).map((p) => p.n)), 3, '한 작품 최다 출연'], tip: '했던 작품이 다시 제안되면 받아 보세요. 재연마다 배역이 올라가요.', test: (s) => Object.values(s.played || {}).some((p) => p.n >= 3) },
-    { id: 'allend', icon: 'book', name: '모든 길을 걸어 본 토끼', desc: '엔딩 6개 모두 보기', prog: (s, c, e) => [Object.keys(e || {}).length, 6, '본 엔딩', true], tip: '엔딩 도감의 힌트를 참고해 다른 길을 걸어 보세요. 상으로 엔딩 도감 책과 깃펜이 생겨요.', test: (s, c, end, e) => e && Object.keys(e).length >= 6 },
+    { id: 'allend', icon: 'book', name: '모든 길을 걸어 본 토끼', desc: '엔딩 6개 보기', prog: (s, c, e) => [Object.keys(e || {}).length, 6, '본 엔딩', true], tip: '엔딩 도감의 힌트를 참고해 다른 길을 걸어 보세요. 상으로 엔딩 도감 책과 깃펜이 생겨요.', test: (s, c, end, e) => e && Object.keys(e).length >= 6 },
   ];
   // 어디서 달성했는지: 그 순간의 작품·이벤트를 한 줄로 (토끼 이름 · 연차 · 계기)
   function where(a, s, c, opts) {
