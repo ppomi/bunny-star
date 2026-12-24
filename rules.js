@@ -518,7 +518,7 @@ function fanEventFx(s, act, bonus, rnd = Math.random) {
   return { fx, cond, heat: heatMult(s, act.id) };
 }
 function markFan(s, id) { if (id) s.fanHeat[id] = (s.fanHeat[id] || 0) + 1; s.seasonFan = true; }
-function fmtFans(n) { if (n >= 99995000) return `${(n / 1e8).toFixed(1).replace(/\.0$/, '')}억`; return n >= 10000 ? `${(n / 10000).toFixed(n >= 100000 ? 0 : 1)}만` : n.toLocaleString('ko-KR'); }
+function fmtFans(n) { if (n >= 99995000) return `${(n / 1e8).toFixed(1).replace(/\.0$/, '')}억`; return n >= 10000 ? `${(n / 10000).toFixed(n >= 100000 ? 0 : 1).replace(/\.0$/, '')}만` : n.toLocaleString('ko-KR'); }
 
 // ---------- 효과 적용 ----------
 function applyFx(s, fx) {
