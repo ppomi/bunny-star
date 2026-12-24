@@ -1407,7 +1407,7 @@
   }
   // 작품 비교 도우미: 지금 재능으로 호평이 날지 + 겹치기 체력 부담
   function offerFit(x, o) {
-    const q = showSkill(state, x), need = ROLES[o.role].need + SIZES[x.size].need;
+    const q = showSkill(state, x), need = showNeed(state, ROLES[o.role], SIZES[x.size]);
     const fit = q >= need + 12 ? 3 : q >= need ? 2 : 1;
     const fitTxt = ['', '실력이 아직 부족해요 · 혹평 위험', '실력이 무난해요', '실력에 잘 맞아요 · 호평 예상'][fit];
     const n = state.contracts.length + 1, hp = showHpCost(state, x, n);

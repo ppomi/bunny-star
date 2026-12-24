@@ -11,7 +11,7 @@ const Friend = (() => {
   // ---------- 작품 분석 ----------
   function rateOffer(s, o, nAfter) {
     const x = SHOW_BY_ID[o.id], role = ROLES[o.role], size = SIZES[x.size];
-    const skill = Math.round(showSkill(s, x)), need = role.need + size.need, margin = skill - need;
+    const skill = Math.round(showSkill(s, x)), need = showNeed(s, role, size), margin = skill - need;
     const review = margin >= 12 ? 'great' : margin >= 0 ? 'good' : 'bad';
     const rm = { great: 1.4, good: 1, bad: 0.6 }[review];
     const fans = Math.round(role.fans * size.fans * rm * (1 + s.stats.fame / 50) * TURN_K);

@@ -450,6 +450,8 @@ function genOffers(s, rnd = Math.random) {
   return out;
 }
 function showPay(c) { const x = SHOW_BY_ID[c.id]; return Math.round(ROLES[c.role].pay * SIZES[x.size].pay * TURN_K); }
+// 작품 요구치. 신인 보정: 1년차 -10, 2년차 -6, 3년차 -2 (첫 무대부터 혹평만 받지 않게)
+function showNeed(s, role, size) { const y = calendar(s.idx).year; return role.need + size.need - Math.max(0, 14 - 4 * y); }
 function showSkill(s, x) { return Object.entries(x.w).reduce((t, [k, w]) => t + s.stats[k] * w, 0); }
 
 // 작품 공연 1회. n = 이번 계절 겹친 작품 수
@@ -459,7 +461,7 @@ function showFx(s, c, n, rnd = Math.random) {
   const mistakeP = 0.04 + 0.13 * (n - 1) + (stressed ? 0.12 : 0) + (tired ? 0.12 : 0);
   const mistake = rnd() < mistakeP;
   const quality = showSkill(s, x) * (stressed || tired ? 0.85 : 1) + randR(-8, 8, rnd) - (mistake ? 15 : 0);
-  const need = role.need + size.need;
+  const need = showNeed(s, role, size);
   const review = quality >= need + 12 ? 'great' : quality >= need ? 'good' : 'bad';
   const rm = { great: 1.4, good: 1, bad: 0.6 }[review];
   const fx = {};
@@ -1024,7 +1026,7 @@ const RANDOM_EVENTS = [
     ] },
   { title: '비비의 관람 후기', scene: 'study', ttokki: true, cond: (s) => s.contracts.length > 0 && calendar(s.idx).year >= 2,
     auto: (s) => {
-      const c = s.contracts[0], x = SHOW_BY_ID[c.id], margin = showSkill(s, x) - (ROLES[c.role].need + SIZES[x.size].need);
+      const c = s.contracts[0], x = SHOW_BY_ID[c.id], margin = showSkill(s, x) - showNeed(s, ROLES[c.role], SIZES[x.size]);
       return margin >= 8
         ? { msg: `비비가 〈${x.title}〉 후기를 보내왔어요. "2막 고음, 반 박자 길게 끌었더라. 좋았어. …이건 칭찬이야."`, fx: { stress: -6 }, ttokki: 1 }
         : { msg: `비비의 〈${x.title}〉 후기: "1막 동선에서 3번 늦었어. 표정은 좋았고. 고칠 점 정리해서 보낼게." 빼곡한 메모가 도착했어요.`, fx: { acting: 2, stress: 3 }, ttokki: 1 };
@@ -1124,6 +1126,6 @@ function decideEnding(s) {
 }
 
 if (typeof module !== 'undefined') {
-  module.exports = { ageHpK, ageCostK, hpLoss, actCost, livingCost, showHpCost, debutOptions, quitShowFx, rivalTick, rivalAudition, rivalSkill, rivalOf, fanGifts, GIFTS, markFan, SHOWS, SHOW_BY_ID, ROLES, SIZES, MAX_SHOWS, genOffers, acceptOffer, showFx, showPay, fanEventFx, heatMult, seasonEnd, fmtFans, seasonEndFx, LIVING_COST, growthCurve, TOTAL_TURNS, RANKS, RANK_REQ, ENDING_RULE, ACTIVITIES, ACT_BY_ID, calendar, avg3, newState, applyFx, troubleCheck,
+  module.exports = { showNeed, ageHpK, ageCostK, hpLoss, actCost, livingCost, showHpCost, debutOptions, quitShowFx, rivalTick, rivalAudition, rivalSkill, rivalOf, fanGifts, GIFTS, markFan, SHOWS, SHOW_BY_ID, ROLES, SIZES, MAX_SHOWS, genOffers, acceptOffer, showFx, showPay, fanEventFx, heatMult, seasonEnd, fmtFans, seasonEndFx, LIVING_COST, growthCurve, TOTAL_TURNS, RANKS, RANK_REQ, ENDING_RULE, ACTIVITIES, ACT_BY_ID, calendar, avg3, newState, applyFx, troubleCheck,
     activityFx, auditionResult, pickEvents, endingScores, decideEnding, AUDITION_EVENT, AWARDS_EVENT };
 }
