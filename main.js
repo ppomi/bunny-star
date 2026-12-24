@@ -1780,7 +1780,7 @@
     const s = state; if (s.idx + 1 >= TOTAL_TURNS) return '';
     const nextSeason = calendar(s.idx + 1).season;
     if (s.hp < s.hpMax * 0.35) return `체력 ${s.hp}. 다음 반기엔 '푹 쉬기' 한 칸은 무조건 넣어.`;
-    if (s.stress >= 60) return `스트레스 ${s.stress}. '당근밭 여행' 한 번이면 리셋돼. 효율 최고야.`;
+    if (s.stress >= 60) return `스트레스 ${s.stress}. '당근밭 여행' 한 번이면 25~35 내려가. 효율 최고야.`;
     if (s.money < livingCost(s) * 2) return `당근이 아슬아슬해. 일 한 칸 넣자. 방송·광고 촬영이 제일 남아.`;
     if (nextSeason === 1 && s.rank < 3) { // 다음은 하반기 = 오디션
       const lacks = rankLacks(s, s.rank + 1);
