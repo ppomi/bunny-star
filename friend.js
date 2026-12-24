@@ -132,7 +132,7 @@ const Friend = (() => {
     if (starOK) out.push(T('지금 끝나면 뮤지컬 스타야. 확률이 아니라 확정. 축하는 20주년에 할게.', 'cheer'));
     else if (bestV < 0.15) {
       out.push(T('아직 데이터가 부족해. 예측 신뢰도 낮음. 어느 길이든 열려 있다는 뜻이기도 하지.', 'hold'));
-      out.push(T(`참고로 길은 여섯 개야. 무대·연출·강의·카메라·사업, 그리고 뮤지컬 스타. 스타 조건은 간판 스타 등급 + 인기 ${ENDING_RULE.starFame} + 팬 ${fmtFans(ENDING_RULE.starFans)}명.`, 'act0'));
+      out.push(T(`참고로 보이는 길은 여섯 개야. 무대·연출·강의·카메라·사업, 그리고 뮤지컬 스타. 숨은 길도 세 개 있는데, 그건 아직 데이터 수집 중. 스타 조건은 간판 스타 등급 + 인기 ${ENDING_RULE.starFame} + 팬 ${fmtFans(ENDING_RULE.starFans)}명.`, 'act0'));
     } else {
       out.push(T(`이대로 가면 '${ROUTE[bestId].name}' 쪽이야. 달성도 ${Math.min(100, Math.round(bestV * 100))}% (${ROUTE[bestId].parts(s).join(', ')}).`, 'hold'));
       const second = ranked[1];
