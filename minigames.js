@@ -1315,6 +1315,10 @@ const MiniGames = (() => {
   // 실행기 (오버레이, 입력, 루프)
   // =========================================================
   const $ = (s) => document.querySelector(s);
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { // 효과음도 함께 멈춤
+    const c = SFX.ctx; if (!c) return;
+    try { if (document.hidden) c.suspend(); else c.resume(); } catch (e) {}
+  });
   const PORTRAIT_BLOCK = typeof matchMedia === 'function' ? matchMedia('(orientation: portrait) and (pointer: coarse)') : { matches: false };
   let active = null, paused = false; // paused: 스크린샷 창이 열려 있는 동안 멈춤
 

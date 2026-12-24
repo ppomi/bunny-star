@@ -316,5 +316,10 @@ const Bgm = (() => {
     }
   }
   setInterval(() => { if (ctx) ambTick(); }, 200);
+  // 다른 앱으로 가거나 화면을 끄면 음악도 멈춘다 (돌아오면 이어서)
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => {
+    if (!ctx) return;
+    try { if (document.hidden) ctx.suspend(); else ctx.resume(); } catch (e) {}
+  });
   return { play, setOn, setVolume, setAmbient, get on() { return on; }, get track() { return cur; } };
 })();
