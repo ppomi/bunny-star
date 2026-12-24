@@ -997,7 +997,7 @@
       const t = laraShowTitle(), r = rivalOf(state);
       fx.acting = (fx.acting || 0) + 1; fx.stress = (fx.stress || 0) + 6; // 자극은 되지만 마음은 복잡
       return { scene: act.scene, lara: true, title: `라라의 〈${t}〉`, laraAsk: (state.flags.laraBond || 0) >= 1,
-        line: `오늘 본 공연은 라라가 ${RANKS[r.rank].name}로 나오는 〈${t}〉!\n` + pick(['고음 한 방에 객석이 숨을 멈췄어요. 분하지만… 멋있다.', '라라의 2막 넘버, 나라면 저렇게 할 수 있을까?', '눈을 뗄 수가 없었어요. 나도 더 잘해야지! 힘!!!내자!']) + note,
+        line: `오늘 본 공연은 라라가 ${josa(RANKS[r.rank].name, '으로', '로')} 나오는 〈${t}〉!\n` + pick(['고음 한 방에 객석이 숨을 멈췄어요. 분하지만… 멋있다.', '라라의 2막 넘버, 나라면 저렇게 할 수 있을까?', '눈을 뗄 수가 없었어요. 나도 더 잘해야지! 힘!!!내자!']) + note,
         changes: applyFx(state, fx) };
     }
     return { scene: act.scene, title: act.name, line: pick(ACT_LINES[act.id]) + note, changes: applyFx(state, fx) };

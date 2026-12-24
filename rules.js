@@ -32,7 +32,9 @@ const ENDING_RULE = { broadway: { trips: 2, english: 8, skill: 62, fans: 8000 },
 function josa(word, a, b) { // 받침 있으면 a, 없으면 b
   const c = word.charCodeAt(word.length - 1);
   if (c < 0xac00 || c > 0xd7a3) return word + b;
-  return word + (((c - 0xac00) % 28) ? a : b);
+  const jong = (c - 0xac00) % 28;
+  if (a === '으로' && jong === 8) return word + b; // ㄹ 받침 뒤엔 '로' (앙상블로)
+  return word + (jong ? a : b);
 }
 const pickR = (arr, rnd = Math.random) => arr[Math.floor(rnd() * arr.length)];
 const randR = (a, b, rnd = Math.random) => a + Math.floor(rnd() * (b - a + 1));
