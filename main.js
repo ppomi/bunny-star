@@ -3273,9 +3273,9 @@
   function passLine(o) { const x = SHOW_BY_ID[o.id]; const gap = ROLES[o.role].need + SIZES[x.size].need - showSkill(state, x); return Math.max(0.4, Math.min(0.7, 0.4 + gap / 150)); }
   const DEBUT_COACH_KEY = 'bunnystar-coach-debut';
   const DEBUT_COACH1 = [
-    ['#debut-list [data-kind=large]', '대극장 작품 · 안정적인 시작', '큰 무대의 앙상블(여러 명이 함께 서는 배역)로 바로 데뷔해요. 팬은 천천히 늘지만 당근과 능력치가 꾸준히 올라요. 처음이라면 추천!'],
-    ['#debut-list [data-kind=small]', '소·중극장 작품 · 팬을 빨리', '작은 무대의 조연으로 바로 데뷔해요. 관객과 가까워서 팬이 빨리 늘지만, 공연마다 당근·능력치가 들쭉날쭉해요.'],
-    ['#debut-list [data-kind=aud-list]', '오디션 · 더 큰 배역에 도전', '작품 3개 중 하나를 골라 미니게임으로 오디션을 봐요. 합격하면 처음부터 더 큰 배역! 떨어지면 다른 작품의 앙상블로 데뷔해요.'],
+    ['#debut-list [data-kind=large]', '대극장 작품', '큰 무대의 앙상블(여러 명이 함께 서는 배역)로 바로 데뷔해요. 팬은 천천히 늘지만 당근과 능력치가 꾸준히 올라요. 처음이라면 추천!'],
+    ['#debut-list [data-kind=small]', '소·중극장 작품', '작은 무대의 조연으로 바로 데뷔해요. 관객과 가까워서 팬이 빨리 늘지만, 공연마다 당근·능력치가 들쭉날쭉해요.'],
+    ['#debut-list [data-kind=aud-list]', '오디션', '작품 3개 중 하나를 골라 미니게임으로 오디션을 봐요. 합격하면 처음부터 더 큰 배역! 떨어지면 다른 작품의 앙상블로 데뷔해요.'],
     ['#debut-list', '카드를 누르면 바로 결정!', '대극장·소극장 카드는 누르는 순간 데뷔작이 정해져요. 천천히 읽어 보고 골라 주세요. 이 안내는 오른쪽 위 ? 버튼에서도 볼 수 있어요.'],
   ];
   const DEBUT_COACH2 = [
