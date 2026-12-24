@@ -734,6 +734,7 @@
     if (v2) { if (!canZip) throw new Error('old'); try { bytes = await pipeBytes(bytes, new DecompressionStream('deflate-raw')); } catch (e) { throw new Error('cut'); } }
     let st; try { st = JSON.parse(new TextDecoder().decode(bytes)); } catch (e) { throw new Error('cut'); }
     if (!st || st.v !== 4 || !st.stats || typeof st.idx !== 'number') throw new Error('shape');
+    st.name = String(st.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 6) || '토끼'; // 이름 칸과 같은 규칙 (6글자)
     return st;
   }
   let codeMode = 'export';
