@@ -665,7 +665,7 @@ function rankLacks(s, next) {
 }
 function auditionResult(s, score) {
   const next = s.rank + 1, lacks = rankLacks(s, next);
-  if (lacks.length) return { msg: `아쉽게 탈락… 심사평: "아직 준비가 덜 됐어요." 부족한 점 — ${lacks.join(', ')}\n토끼는 씩씩하게 외쳤어요. "다음엔 꼭 붙을 거야! 힘!!!내자!"`, fx: { stress: 8 } };
+  if (lacks.length) return { msg: `아쉽게 탈락… 심사평: "아직 준비가 덜 됐어요." 부족한 점 — ${lacks.join(', ')}\n${josa(s.name, '은', '는')} 씩씩하게 외쳤어요. "다음엔 꼭 붙을 거야! 힘내자!!!"`, fx: { stress: 8 } };
   if (score < 0.45) return { msg: '실력은 충분했지만 오디션 무대에서 실수를 했어요… 내년에 다시!', fx: { stress: 10, fame: 1 } };
   return { msg: `합격! 이제 ${josa(RANKS[next].name, '으로', '로')} 무대에 서요!`, fx: { fame: 4 + Math.round(score * 4), stress: -5 }, rank: next };
 }

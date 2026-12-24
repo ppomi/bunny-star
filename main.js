@@ -3348,7 +3348,7 @@
           const pool = SHOWS.filter((y) => y.size === 'mid' && y.minRank === 0 && y.fixedRole === undefined && y.id !== o.id);
           const fb = pool[Math.floor(Math.random() * pool.length)];
           applyFx(state, { stress: 6 });
-          return done({ id: fb.id, role: 0 }, `${r ? `아쉽게 불합격… (${Math.round(r.score * 100)}점, 합격선 ${Math.round(pass * 100)}점)` : '오디션장을 나와 버렸어요…'}\n그래도 토끼는 "괜찮아, 아쟈아쟈!" 하고 웃었어요.\n마침 소식을 들은 〈${fb.title}〉에서 앙상블 자리를 제안해 줬어요. 여기서부터 시작!`);
+          return done({ id: fb.id, role: 0 }, `${r ? `아쉽게 불합격… (${Math.round(r.score * 100)}점, 합격선 ${Math.round(pass * 100)}점)` : '오디션장을 나와 버렸어요…'}\n그래도 ${josa(state.name, '은', '는')} "괜찮아, 아쟈아쟈!" 하고 웃었어요.\n마침 소식을 들은 〈${fb.title}〉에서 앙상블 자리를 제안해 줬어요. 여기서부터 시작!`);
         }
       };
       step1();
