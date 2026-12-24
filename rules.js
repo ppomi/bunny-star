@@ -1056,9 +1056,12 @@ function pickEvents(s, rnd = Math.random) {
   const out = m ? [m] : [];
   // 이야기 이벤트가 있는 반기에도 가끔 일상 이벤트가 하나 더 (후반부엔 더 자주)
   if (rnd() < (m ? (year >= 14 ? 0.7 : 0.35) : (year >= 14 ? 0.85 : 0.6))) { // 후반부엔 이벤트가 더 자주, 그리고 후반부 이벤트 위주로
-    const all = RANDOM_EVENTS.filter((e) => !e.cond || e.cond(s)), late = all.filter((e) => /후배|은퇴|첫 팬|인생 인터뷰|심사위원/.test(e.title));
+    const seen = (s.flags.evSeen = s.flags.evSeen || []); // 이번 회차에 이미 본 일상 이벤트는 되도록 다시 안 나오게
+    const ok = RANDOM_EVENTS.filter((e) => !e.cond || e.cond(s)), fresh = ok.filter((e) => !seen.includes(e.title)), all = fresh.length ? fresh : ok;
+    const late = all.filter((e) => /후배|은퇴|첫 팬|인생 인터뷰|심사위원/.test(e.title));
     const pool = year >= 14 && late.length && rnd() < 0.55 ? late : all;
-    out.push(pickR(pool, rnd));
+    const ev = pickR(pool, rnd); if (!seen.includes(ev.title)) seen.push(ev.title);
+    out.push(ev);
   }
   return out;
 }
