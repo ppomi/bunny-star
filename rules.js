@@ -962,6 +962,37 @@ const RANDOM_EVENTS = [
       { label: '아카펠라로 이어 부른다', run: () => ({ msg: '어둠 속에서 목소리만으로 넘버를 끝까지! 불이 들어오자 기립 박수가 터졌어요.', fx: { vocal: 2, fame: 2, stress: 4 } }) },
       { label: '침착하게 기다린다', run: () => ({ msg: '10분 뒤 공연이 재개됐어요. 관객들이 "괜찮아요!" 하고 박수를 쳐 줬어요.', fx: { stress: 2, charm: 1 } }) },
     ] },
+  // ---- 후반 당근 쓰기: 당근이 넉넉할 때 자주 나온다 (rich) ----
+  { title: '후배들의 창작 뮤지컬', scene: 'perform', rich: true, cond: (s) => calendar(s.idx).year >= 8 && s.money >= 800,
+    text: '후배들이 직접 만든 창작 뮤지컬이 제작비가 모자라 막을 못 올릴 위기래요. 필요한 건 당근 800개.',
+    choices: [
+      { label: '제작비를 후원한다 (-800)', need: (s) => s.money >= 800, run: () => ({ msg: '첫 공연 날, 커튼콜에서 후배들이 객석의 나를 가리키며 고개를 숙였어요. "이 무대는 선배님 덕분이에요!"', fx: { money: -800, fame: 3, charm: 2, stress: -6 } }) },
+      { label: '응원 메시지만 보낸다', run: () => ({ msg: '"꼭 올라갈 거야, 힘내!" 짧은 응원에도 후배들이 기운을 냈대요.', fx: { charm: 1 } }) },
+    ] },
+  { title: '모교 장학금', scene: 'classroom', rich: true, cond: (s) => calendar(s.idx).year >= 10 && s.money >= 1200,
+    text: '모교 뮤지컬학과에서 연락이 왔어요. 형편이 어려운 신입생들이 레슨비 때문에 꿈을 접으려 한대요.',
+    choices: [
+      { label: '장학금을 만든다 (-1200)', need: (s) => s.money >= 1200, run: (s) => ({ msg: `〈${s.name} 장학금〉 첫 수여식. 무대에 오른 신입생이 말했어요. "저도 선배님처럼 될게요."`, fx: { money: -1200, intellect: 3, fame: 3, stress: -8 } }) },
+      { label: '특강으로 돕는다', run: () => ({ msg: '하루 특강을 열었어요. 학생들 눈빛이 반짝반짝했어요.', fx: { intellect: 1, hp: -4 } }) },
+    ] },
+  { title: '팬 감사 무료 공연', scene: 'concert', rich: true, cond: (s) => calendar(s.idx).year >= 9 && s.fans >= 5000 && s.money >= 1000,
+    text: '늘 응원해 준 팬들에게 보답하고 싶어요. 극장을 빌려 무료 공연을 열면 당근 1,000개가 들어요.',
+    choices: [
+      { label: '무료 공연을 연다 (-1000)', need: (s) => s.money >= 1000, run: (s) => ({ msg: '객석이 순식간에 가득 찼어요! 처음 온 관객들도 팬이 되어 돌아갔어요.', fx: { money: -1000, fans: Math.round(600 + s.fans * 0.06), charm: 2, hp: -8 } }) },
+      { label: 'SNS로 감사 인사만 한다', run: () => ({ msg: '정성껏 쓴 손편지 사진에 팬들이 하트를 잔뜩 눌렀어요.', fx: { fans: 80 } }) },
+    ] },
+  { title: '낡은 소극장', scene: 'pro_theater', rich: true, cond: (s) => calendar(s.idx).year >= 12 && s.money >= 2000,
+    text: '신인 시절 자주 서던 소극장이 낡아서 문을 닫는대요. 객석과 조명을 새로 고치려면 당근 2,000개가 필요해요.',
+    choices: [
+      { label: '극장을 고쳐 살린다 (-2000)', need: (s) => s.money >= 2000, run: (s) => ({ msg: `새 단장한 극장 입구에 작은 명판이 붙었어요. "이 무대를 지켜 준 배우 ${s.name}." 다시 신인들의 무대가 열렸어요.`, fx: { money: -2000, fame: 4, direct: 3, charm: 2, stress: -10 } }) },
+      { label: '마지막 공연을 보러 간다', run: () => ({ msg: '마지막 공연 날, 맨 뒷줄에 앉아 오래오래 박수를 쳤어요.', fx: { stress: -4 } }) },
+    ] },
+  { title: '당근밭 별장', scene: 'carrotfield', rich: true, cond: (s) => calendar(s.idx).year >= 14 && s.money >= 3000 && !s.flags.villa,
+    text: '언제든 쉬러 갈 수 있는 작은 당근밭 별장이 매물로 나왔어요. 값은 당근 3,000개.',
+    choices: [
+      { label: '별장을 산다 (-3000)', need: (s) => s.money >= 3000, run: () => ({ msg: '공연이 끝나면 당근밭 별장에서 푹 쉬어요. 몸이 한결 튼튼해졌어요! (최대 체력 +10)', fx: { money: -3000, hpMax: 10, hp: 20, stress: -20 }, flag: 'villa' }) },
+      { label: '아직은 무대가 먼저', run: () => ({ msg: '별장 사진만 저장해 두었어요. 언젠가는!', fx: { stress: -2 } }) },
+    ] },
   { title: '후배의 첫 무대', scene: 'perform', cond: (s) => calendar(s.idx).year >= 5,
     auto: () => ({ msg: '아끼던 후배가 첫 무대에 섰어요. 떨리는 손을 꼭 잡아 줬더니, 커튼콜 때 나를 보고 울먹였어요.', fx: { charm: 1, intellect: 1, stress: -3 } }) },
   { title: '팬클럽 이름 짓기', scene: 'fanmeet', cond: (s) => s.fans >= 1000 && !s.flags.fanclub, text: '팬들이 팬클럽 이름을 정해 달래요! 어떤 이름이 좋을까요?',
@@ -1059,7 +1090,8 @@ function pickEvents(s, rnd = Math.random) {
     const seen = (s.flags.evSeen = s.flags.evSeen || []); // 이번 회차에 이미 본 일상 이벤트는 되도록 다시 안 나오게
     const ok = RANDOM_EVENTS.filter((e) => !e.cond || e.cond(s)), fresh = ok.filter((e) => !seen.includes(e.title)), all = fresh.length ? fresh : ok;
     const late = all.filter((e) => /후배|은퇴|첫 팬|인생 인터뷰|심사위원/.test(e.title));
-    const pool = year >= 14 && late.length && rnd() < 0.55 ? late : all;
+    const rich = all.filter((e) => e.rich);
+    const pool = rich.length && s.money >= 1500 && rnd() < 0.5 ? rich : year >= 14 && late.length && rnd() < 0.55 ? late : all;
     const ev = pickR(pool, rnd); if (!seen.includes(ev.title)) seen.push(ev.title);
     out.push(ev);
   }
