@@ -18,6 +18,7 @@ class BunnyActor {
   }
 
   update(dt, ctrl, world) {
+    if (!(dt > 0)) return; // 시간이 거꾸로 가면 충돌 계산이 뒤집혀 바닥 밑으로 빠진다
     const b = this;
     const dir = ctrl.dir || 0;
     if (dir !== 0) {

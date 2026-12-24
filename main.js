@@ -654,7 +654,7 @@
   let last = performance.now();
   const STEP = 1 / 120; let acc = 0;
   function loop(now) {
-    let dt = Math.min(0.1, (now - last) / 1000); last = now; acc += dt;
+    let dt = Math.max(0, Math.min(0.1, (now - last) / 1000)); last = now; acc += dt;
     const live = [titleScene, roomScene, runScene, endScene, friendScene, typeof proScene !== 'undefined' ? proScene : null].filter((s) => s && s.visible);
     while (acc >= STEP) { for (const s of live) s.update(STEP); acc -= STEP; }
     for (const s of live) s.draw();

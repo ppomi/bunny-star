@@ -1542,7 +1542,7 @@ const MiniGames = (() => {
       function loop(now) {
         if (phase === 'closed') return;
         if (paused || PORTRAIT_BLOCK.matches) { last = now; raf = requestAnimationFrame(loop); return; } // 세로로 돌려 안내가 덮고 있을 땐 멈춤
-        const dt = Math.min(0.05, (now - last) / 1000); last = now;
+        const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now; // 첫 프레임 시각이 시작 시각보다 살짝 이를 수 있다 (음수 방지)
         celebT = Math.max(0, celebT - dt); game.celebrate = celebT;
         game.update(dt * speed);
         bunnyAt = null; game.draw(g);
@@ -1607,7 +1607,7 @@ const MiniGames = (() => {
         for (let i = 0; i < n; i++) fxp.icon(i % 3 ? 'star' : 'heart', bp.x + rnd(-30, 30), bp.foot - rnd(4, 40), pickOne(i % 3 ? ['#ffd166', '#fff2a8', '#ffffff'] : HEARTS), { vx: rnd(-40, 40), vy: rnd(-60, -20), life: 1.4, max: 1.4 });
         fxp.spot(bp.x, bp.foot); jolt(true);
         const t0 = performance.now(); let prev = t0;
-        const step = (now) => { if (phase !== 'result' || now - t0 > 1800) return; const dt = Math.min(0.05, (now - prev) / 1000); prev = now; game.draw(g); fxp.update(dt); fxp.draw(g); requestAnimationFrame(step); };
+        const step = (now) => { if (phase !== 'result' || now - t0 > 1800) return; const dt = Math.max(0, Math.min(0.05, (now - prev) / 1000)); prev = now; game.draw(g); fxp.update(dt); fxp.draw(g); requestAnimationFrame(step); };
         requestAnimationFrame(step);
       }
 
