@@ -880,10 +880,12 @@
     else if (state.hp < state.hpMax * 0.45) m = { type: 'hp', target: Math.round(state.hpMax * 0.6), text: `체력 ${Math.round(state.hpMax * 0.6)} 이상으로 마무리` };
     else {
       const low = ['vocal', 'dance', 'acting'].sort((a, b) => st[a] - st[b])[0];
-      const opts = [{ type: 'stat', key: low, base: st[low], target: st[low] >= 60 ? 3 : 5, text: '' }];
-      if (state.fans >= 50) opts.push({ type: 'fans', base: state.fans, target: Math.max(100, Math.round(state.fans * 0.12 / 50) * 50), text: '' });
+      const opts = st[low] <= STAT_CAP - 4 ? [{ type: 'stat', key: low, base: st[low], target: st[low] >= 85 ? 2 : st[low] >= 60 ? 3 : 5, text: '' }] : []; // 거의 다 오른 재능은 목표로 안 낸다
+      if (state.fans >= 50) opts.push({ type: 'fans', base: state.fans, target: Math.max(100, Math.round(state.fans * (state.fans >= 20000 ? 0.08 : 0.12) / 50) * 50), text: '' });
       if (state.money < livingCost(state) * 2) opts.push({ type: 'money', base: state.money, target: 100, text: '당근 100개 더 모으기' });
+      if (!opts.length) opts.push({ type: 'stress', target: Math.max(20, state.stress - 10), text: '' }); // 낼 목표가 없으면 컨디션 관리
       m = opts[Math.floor(Math.random() * opts.length)];
+      if (m.type === 'stress') m.text = `스트레스 ${m.target} 이하로 마무리`;
       if (m.type === 'stat') m.text = `${STAT_NAME[m.key]} +${m.target} 올리기`;
       if (m.type === 'fans') m.text = `팬 ${fmtFans(m.target)}명 더 모으기`;
     }
