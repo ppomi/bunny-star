@@ -23,18 +23,18 @@ const Ach = (() => {
   const KEY = 'bunnystar-ach-v1';
   // c = 회차를 넘는 누적 카운터, e = 엔딩 기록
   const LIST = [
-    { id: 'lead', icon: 'mask', name: '첫 주연', desc: '주연 이상 배역으로 캐스팅되기', tip: '오디션에서 주연 배역에 지원해 보세요. 능력치가 받쳐 줘야 붙어요.', test: (s) => s.contracts.some((k) => k.role >= 2) || (s.log || []).some((l) => /주연|타이틀롤/.test(l.x) && l.t === 'show') },
+    { id: 'lead', icon: 'mask', name: '첫 주연', desc: '주연 이상 배역으로 캐스팅되기', tip: '조연이 되면 소극장 작품에서, 주연 등급이 되면 어느 작품에서든 주연 제안이 와요. 했던 작품을 다시 하면 배역이 한 단계 올라가요.', test: (s) => s.contracts.some((k) => k.role >= 2) || (s.log || []).some((l) => /주연|타이틀롤/.test(l.x) && l.t === 'show') },
     { id: 'titlerole', icon: 'star', name: '이름이 곧 제목', desc: '타이틀롤로 캐스팅되기', tip: '간판급 실력과 인기가 쌓이면 타이틀롤 제안이 와요.', test: (s) => s.contracts.some((k) => k.role >= 3) || (s.log || []).some((l) => /타이틀롤/.test(l.x)) },
     { id: 'triple', icon: 'bolt', name: '세 작품 동시 출연', desc: '3작품 겹치기 해내기', prog: (s) => [s.contracts.length, 3, '동시 출연 작품'], tip: '체력이 넉넉할 때 작품 제안을 여러 개 받아 보세요.', test: (s) => s.contracts.length >= 3 },
-    { id: 'rank3', icon: 'star', name: '간판 스타', desc: '간판 스타 등급 달성', prog: (s) => [s.rank, 3, '배역 등급'], tip: '무대에 꾸준히 서고 수상을 하면 등급이 올라요.', test: (s) => s.rank >= 3 },
+    { id: 'rank3', icon: 'star', name: '간판 스타', desc: '간판 스타 등급 달성', prog: (s) => [s.rank, 3, '배역 등급'], tip: '하반기 끝 오디션에서 노래·춤·연기 평균, 인기, 무대 경력, 매력, 팬 수 조건을 채우면 올라가요. 모자란 건 비비가 알려 줘요.', test: (s) => s.rank >= 3 },
     { id: 'award1', icon: 'star', name: '첫 트로피', desc: '연말 어워즈에서 첫 수상', prog: (s) => [s.counts.awards, 1, '이번 회차 수상'], tip: '연말 어워즈 전에 공연을 많이 하고 실력을 올려 두세요.', test: (s) => s.counts.awards >= 1 },
     { id: 'award5', icon: 'star', name: '트로피 진열장', desc: '한 회차에 트로피 4개', prog: (s) => [s.counts.awards, 4, '이번 회차 수상'], tip: '실력과 인기를 둘 다 높게 유지해야 해요.', test: (s) => s.counts.awards >= 4 },
     { id: 'fans10k', icon: 'heart', name: '팬 1만 명', desc: '팬 1만 명 모으기', prog: (s) => [s.fans, 10000, '팬'], tip: '팬미팅·방송·큰 극장 공연이 팬을 많이 모아요.', test: (s) => s.fans >= 10000 },
     { id: 'fans100k', icon: 'heart', name: '국민 배우', desc: '팬 10만 명 모으기', prog: (s) => [s.fans, 100000, '팬'], tip: '방송과 콘서트, 큰 작품의 주연이 지름길이에요.', test: (s) => s.fans >= 100000 },
-    { id: 'concert', icon: 'mic', name: '나만의 객석', desc: '첫 단독 콘서트 열기', prog: (s) => [s.counts.concerts || 0, 1, '단독 콘서트'], tip: '인기가 아주 높아지면 단독 콘서트 기회가 생겨요.', test: (s) => (s.counts.concerts || 0) >= 1 },
+    { id: 'concert', icon: 'mic', name: '나만의 객석', desc: '첫 단독 콘서트 열기', prog: (s) => [s.counts.concerts || 0, 1, '단독 콘서트'], tip: '팬 3,000명 · 노래 50이 되면 스케줄의 팬 활동에서 단독 콘서트를 열 수 있어요.', test: (s) => (s.counts.concerts || 0) >= 1 },
     { id: 'stage60', icon: 'shoe', name: '무대가 집', desc: '한 회차에 무대 60회', prog: (s) => [s.counts.stage, 60, '이번 회차 무대'], tip: '공연 스케줄을 쉬지 않고 이어 가 보세요.', test: (s) => s.counts.stage >= 60 },
     { id: 'letters', icon: 'letter', name: '편지함이 넘쳐요', desc: '팬레터 30통 받기', prog: (s) => [s.counts.letters || 0, 30, '받은 팬레터'], tip: '공연과 팬미팅을 하면 팬레터가 도착해요. 상으로 하트 우편 가방이 생겨요.', test: (s) => (s.counts.letters || 0) >= 30 },
-    { id: 'rival5', icon: 'shoe', name: '라이벌 킬러', desc: '라라와의 승부에서 5번 이기기', prog: (s) => [(s.flags && s.flags.rivalWins) || 0, 5, '라라에게 이긴 횟수'], tip: '라라와 같은 오디션에 붙으면 승부가 나요.', test: (s) => ((s.flags && s.flags.rivalWins) || 0) >= 5 },
+    { id: 'rival5', icon: 'shoe', name: '라이벌 킬러', desc: '라라와의 승부에서 5번 이기기', prog: (s) => [(s.flags && s.flags.rivalWins) || 0, 5, '라라에게 이긴 횟수'], tip: '2년차부터 라라가 가끔 커튼콜 내기를 걸어 와요. 실력과 인기가 높을수록 이기기 쉬워요.', test: (s) => ((s.flags && s.flags.rivalWins) || 0) >= 5 },
     { id: 'ttokki', icon: 'cup', name: '비비의 절친', desc: '비비 호감도 최대로', prog: (s) => [(s.ttokki && s.ttokki.aff) || 0, 10, '비비 호감도'], tip: '비비와 자주 대화하고 조언을 따라 보세요. 상으로 비비네 실험 가운이 생겨요.', test: (s) => (s.ttokki && s.ttokki.aff) >= 10 },
     { id: 'room', icon: 'balloon', name: '인테리어 장인', desc: '소품 8개 갖기', prog: (s) => [s.room ? Object.keys(s.room.owned || {}).filter((k) => k.endsWith('@on')).length : 0, 8, '모은 소품'], tip: '당근으로 방 꾸미기 상점의 소품을 8개 사 보세요.', test: (s) => s.room && Object.keys(s.room.owned || {}).filter((k) => k.endsWith('@on')).length >= 8 },
     { id: 'season4', icon: 'balloon', name: '사계절 창가', desc: '계절 한정 창가 장식 4종 모두 갖기', prog: (s) => [s.room && s.room.owned ? ['sakura', 'chime', 'maple', 'snow'].filter((k) => s.room.owned[k + '@sdeco']).length : 0, 4, '모은 창가 장식'], tip: '계절마다 꾸미기 상점에서 그 계절에만 파는 창가 장식을 사 보세요. 상으로 사계절 화관이 생겨요.', test: (s) => !!(s.room && s.room.owned && ['sakura', 'chime', 'maple', 'snow'].every((k) => s.room.owned[k + '@sdeco'])) },
