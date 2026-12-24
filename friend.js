@@ -59,7 +59,7 @@ const Friend = (() => {
       out.push(T(`예상 팬 +${fmtFans(best.fans)}명, 출연료 당근 ${best.pay}개. ${josa(W(best.top), '이', '가')} 제일 중요한 작품이라 공연하면서 ${W(best.top)}도 같이 올라.`, 'hold'));
     }
     const worst = rated[rated.length - 1];
-    if (rated.length > 1 && worst.review === 'bad' && worst !== best) out.push(T(`〈${worst.x.title}〉${'는'} 비추. 요구치보다 ${-worst.margin}점 모자라. 무대에서 망신당하는 확률을 굳이 살 필요 없어.`));
+    if (rated.length > 1 && worst.review === 'bad' && worst !== best) out.push(T(`〈${worst.x.title}〉${josa(worst.x.title, '은', '는').slice(worst.x.title.length)} 비추. 요구치보다 ${-worst.margin}점 모자라. 무대에서 망신당하는 확률을 굳이 살 필요 없어.`));
     else if (rated.length > 1) out.push(T(`2순위는 〈${rated[1].x.title}〉. 나쁘진 않은데 기대값이 1등보다 낮아.`));
     // 겹치기 경고
     const n2 = cur + 1;
