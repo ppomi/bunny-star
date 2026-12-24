@@ -1315,6 +1315,7 @@ const MiniGames = (() => {
   // 실행기 (오버레이, 입력, 루프)
   // =========================================================
   const $ = (s) => document.querySelector(s);
+  const PORTRAIT_BLOCK = typeof matchMedia === 'function' ? matchMedia('(orientation: portrait) and (pointer: coarse)') : { matches: false };
   let active = null, paused = false; // paused: 스크린샷 창이 열려 있는 동안 멈춤
 
   function play(kind, opts = {}) {
@@ -1536,7 +1537,7 @@ const MiniGames = (() => {
 
       function loop(now) {
         if (phase === 'closed') return;
-        if (paused) { last = now; raf = requestAnimationFrame(loop); return; }
+        if (paused || PORTRAIT_BLOCK.matches) { last = now; raf = requestAnimationFrame(loop); return; } // 세로로 돌려 안내가 덮고 있을 땐 멈춤
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
         celebT = Math.max(0, celebT - dt); game.celebrate = celebT;
         game.update(dt * speed);
