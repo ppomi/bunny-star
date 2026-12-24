@@ -1290,14 +1290,21 @@
   function makeRec() {
     const keep = plan; plan = plan.map((id) => (id && isShow(id) ? id : null)); // can()·planCost()가 공연만 남은 칸으로 계산하게
     const why = [], st = state.stats;
-    let hp = state.hp, stress = state.stress, rested = 0;
+    let hp = state.hp, stress = state.stress, restHp = 0, restSt = 0;
     const left = () => state.money - planCost() - livingCost(state);
-    const can = (id) => { const a = ACT_BY_ID[id]; return a && (!a.need || a.need(state)) && actCost(state, a) <= left() && !plan.includes(id); };
+    const REPEAT = ['rest', 'busk', 'screen', 'teach']; // 공짜·돈 버는 활동은 두 칸 넣어도 된다
+    const can = (id) => { const a = ACT_BY_ID[id]; if (!a || (a.need && !a.need(state))) return false; const c = actCost(state, a); return (c === 0 || c <= left()) && (REPEAT.includes(id) || !plan.includes(id)); };
     const req = RANK_REQ[state.rank + 1];
     const pickOne = () => {
-      if (hp < state.hpMax * 0.35 && rested < 2) { rested++; hp += 30; why.push(`체력 ${Math.round(state.hp / state.hpMax * 100)}%라 휴식`); return can('rest') ? 'rest' : null; }
-      if (stress >= 65 && rested < 2) { rested++; stress -= 25; if (can('trip')) { why.push(`스트레스 ${state.stress}라 당근밭 여행`); return 'trip'; } why.push(`스트레스 ${state.stress}라 휴식`); return can('rest') ? 'rest' : null; }
-      if (state.money - planCost() < livingCost(state) * 1.3 && can('screen')) { why.push('생활비가 빠듯해서 촬영으로 당근 벌기'); return 'screen'; }
+      if (hp < state.hpMax * 0.35 && restHp < 2 && can('rest')) { restHp++; why.push(`체력이 낮아서(${Math.max(0, Math.round(hp / state.hpMax * 100))}%) 푹 쉬기`); hp += 30; stress -= 15; return 'rest'; }
+      if (stress >= 65 && restSt < 2) {
+        if (can('trip') && !plan.includes('trip')) { restSt++; why.push(`스트레스가 높아서(${stress}) 당근밭 여행`); stress -= 30; return 'trip'; }
+        if (can('rest')) { restSt++; why.push(`스트레스가 높아서(${stress}) 푹 쉬기`); stress -= 15; hp += 30; return 'rest'; }
+      }
+      if (state.money - planCost() < livingCost(state) * 1.3) {
+        const earn = ['screen', 'teach', 'busk'].find((id) => can(id) && plan.filter((x) => x === id).length < 1) || ['screen', 'busk'].find(can);
+        if (earn) { why.push(`생활비가 빠듯해서 ${josa(ACT_BY_ID[earn].name, '으로', '로')} 당근 벌기`); return earn; }
+      }
       if (req && state.fans < req.fans) {
         const fan = ['concert', 'fanmeet', 'stageDoor'].filter(can).sort((a, b) => ACT_BY_ID[b].fan * heatMult(state, b) - ACT_BY_ID[a].fan * heatMult(state, a))[0];
         if (fan && heatMult(state, fan) > 0.6) { why.push(`승급하려면 팬이 ${fmtFans(req.fans - state.fans)}명 더 필요해서 ${ACT_BY_ID[fan].name}`); return fan; }
